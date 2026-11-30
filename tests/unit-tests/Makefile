@@ -31,8 +31,16 @@ DRAIN_SOURCES := $(wildcard src/drain/*.cpp) $(wildcard src/drain/*/*.cpp)
 DRAIN_OBJECTS := $(patsubst src/%.cpp, $(OBJ_DIR)/%.o, $(DRAIN_SOURCES))
 DRAIN_LIBRARY := $(OBJ_DIR)/libdrain.a
 
-# Help target
+# Default target
 help:
+	@ cat Makefile | grep '^[a-z][a-z\-]*' -B 1 | cut -d ':' -f1
+
+tests: build
+	for i in bin/*-example; do echo $${i}; $${i} test; echo; done
+
+
+# Deprecated
+help-old:
 	@echo "Tests Makefile for building example binaries from tests/src"
 	@echo
 	@echo "Usage:"
@@ -46,11 +54,8 @@ help:
 	@echo "  bin/*-example    Build a single binary by source name"
 
 
-# Default target
-build-all: $(TEST_BINARIES)
-
-test-all: build-all
-	for i in bin/*-example; do $${i} test; done
+# Build add the example programs
+build: $(TEST_BINARIES)
 
 # Create bin directory
 # bin:
@@ -73,12 +78,12 @@ $(OBJ_DIR)/%.o: src/%.cpp
 
 # Clean target
 clean:
-	rm bin/*.o
-	rm bin/*-example
-	rm -rf bin/drain
+	-rm bin/*.o
+	-rm bin/*-example
+	-rm -rf bin/drain
 
 # Clean 
-clean-all:
+_clean_old:
 	rm -rf bin
 	rm  $(DRAIN_OBJECTS)
 	rm  $(DRAIN_LIBRARY)
@@ -86,5 +91,6 @@ clean-all:
 # Show available tests
 list:
 	@echo "Available test programs:"
-	@echo $(TEST_BINARIES)
-
+	@echo "\t" $(TEST_BINARIES)
+	@echo "Usage :"
+	@echo "\t" 'bin/*_example test'
