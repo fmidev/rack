@@ -328,6 +328,21 @@ ReferenceT<JSONtree> & ReferenceT<JSONtree>::link(JSONtree &tree){
 }
 */
 
+class CheckJSON : public TreeVisitor<const JSONtree> {
+
+public:
+
+	virtual inline
+	int visitPrefix(const JSONtree & tree, const JSONtree::path_t & path){
+		const JSONtree & t = tree(path);
+		if (t.hasChildren() && !t.data.empty()){
+			std::cout << "JSON violation at '" << path  << "': has child nodes and also non-empty data: " << t.data << '\n';
+		}
+		return 0;
+	}
+
+};
+
 }  // drain
 
 #endif // DRAIN_JSON

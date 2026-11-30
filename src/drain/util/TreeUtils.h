@@ -173,6 +173,9 @@ public:
 				// if (tree.empty()){
 				empty = (*callBack)(tree.data, ostr);
 			}
+			else if (tree.isExclusive() && !tree.data.empty()){
+				// std::cerr << "EXCLUSIVE, but unempty data" << '\n';
+			}
 		}
 		ostr << '\n';
 
@@ -248,9 +251,15 @@ public:
 
 /// Default implementation of a tree visitor (concept) compatible TreeUtils::traverser()
 /**
+ *   \param T - Tree of type for which the visitor is designed.
  *
  *   Notice that the first argument (visitor) of TreeUtils::traverser() is templated,
  *   hence does not have to be derived from this class.
+ *
+ *   Usage
+ *   \code
+ *   drain::TreeUtils::traverse(floater, svgDoc);
+ *   \endcode
  *
  */
 template <class T>
