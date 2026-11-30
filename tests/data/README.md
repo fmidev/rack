@@ -1,22 +1,29 @@
 
 
-Retrieving data
-===============
+Test data
+=========
+
+Testing Rack uses various data sets. For example:
+
+| Directory              | Contents                   | 
+| ---------------------- | -------------------------- | 
+| [data-fmi]             | C++ code tests             | 
+| [data-nordic]          | Units tests of C++ code    | 
+| [data-europe]          | Tests for image operators  | 
+| [data-synth-geom-basics] | Tests of command line usage| 
+| [data-synth-precip]         | Tests for Python3 utilities| 
 
 Basic example
 -------------
 
 Retrieving FMI data:
 ```
-
+make get-data-fmi
 ```
-
-
 
 
 For more information:
 ```
-cd rack/tests
 make help
 ```
 
