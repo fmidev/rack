@@ -3,15 +3,15 @@
 Test data
 =========
 
-Testing Rack uses various data sets. For example:
+Testing Rack uses various data sets. Some examples are listed below:
 
 | Directory              | Contents                   | 
 | ---------------------- | -------------------------- | 
-| [data-fmi]             | C++ code tests             | 
-| [data-nordic]          | Units tests of C++ code    | 
-| [data-europe]          | Tests for image operators  | 
-| [data-synth-geom-basics] | Tests of command line usage| 
-| [data-synth-precip]         | Tests for Python3 utilities| 
+| (data-fmi)[data-fmi]   | Radar volumes from Finland | 
+| (data-nordic)[data-nordic] | Radar volumes from BALTRAD | 
+| (data-europe)[data-europe] | Radar volumes from OPERA |  
+| (data-synth-geom-basics)[data-synth-geom-basics] | Geometrical raster images   | 
+| (data-synth-precip)[data-synth-precip]           | Synthetic cloud-like images | 
 
 Basic example
 -------------
