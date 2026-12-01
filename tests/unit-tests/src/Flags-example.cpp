@@ -267,12 +267,8 @@ void run_tests(){
 		Test::expect(RoleFlagger(r).str(), Enum<Role>::dict.getKey(r));
 	}
 
-
-
 	std::cerr << __FUNCTION__ << " fd: " << Role::NONE << std::endl;
-
 	//
-
 	//
 	// role.set(0); == char * null?
 

@@ -1,93 +1,88 @@
-# Drainage Tests
 
-This directory contains example programs that demonstrate various features of the drain library. These tests serve as both usage examples and validation of library functionality.
+Unit Tests
+==========
 
-## Compilation
+This directory contains example/test programs for the **Drain** utility library
+(`src/drain/`, namespace `drain`).  Drain is a collection of general-purpose
+C++ classes — data structures, string utilities, image primitives, projections —
+that are independent of Rack's core topic (weather radar processing).
+It was originally a separate library.
 
-The tests are built using a Makefile-based system that creates standalone executables from the source files in `tests/src/`.
+Each program corresponds to one Drain class, serves as both a usage example and
+a basic test harness, and may also contain experimental or exploratory code.
+The name `NAME-example` rather than `NAME-test` reflects this dual role.
 
-### Prerequisites
-- The drain library must be available (see root `Makefile` and `setup.sh` for setup)
-- Standard build tools: `g++`, `make`
 
-### Building Tests
+Naming convention
+-----------------
 
-Navigate to the tests directory and use `make`:
+```
+src/NAME-example.cpp  →  bin/NAME-example
+```
+
+`NAME` is (mostly) the name of the corresponding `drain::` class.
+
+Current programs:
+
+| Binary                  | Class                  | Topic                              |
+| ----------------------- | ---------------------- | ---------------------------------- |
+| `bin/Flags-example`     | `drain::Flags`         | Bit-flag enumerations              |
+| `bin/JSONtree-example`  | `drain::JSONtree`      | JSON tree parsing and manipulation |
+| `bin/Proj6-example`     | `drain::Proj6`         | Map projections (PROJ library)     |
+| `bin/StringMapper-example` | `drain::StringMapper` | String template / variable substitution |
+
+
+Usage
+-----
 
 ```bash
-cd tests/
+# Build all binaries and run their test calls
+make tests
 
-# Build all test binaries
-make all
+# Build only
+make build
 
-# Build a specific test
-make bin/Variables-example
+# Build a single binary
+make bin/Proj6-example
 
-# Show available targets
-make help
-
-# List all available test binaries
+# List available binaries
 make list
 
-# Clean build artifacts
+# Clean build artefacts
 make clean
 ```
 
-The Makefile compiles each `src/*.cpp` file into a corresponding executable in the `bin/` directory, linking against the static drain library (`../Build/libdrain.a`).
-
-## Usage
-
-Each test executable is a standalone program that demonstrates specific drain library functionality. Run them directly to see output or test behavior:
+Running `make tests` builds all programs and then calls each one with the
+argument `test`:
 
 ```bash
-# Run a test to see its output
-./bin/Variables-example
-
-# Many tests accept command-line arguments
-./bin/Variables-example arg1 arg2
+bin/Flags-example test
+bin/JSONtree-example test
+...
 ```
 
-The tests cover various aspects of the drain library including:
-- Variable handling and type conversion
-- Image processing operations
-- Data structures and utilities
-- Command-line interfaces
+The `test` argument triggers a set of basic checks specific to that class.
+Running a program without arguments (or with other arguments) activates its
+interactive/exploratory mode instead.
 
-## Examples
 
-- **Variables-example**: Demonstrates variable assignment, type handling, and HTML output generation using drain's VariableT and TreeHTML classes.
-- **Image-example**: Shows basic image operations and data structures.
-- **CommandBank2-example**: Illustrates command registration and execution patterns.
+Build details
+-------------
 
-For detailed behavior, run individual tests or examine their source code in `src/`.
+Sources in `src/*.cpp` are compiled against a drain static library built from
+`src/drain/` (which is a symlink to `../../src/drain`).  Compiler flags follow
+the main project: `g++ -std=c++17 -O3 -Wall -fopenmp`.
 
-## Legacy Test Scheme
 
-This directory previously used a different testing approach with shell scripts. For reference, the older method involved:
+Future source directories
+-------------------------
 
-### Prerequisites
-```
-cd tests/
-ln -sv ../src/drain .
-```
+Additional source directories are planned:
 
-### Usage Examples
-```
-cd tests/
+- **rack examples** — programs exercising Rack-specific classes (HDF5, ODIM,
+  products, …)
+- **extended tests** — more involved test programs that do not fit cleanly as
+  documentation examples
 
-# Basic compilation and dry run
-pikamake.sh drain/examples/Image-example.cpp
-./Image-example
-
-# Compile given modules
-./make-drain-examples.sh drain/examples/{Log,Proj6}-example.cpp
-
-# Compile and test all
-./make-drain-examples.sh
-
-# Compile and run given modules with valgrind
-./make-drain-examples.sh valgrind drain/examples/{Log,Proj6}-example.cpp
-
-# Compile and run all with valgrind
-./make-drain-examples.sh valgrind
-```
+These will sit alongside `src/` as sibling directories.  The Makefile will
+compile them the same way, picking up sources by wildcard.
