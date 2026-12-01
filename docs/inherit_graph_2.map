@@ -2,9 +2,9 @@
 <area shape="rect" id="Node000000" href="$structdrain_1_1image_1_1AccumulationConverter.html" title="Converts raw data to values appropriate for accumulation." alt="" coords="144,597,319,623"/>
 <area shape="rect" id="Node000001" href="$classrack_1_1DataCoder.html" title="Converts ODIM encoded data (with markers) to natural values and backwards." alt="" coords="401,597,492,623"/>
 <area shape="poly" id="edge10_Node000000_Node000001" title=" " alt="" coords="333,607,401,607,401,613,333,613"/>
-<area shape="rect" id="Node000267" href="$classrack_1_1AndreContext.html" title=" " alt="" coords="176,3801,287,3827"/>
-<area shape="rect" id="Node000266" href="$classrack_1_1RackContext.html" title="Resources provided separately for each thread." alt="" coords="394,3825,499,3851"/>
-<area shape="poly" id="edge11_Node000267_Node000266" title=" " alt="" coords="301,3819,394,3830,393,3835,300,3824"/>
+<area shape="rect" id="Node000268" href="$classrack_1_1AndreContext.html" title=" " alt="" coords="176,3801,287,3827"/>
+<area shape="rect" id="Node000267" href="$classrack_1_1RackContext.html" title="Resources provided separately for each thread." alt="" coords="394,3825,499,3851"/>
+<area shape="poly" id="edge11_Node000268_Node000267" title=" " alt="" coords="301,3819,394,3830,393,3835,300,3824"/>
 <area shape="rect" id="Node000002" href="$classdrain_1_1BeanLike.html" title="Something which has a name, a description and possibly some parameters of varying type." alt="" coords="191,917,272,943"/>
 <area shape="poly" id="edge167_Node000002_Node000001" title=" " alt="" coords="234,903,248,847,272,774,289,736,310,698,335,663,365,632,382,621,400,614,402,619,384,626,368,636,339,666,315,701,294,738,277,776,253,848,240,904"/>
 <area shape="rect" id="Node000003" href="$classdrain_1_1Functor.html" title="Base class for sequential computations. Optional scaling utilities." alt="" coords="411,943,482,968"/>
@@ -73,30 +73,30 @@
 <area shape="poly" id="edge44_Node000012_Node000035" title=" " alt="" coords="751,489,901,502,900,508,751,495"/>
 <area shape="rect" id="Node000036" href="$classrack_1_1DataMarker.html" title="Simple class marking true data with a given constant value, typically a CLASS label." alt="" coords="925,548,1023,573"/>
 <area shape="poly" id="edge45_Node000012_Node000036" title=" " alt="" coords="733,501,839,533,925,550,924,556,838,538,732,506"/>
-<area shape="rect" id="Node000016" href="$classdrain_1_1FuzzyBell.html" title=" " alt="" coords="1197,967,1356,992"/>
-<area shape="poly" id="edge25_Node000015_Node000016" title=" " alt="" coords="1046,704,1081,712,1111,731,1132,758,1140,786,1140,815,1136,843,1133,871,1133,899,1140,926,1159,952,1177,965,1198,973,1196,978,1175,970,1155,956,1135,928,1127,900,1127,871,1131,843,1135,814,1135,787,1127,761,1108,735,1078,717,1044,709"/>
-<area shape="rect" id="Node000017" href="$classdrain_1_1FuzzyBell2.html" title=" " alt="" coords="1193,424,1360,449"/>
-<area shape="poly" id="edge26_Node000015_Node000017" title=" " alt="" coords="1044,708,1078,699,1108,681,1127,655,1135,628,1135,601,1131,573,1127,544,1127,515,1135,487,1155,459,1173,446,1192,438,1194,443,1175,451,1159,463,1140,489,1132,516,1132,544,1136,572,1140,600,1140,629,1132,658,1111,685,1080,704,1045,713"/>
-<area shape="rect" id="Node000018" href="$classdrain_1_1FuzzyIdentity.html" title=" " alt="" coords="1185,473,1368,499"/>
-<area shape="poly" id="edge27_Node000015_Node000018" title=" " alt="" coords="1044,707,1078,699,1108,681,1124,661,1131,641,1132,619,1131,597,1131,552,1139,530,1156,508,1184,491,1186,496,1159,512,1143,532,1136,553,1136,597,1138,619,1136,642,1128,664,1111,685,1080,704,1046,712"/>
-<area shape="rect" id="Node000019" href="$classdrain_1_1FuzzyStep.html" title=" " alt="" coords="1195,523,1358,548"/>
-<area shape="poly" id="edge28_Node000015_Node000019" title=" " alt="" coords="1045,706,1078,698,1108,681,1120,667,1127,653,1131,621,1135,589,1142,573,1156,557,1174,546,1194,538,1196,543,1176,550,1159,561,1146,576,1140,590,1136,622,1132,654,1125,670,1111,685,1080,703,1046,711"/>
-<area shape="rect" id="Node000020" href="$classdrain_1_1FuzzyBell.html" title="A smooth symmetric peak function that resembles the Gaussian bell curve." alt="" coords="1215,572,1338,597"/>
-<area shape="poly" id="edge29_Node000015_Node000020" title=" " alt="" coords="1045,704,1078,696,1108,681,1124,664,1131,645,1138,625,1156,607,1184,593,1215,585,1216,590,1186,598,1159,611,1143,628,1136,647,1128,667,1111,685,1079,701,1046,709"/>
-<area shape="rect" id="Node000021" href="$classdrain_1_1FuzzyBell2.html" title="A smooth symmetric peak function that resembles the Gaussian bell curve. Diminishes quicker than Fuzz..." alt="" coords="1211,621,1342,647"/>
-<area shape="poly" id="edge30_Node000015_Node000021" title=" " alt="" coords="1045,697,1108,681,1132,668,1156,656,1210,641,1211,646,1158,660,1135,673,1110,686,1046,702"/>
-<area shape="rect" id="Node000022" href="$classdrain_1_1FuzzyIdentity.html" title="Identity function &#45; returns the input value." alt="" coords="1203,671,1350,696"/>
-<area shape="poly" id="edge31_Node000015_Node000022" title=" " alt="" coords="1045,700,1203,687,1203,692,1045,705"/>
-<area shape="rect" id="Node000023" href="$classdrain_1_1FuzzySigmoid.html" title="A smooth step function, by default from &#45;1.0 to +1.0." alt="" coords="1201,720,1352,745"/>
-<area shape="poly" id="edge32_Node000015_Node000023" title=" " alt="" coords="1045,712,1201,724,1201,729,1045,717"/>
-<area shape="rect" id="Node000024" href="$classdrain_1_1FuzzyStep.html" title="A simple linear transition from 0 to 1 ." alt="" coords="1213,769,1340,795"/>
-<area shape="poly" id="edge33_Node000015_Node000024" title=" " alt="" coords="1046,715,1110,730,1135,742,1158,754,1214,769,1213,774,1156,759,1132,747,1108,735,1044,720"/>
-<area shape="rect" id="Node000025" href="$classdrain_1_1FuzzyStepsoid.html" title="A smooth step function between 0.0 and 1.0. Increasing (decreasing) with positive (negative) width...." alt="" coords="1200,819,1353,844"/>
-<area shape="poly" id="edge34_Node000015_Node000025" title=" " alt="" coords="1046,708,1079,716,1111,731,1128,749,1136,768,1143,787,1159,804,1179,814,1201,822,1199,827,1177,819,1156,808,1139,790,1131,770,1124,752,1108,735,1078,721,1045,713"/>
-<area shape="rect" id="Node000026" href="$classdrain_1_1FuzzyTriangle.html" title="A basic triangular peak function with linear around the peak." alt="" coords="1203,868,1351,893"/>
-<area shape="poly" id="edge35_Node000015_Node000026" title=" " alt="" coords="1046,705,1080,713,1111,731,1125,746,1132,761,1136,793,1140,825,1147,839,1159,853,1180,866,1203,874,1201,879,1177,871,1156,857,1142,842,1135,826,1131,794,1127,763,1120,749,1108,735,1078,718,1045,711"/>
-<area shape="rect" id="Node000027" href="$classdrain_1_1FuzzyTwinPeaks.html" title="A function taking shape of two peaks, with a zero in the middle ." alt="" coords="1194,917,1359,943"/>
-<area shape="poly" id="edge36_Node000015_Node000027" title=" " alt="" coords="1045,704,1080,712,1111,731,1128,752,1136,774,1138,796,1136,818,1136,862,1143,883,1159,903,1175,914,1194,922,1192,927,1173,919,1155,907,1139,885,1131,863,1131,818,1132,796,1131,775,1124,754,1108,735,1078,717,1044,709"/>
+<area shape="rect" id="Node000016" href="$classdrain_1_1FuzzyBell.html" title=" " alt="" coords="1197,968,1356,993"/>
+<area shape="poly" id="edge25_Node000015_Node000016" title=" " alt="" coords="1046,704,1081,712,1111,731,1132,758,1140,787,1140,815,1136,844,1133,872,1133,900,1140,927,1159,953,1177,966,1198,974,1196,979,1175,971,1155,957,1135,929,1127,901,1127,872,1131,843,1135,815,1135,787,1127,761,1108,735,1078,717,1044,709"/>
+<area shape="rect" id="Node000017" href="$classdrain_1_1FuzzyBell2.html" title=" " alt="" coords="1193,425,1360,451"/>
+<area shape="poly" id="edge26_Node000015_Node000017" title=" " alt="" coords="1044,708,1078,699,1108,681,1127,655,1135,629,1135,601,1131,573,1127,545,1127,516,1135,488,1155,460,1173,448,1192,440,1194,444,1175,452,1159,464,1140,490,1132,517,1132,544,1136,572,1140,601,1140,629,1132,658,1111,685,1080,704,1045,713"/>
+<area shape="rect" id="Node000018" href="$classdrain_1_1FuzzyIdentity.html" title=" " alt="" coords="1185,475,1368,500"/>
+<area shape="poly" id="edge27_Node000015_Node000018" title=" " alt="" coords="1044,707,1078,699,1108,681,1123,661,1131,641,1131,597,1131,553,1139,531,1156,509,1184,492,1186,497,1159,513,1143,533,1136,554,1136,597,1136,642,1128,664,1111,685,1080,704,1046,712"/>
+<area shape="rect" id="Node000019" href="$classdrain_1_1FuzzyStep.html" title=" " alt="" coords="1195,524,1358,549"/>
+<area shape="poly" id="edge28_Node000015_Node000019" title=" " alt="" coords="1045,706,1078,698,1108,681,1120,667,1127,653,1131,622,1135,590,1142,574,1156,559,1174,547,1194,539,1196,544,1176,552,1159,563,1146,577,1140,591,1136,622,1132,654,1125,670,1111,685,1080,703,1046,711"/>
+<area shape="rect" id="Node000020" href="$classdrain_1_1FuzzyBell.html" title="A smooth symmetric peak function that resembles the Gaussian bell curve." alt="" coords="1215,573,1338,599"/>
+<area shape="poly" id="edge29_Node000015_Node000020" title=" " alt="" coords="1045,703,1078,696,1108,681,1124,664,1131,646,1139,626,1156,608,1184,594,1214,587,1215,592,1186,599,1159,612,1143,629,1136,648,1128,667,1111,685,1079,701,1046,709"/>
+<area shape="rect" id="Node000021" href="$classdrain_1_1FuzzyBell2.html" title="A smooth symmetric peak function that resembles the Gaussian bell curve. Diminishes quicker than Fuzz..." alt="" coords="1211,623,1342,648"/>
+<area shape="poly" id="edge30_Node000015_Node000021" title=" " alt="" coords="1044,697,1108,681,1132,669,1156,657,1210,643,1211,648,1158,662,1135,674,1110,686,1046,702"/>
+<area shape="rect" id="Node000022" href="$classdrain_1_1FuzzyIdentity.html" title="Identity function &#45; returns the input value." alt="" coords="1203,672,1350,697"/>
+<area shape="poly" id="edge31_Node000015_Node000022" title=" " alt="" coords="1045,700,1203,688,1203,693,1045,706"/>
+<area shape="rect" id="Node000023" href="$classdrain_1_1FuzzySigmoid.html" title="A smooth step function, by default from &#45;1.0 to +1.0." alt="" coords="1201,721,1352,747"/>
+<area shape="poly" id="edge32_Node000015_Node000023" title=" " alt="" coords="1045,712,1201,725,1201,730,1045,717"/>
+<area shape="rect" id="Node000024" href="$classdrain_1_1FuzzyStep.html" title="A simple linear transition from 0 to 1 ." alt="" coords="1213,771,1340,796"/>
+<area shape="poly" id="edge33_Node000015_Node000024" title=" " alt="" coords="1046,714,1110,730,1135,743,1158,756,1214,771,1212,776,1156,760,1132,748,1108,735,1045,720"/>
+<area shape="rect" id="Node000025" href="$classdrain_1_1FuzzyStepsoid.html" title="A smooth step function between 0.0 and 1.0. Increasing (decreasing) with positive (negative) width...." alt="" coords="1200,820,1353,845"/>
+<area shape="poly" id="edge34_Node000015_Node000025" title=" " alt="" coords="1046,708,1079,716,1111,731,1128,749,1136,769,1143,788,1159,805,1179,816,1201,823,1199,828,1177,821,1156,809,1138,791,1131,771,1124,752,1108,735,1078,721,1045,713"/>
+<area shape="rect" id="Node000026" href="$classdrain_1_1FuzzyTriangle.html" title="A basic triangular peak function with linear around the peak." alt="" coords="1203,869,1351,895"/>
+<area shape="poly" id="edge35_Node000015_Node000026" title=" " alt="" coords="1046,705,1080,713,1111,731,1125,746,1132,762,1136,794,1140,826,1146,840,1159,855,1180,867,1203,875,1201,880,1177,872,1156,859,1142,843,1135,827,1131,795,1127,763,1120,749,1108,735,1078,718,1045,711"/>
+<area shape="rect" id="Node000027" href="$classdrain_1_1FuzzyTwinPeaks.html" title="A function taking shape of two peaks, with a zero in the middle ." alt="" coords="1194,919,1359,944"/>
+<area shape="poly" id="edge36_Node000015_Node000027" title=" " alt="" coords="1045,704,1080,712,1111,731,1128,752,1136,774,1138,797,1136,819,1136,863,1143,884,1159,904,1175,916,1194,923,1192,928,1173,920,1155,908,1139,886,1131,864,1131,819,1132,797,1131,775,1124,755,1108,735,1078,717,1044,709"/>
 <area shape="rect" id="Node000032" href="$classdrain_1_1NegateFunctor.html" title="Inverts intensities: f&#39; = f_max &#45; f." alt="" coords="1218,351,1335,376"/>
 <area shape="poly" id="edge41_Node000031_Node000032" title=" " alt="" coords="1046,361,1218,361,1218,366,1046,366"/>
 <area shape="rect" id="Node000038" href="$classdrain_1_1image_1_1AverageMethod.html" title="DOC: Add class description." alt="" coords="621,1041,745,1067"/>
@@ -371,10 +371,10 @@
 <area shape="poly" id="edge192_Node000184_Node000185" title=" " alt="" coords="785,3885,908,3881,909,3887,785,3891"/>
 <area shape="rect" id="Node000187" href="$classrack_1_1VolumeOp.html" title=" " alt="" coords="880,3919,1068,3944"/>
 <area shape="poly" id="edge194_Node000186_Node000187" title=" " alt="" coords="779,3956,884,3941,885,3947,780,3962"/>
-<area shape="rect" id="Node000259" href="$classrack_1_1VolumeOp.html" title=" " alt="" coords="886,3968,1062,3993"/>
-<area shape="poly" id="edge266_Node000186_Node000259" title=" " alt="" coords="780,3973,886,3976,886,3981,780,3978"/>
-<area shape="rect" id="Node000261" href="$classrack_1_1VolumeOp.html" title=" " alt="" coords="877,4039,1071,4079"/>
-<area shape="poly" id="edge268_Node000186_Node000261" title=" " alt="" coords="765,3994,906,4037,905,4042,763,3999"/>
+<area shape="rect" id="Node000260" href="$classrack_1_1VolumeOp.html" title=" " alt="" coords="886,3968,1062,3993"/>
+<area shape="poly" id="edge267_Node000186_Node000260" title=" " alt="" coords="780,3973,886,3976,886,3981,780,3978"/>
+<area shape="rect" id="Node000262" href="$classrack_1_1VolumeOp.html" title=" " alt="" coords="877,4039,1071,4079"/>
+<area shape="poly" id="edge269_Node000186_Node000262" title=" " alt="" coords="765,3994,906,4037,905,4042,763,3999"/>
 <area shape="rect" id="Node000188" href="$classrack_1_1PolarProductOp.html" title="Base class for flat (2D) products computed in the polar coordinate system. Volume is used as input." alt="" coords="1215,3919,1338,3944"/>
 <area shape="poly" id="edge195_Node000187_Node000188" title=" " alt="" coords="1082,3929,1215,3929,1215,3934,1082,3934"/>
 <area shape="rect" id="Node000189" href="$classrack_1_1PolarSlidingWindowOp.html" title=" " alt="" coords="1445,3716,1701,3771"/>
@@ -451,102 +451,104 @@
 <area shape="poly" id="edge231_Node000223_Node000224" title=" " alt="" coords="1658,3662,1815,3633,1816,3638,1659,3667"/>
 <area shape="rect" id="Node000225" href="$classrack_1_1DetectorOp.html" title="Base class for anomaly detectors." alt="" coords="2043,3616,2139,3641"/>
 <area shape="poly" id="edge232_Node000224_Node000225" title=" " alt="" coords="1908,3626,2043,3626,2043,3631,1908,3631"/>
-<area shape="rect" id="Node000253" href="$classrack_1_1QualityCombinerOp.html" title="A quick QualityCombiner ." alt="" coords="2016,3665,2167,3691"/>
-<area shape="poly" id="edge260_Node000224_Node000253" title=" " alt="" coords="1908,3637,2030,3663,2029,3668,1907,3642"/>
-<area shape="rect" id="Node000254" href="$classrack_1_1RemoverOp.html" title="The simplest possible anomaly removal operator and the base class for more complex ones." alt="" coords="2042,3073,2141,3099"/>
-<area shape="poly" id="edge261_Node000224_Node000254" title=" " alt="" coords="1865,3602,2082,3098,2087,3100,1870,3605"/>
-<area shape="rect" id="Node000226" href="$classrack_1_1AltitudeOp.html" title="Computes attenuation caused by precipitation." alt="" coords="2255,3221,2345,3247"/>
-<area shape="poly" id="edge233_Node000225_Node000226" title=" " alt="" coords="2091,3602,2100,3533,2120,3440,2137,3391,2159,3342,2186,3296,2221,3256,2236,3245,2253,3238,2255,3243,2239,3250,2224,3260,2191,3300,2163,3345,2142,3393,2125,3442,2105,3534,2097,3602"/>
-<area shape="rect" id="Node000227" href="$classrack_1_1AttenuationOp.html" title="Computes attenuation caused by precipitation." alt="" coords="2242,3271,2358,3296"/>
-<area shape="poly" id="edge234_Node000225_Node000227" title=" " alt="" coords="2093,3601,2104,3541,2127,3462,2143,3419,2164,3378,2190,3339,2221,3305,2240,3293,2243,3297,2224,3309,2194,3343,2169,3381,2148,3422,2132,3463,2109,3542,2098,3602"/>
-<area shape="rect" id="Node000228" href="$classrack_1_1BiometOp.html" title="Detects birds and insects." alt="" coords="2257,3320,2343,3345"/>
-<area shape="poly" id="edge235_Node000225_Node000228" title=" " alt="" coords="2095,3602,2109,3550,2133,3483,2170,3414,2193,3383,2221,3355,2237,3344,2256,3337,2257,3342,2240,3349,2224,3359,2198,3386,2174,3417,2138,3486,2114,3551,2100,3603"/>
-<area shape="rect" id="Node000229" href="$classrack_1_1CCorOp.html" title="DOC: Add class description." alt="" coords="2265,3369,2335,3395"/>
-<area shape="poly" id="edge236_Node000225_Node000229" title=" " alt="" coords="2098,3602,2115,3559,2140,3506,2176,3451,2197,3426,2221,3404,2242,3392,2263,3385,2265,3390,2244,3397,2224,3408,2201,3430,2180,3454,2145,3508,2120,3561,2103,3604"/>
-<area shape="rect" id="Node000230" href="$classrack_1_1ClutterOp.html" title="Based on pre&#45;computed clutter map, scales the clutter probability for desired sweeps." alt="" coords="2258,3419,2342,3444"/>
-<area shape="poly" id="edge237_Node000225_Node000230" title=" " alt="" coords="2103,3602,2148,3528,2182,3488,2221,3453,2257,3437,2259,3442,2224,3458,2185,3492,2153,3532,2107,3605"/>
-<area shape="rect" id="Node000231" href="$classrack_1_1DefaultOp.html" title="Simply, &quot;detects&quot; precipitation ie sets its probability." alt="" coords="2256,3468,2344,3493"/>
-<area shape="poly" id="edge238_Node000225_Node000231" title=" " alt="" coords="2109,3604,2157,3553,2188,3526,2221,3502,2255,3488,2257,3493,2224,3507,2191,3530,2160,3557,2113,3607"/>
-<area shape="rect" id="Node000232" href="$classrack_1_1DopplerNoiseOp.html" title="Detects suspicious variance in Doppler speed (VRAD)." alt="" coords="2236,3517,2364,3543"/>
-<area shape="poly" id="edge239_Node000225_Node000232" title=" " alt="" coords="2122,3606,2168,3579,2222,3552,2252,3540,2254,3545,2224,3556,2171,3583,2125,3611"/>
-<area shape="rect" id="Node000233" href="$classrack_1_1EmitterOp.html" title="A quick emitter detection based on subtracting horizontal window medians by vertical ones." alt="" coords="2256,3567,2344,3592"/>
-<area shape="poly" id="edge240_Node000225_Node000233" title=" " alt="" coords="2152,3612,2255,3587,2257,3592,2153,3617"/>
-<area shape="rect" id="Node000234" href="$classrack_1_1ExtAndreOp.html" title="Base class for radar data processors." alt="" coords="2251,3616,2349,3641"/>
-<area shape="poly" id="edge241_Node000225_Node000234" title=" " alt="" coords="2153,3626,2250,3626,2250,3631,2153,3631"/>
-<area shape="rect" id="Node000235" href="$classrack_1_1FuzzyDetectorOp.html" title="Base class for BirdOp and InsectOp." alt="" coords="2233,3665,2367,3691"/>
-<area shape="poly" id="edge242_Node000225_Node000235" title=" " alt="" coords="2153,3640,2246,3663,2245,3668,2152,3646"/>
-<area shape="rect" id="Node000241" href="$classrack_1_1HydroClassBasedOp.html" title="Sets probabilities of non&#45;meteorological echoes based on precomputed hydrometeor classification." alt="" coords="2223,3715,2377,3740"/>
-<area shape="poly" id="edge248_Node000225_Node000241" title=" " alt="" coords="2154,3640,2176,3650,2192,3663,2201,3676,2210,3688,2224,3700,2250,3712,2248,3717,2221,3704,2206,3691,2197,3679,2188,3667,2173,3655,2151,3645"/>
-<area shape="rect" id="Node000242" href="$classrack_1_1JammingOp.html" title="A detector for widespread electromagnetic interference." alt="" coords="2251,3764,2349,3789"/>
-<area shape="poly" id="edge249_Node000225_Node000242" title=" " alt="" coords="2154,3637,2176,3651,2188,3663,2195,3676,2201,3701,2207,3726,2214,3738,2224,3749,2252,3765,2249,3769,2221,3753,2209,3741,2202,3728,2196,3702,2190,3678,2184,3666,2173,3655,2151,3642"/>
-<area shape="rect" id="Node000243" href="$classrack_1_1LineOp.html" title="Quick emitter detection based on subtracting a horizontal segment lengths by inversed vertical segmen..." alt="" coords="2267,3813,2333,3839"/>
-<area shape="poly" id="edge250_Node000225_Node000243" title=" " alt="" coords="2154,3636,2176,3651,2191,3670,2199,3689,2202,3727,2204,3764,2211,3782,2224,3800,2244,3813,2267,3820,2266,3825,2242,3818,2221,3804,2206,3785,2199,3765,2196,3727,2194,3690,2187,3672,2173,3655,2151,3641"/>
-<area shape="rect" id="Node000244" href="$classrack_1_1NonMetOp.html" title="Marks bins with low RhoHV value as probable anomalies." alt="" coords="2255,3863,2345,3888"/>
-<area shape="poly" id="edge251_Node000225_Node000244" title=" " alt="" coords="2153,3636,2177,3651,2195,3676,2203,3702,2204,3727,2202,3752,2199,3777,2200,3801,2208,3825,2225,3849,2239,3860,2256,3867,2254,3872,2236,3865,2221,3853,2203,3828,2195,3802,2194,3777,2196,3752,2198,3727,2197,3703,2190,3679,2173,3655,2151,3640"/>
-<area shape="rect" id="Node000245" href="$classrack_1_1PrecipOp.html" title="Simply, &quot;detects&quot; precipitation ie sets its probability." alt="" coords="2260,3912,2340,3937"/>
-<area shape="poly" id="edge252_Node000225_Node000245" title=" " alt="" coords="2154,3635,2177,3651,2198,3683,2206,3714,2206,3746,2202,3777,2197,3807,2197,3838,2205,3868,2225,3899,2241,3911,2261,3918,2259,3923,2238,3916,2221,3902,2200,3870,2192,3839,2192,3807,2196,3776,2201,3745,2201,3715,2193,3685,2173,3655,2151,3640"/>
-<area shape="rect" id="Node000246" href="$classrack_1_1ShipFastOp.html" title="Detects ships." alt="" coords="2253,3961,2347,3987"/>
-<area shape="poly" id="edge253_Node000225_Node000246" title=" " alt="" coords="2154,3635,2177,3651,2201,3689,2210,3727,2208,3764,2202,3801,2195,3838,2193,3875,2202,3911,2225,3948,2238,3959,2254,3966,2251,3971,2235,3963,2221,3952,2197,3913,2188,3875,2190,3838,2196,3801,2203,3764,2205,3727,2196,3691,2173,3655,2151,3639"/>
-<area shape="rect" id="Node000247" href="$classrack_1_1ShipOp.html" title="Detects ships." alt="" coords="2266,4011,2334,4036"/>
-<area shape="poly" id="edge254_Node000225_Node000247" title=" " alt="" coords="2154,3635,2177,3651,2193,3673,2204,3696,2214,3740,2211,3783,2202,3826,2193,3869,2190,3911,2198,3954,2209,3976,2225,3997,2244,4011,2267,4018,2265,4023,2241,4016,2221,4001,2204,3979,2193,3956,2184,3912,2188,3868,2197,3825,2205,3782,2208,3740,2199,3697,2189,3676,2173,3655,2151,3639"/>
-<area shape="rect" id="Node000248" href="$classrack_1_1SpeckleOp.html" title="DOC: Add class description." alt="" coords="2255,4060,2345,4085"/>
-<area shape="poly" id="edge255_Node000225_Node000248" title=" " alt="" coords="2154,3635,2177,3651,2195,3677,2207,3702,2215,3727,2217,3752,2213,3802,2202,3851,2191,3899,2186,3948,2189,3973,2195,3997,2207,4022,2225,4047,2238,4058,2255,4065,2253,4070,2236,4063,2221,4050,2202,4025,2190,3999,2183,3974,2181,3948,2185,3899,2197,3850,2208,3801,2212,3752,2209,3728,2203,3704,2191,3679,2173,3655,2151,3639"/>
-<area shape="rect" id="Node000249" href="$classrack_1_1SunOp.html" title="Detects birds and insects." alt="" coords="2268,4109,2332,4135"/>
-<area shape="poly" id="edge256_Node000225_Node000249" title=" " alt="" coords="2154,3635,2177,3651,2197,3680,2211,3708,2218,3737,2221,3765,2215,3821,2202,3875,2188,3930,2183,3985,2185,4012,2192,4040,2205,4068,2225,4096,2245,4111,2269,4118,2267,4123,2242,4115,2221,4100,2200,4071,2187,4042,2180,4013,2177,3985,2183,3929,2197,3874,2210,3820,2216,3765,2213,3738,2206,3710,2193,3682,2173,3655,2151,3639"/>
-<area shape="rect" id="Node000250" href="$classrack_1_1TestOp.html" title="DOC: Add class description." alt="" coords="2267,4159,2333,4184"/>
-<area shape="poly" id="edge257_Node000225_Node000250" title=" " alt="" coords="2154,3635,2177,3651,2199,3683,2214,3715,2222,3746,2225,3778,2218,3839,2202,3900,2186,3961,2179,4022,2181,4052,2189,4083,2203,4114,2225,4145,2244,4160,2267,4167,2266,4172,2241,4164,2221,4149,2198,4117,2184,4085,2176,4053,2174,4022,2181,3960,2197,3899,2212,3838,2219,3778,2217,3747,2209,3717,2195,3686,2173,3655,2151,3639"/>
-<area shape="rect" id="Node000251" href="$classrack_1_1TimeOp.html" title="A radio interference detector." alt="" coords="2263,3123,2337,3148"/>
-<area shape="poly" id="edge258_Node000225_Node000251" title=" " alt="" coords="2089,3602,2092,3517,2097,3461,2108,3399,2124,3334,2147,3270,2179,3211,2221,3157,2240,3144,2262,3137,2264,3142,2243,3149,2224,3161,2184,3213,2152,3273,2129,3336,2113,3400,2103,3462,2097,3518,2094,3602"/>
-<area shape="rect" id="Node000252" href="$classrack_1_1ZDRvarOp.html" title="DOC: Add class description." alt="" coords="2255,3172,2345,3197"/>
-<area shape="poly" id="edge259_Node000225_Node000252" title=" " alt="" coords="2090,3602,2095,3526,2114,3420,2130,3363,2153,3306,2183,3254,2221,3207,2237,3195,2254,3188,2256,3193,2239,3200,2224,3211,2187,3257,2158,3309,2135,3365,2119,3421,2101,3526,2095,3603"/>
-<area shape="rect" id="Node000236" href="$classrack_1_1ChaffOp.html" title="DOC: Add class description." alt="" coords="2456,3715,2531,3740"/>
-<area shape="poly" id="edge243_Node000235_Node000236" title=" " alt="" coords="2364,3692,2456,3715,2455,3721,2363,3697"/>
-<area shape="rect" id="Node000237" href="$classrack_1_1DualPolBioMetOp.html" title="DOC: Add class description." alt="" coords="2425,3616,2561,3641"/>
-<area shape="poly" id="edge244_Node000235_Node000237" title=" " alt="" coords="2363,3659,2442,3639,2443,3644,2364,3665"/>
-<area shape="rect" id="Node000240" href="$classrack_1_1NonMet2Op.html" title="Marks bins with low RhoHV value as probable anomalies." alt="" coords="2444,3665,2543,3691"/>
-<area shape="poly" id="edge247_Node000235_Node000240" title=" " alt="" coords="2381,3675,2444,3675,2444,3681,2381,3681"/>
-<area shape="rect" id="Node000238" href="$classrack_1_1BirdOp.html" title="DOC: Add class description." alt="" coords="2615,3591,2682,3616"/>
-<area shape="poly" id="edge245_Node000237_Node000238" title=" " alt="" coords="2575,3613,2615,3606,2616,3611,2576,3618"/>
-<area shape="rect" id="Node000239" href="$classrack_1_1InsectOp.html" title="DOC: Add class description." alt="" coords="2609,3640,2688,3665"/>
-<area shape="poly" id="edge246_Node000237_Node000239" title=" " alt="" coords="2575,3639,2609,3644,2609,3649,2575,3644"/>
-<area shape="rect" id="Node000255" href="$classrack_1_1DamperOp.html" title=" " alt="" coords="2254,3024,2346,3049"/>
-<area shape="poly" id="edge262_Node000254_Node000255" title=" " alt="" coords="2154,3069,2253,3045,2254,3050,2155,3074"/>
-<area shape="rect" id="Node000256" href="$classrack_1_1GapFillOpBase.html" title="The base class for operators removing detected anomalies by overriding low&#45;quality pixels with neighb..." alt="" coords="2241,3073,2359,3099"/>
-<area shape="poly" id="edge263_Node000254_Node000256" title=" " alt="" coords="2154,3083,2241,3083,2241,3089,2154,3089"/>
-<area shape="rect" id="Node000257" href="$classrack_1_1GapFillOp.html" title="A simple gap filler based on distance transformation." alt="" coords="2451,3049,2536,3075"/>
-<area shape="poly" id="edge264_Node000256_Node000257" title=" " alt="" coords="2372,3074,2450,3065,2451,3070,2373,3080"/>
-<area shape="rect" id="Node000258" href="$classrack_1_1GapFillRecOp.html" title="Recursive, &#39;splinic&#39; gap filler based on fast averaging." alt="" coords="2439,3099,2548,3124"/>
-<area shape="poly" id="edge265_Node000256_Node000258" title=" " alt="" coords="2373,3093,2439,3102,2438,3107,2372,3098"/>
-<area shape="rect" id="Node000260" href="$classrack_1_1PseudoRhiOp.html" title="Pseudo Range&#45;Height indicator." alt="" coords="1223,3968,1331,3993"/>
-<area shape="poly" id="edge267_Node000259_Node000260" title=" " alt="" coords="1076,3978,1223,3978,1223,3983,1076,3983"/>
-<area shape="rect" id="Node000262" href="$classrack_1_1VerticalIntersectionOp.html" title=" " alt="" coords="1193,4116,1360,4141"/>
-<area shape="poly" id="edge269_Node000261_Node000262" title=" " alt="" coords="1066,4080,1158,4102,1211,4113,1210,4119,1157,4107,1065,4085"/>
-<area shape="rect" id="Node000263" href="$classrack_1_1VerticalProfileOp.html" title="Computes vertical profiles of reflectivity (DBZH), including raw and polarized reflectivity." alt="" coords="1211,4017,1342,4043"/>
-<area shape="poly" id="edge270_Node000261_Node000263" title=" " alt="" coords="1085,4046,1211,4034,1211,4039,1085,4051"/>
-<area shape="rect" id="Node000264" href="$classrack_1_1VerticalWindProfileOp.html" title="Computes vertical profiles of reflectivity (DBZH), including raw and polarized reflectivity." alt="" coords="1195,4067,1358,4092"/>
-<area shape="poly" id="edge271_Node000261_Node000264" title=" " alt="" coords="1085,4064,1195,4071,1195,4077,1085,4069"/>
-<area shape="rect" id="Node000269" href="$classdrain_1_1Context.html" title=" " alt="" coords="14,3827,87,3852"/>
-<area shape="rect" id="Node000268" href="$classdrain_1_1SmartContext.html" title=" " alt="" coords="175,3851,287,3876"/>
-<area shape="poly" id="edge272_Node000269_Node000268" title=" " alt="" coords="102,3843,176,3853,175,3859,101,3849"/>
-<area shape="poly" id="edge273_Node000268_Node000266" title=" " alt="" coords="301,3853,393,3842,394,3847,301,3858"/>
-<area shape="rect" id="Node000270" href="$classdrain_1_1ContextKit.html" title="Utilities." alt="" coords="5,3876,96,3901"/>
-<area shape="poly" id="edge274_Node000270_Node000268" title=" " alt="" coords="109,3878,175,3869,175,3874,110,3883"/>
+<area shape="rect" id="Node000254" href="$classrack_1_1QualityCombinerOp.html" title="A quick QualityCombiner ." alt="" coords="2016,3665,2167,3691"/>
+<area shape="poly" id="edge261_Node000224_Node000254" title=" " alt="" coords="1908,3637,2030,3663,2029,3668,1907,3642"/>
+<area shape="rect" id="Node000255" href="$classrack_1_1RemoverOp.html" title="The simplest possible anomaly removal operator and the base class for more complex ones." alt="" coords="2042,3048,2141,3073"/>
+<area shape="poly" id="edge262_Node000224_Node000255" title=" " alt="" coords="1865,3602,2082,3073,2087,3075,1870,3604"/>
+<area shape="rect" id="Node000226" href="$classrack_1_1AltitudeOp.html" title="Computes attenuation caused by precipitation." alt="" coords="2255,3196,2345,3221"/>
+<area shape="poly" id="edge233_Node000225_Node000226" title=" " alt="" coords="2091,3602,2097,3530,2117,3430,2133,3377,2156,3324,2184,3274,2221,3231,2236,3220,2254,3213,2256,3218,2239,3224,2224,3235,2189,3277,2160,3326,2138,3378,2122,3432,2103,3530,2096,3603"/>
+<area shape="rect" id="Node000227" href="$classrack_1_1AttenuationOp.html" title="Computes attenuation caused by precipitation." alt="" coords="2242,3245,2358,3271"/>
+<area shape="poly" id="edge234_Node000225_Node000227" title=" " alt="" coords="2092,3602,2102,3537,2123,3451,2140,3405,2161,3360,2188,3317,2221,3280,2240,3267,2243,3272,2224,3284,2192,3321,2166,3362,2145,3407,2128,3453,2107,3538,2097,3603"/>
+<area shape="rect" id="Node000228" href="$classrack_1_1BiometOp.html" title="Detects birds and insects." alt="" coords="2257,3295,2343,3320"/>
+<area shape="poly" id="edge235_Node000225_Node000228" title=" " alt="" coords="2094,3602,2106,3546,2130,3472,2146,3434,2167,3396,2192,3360,2221,3329,2237,3318,2255,3311,2257,3316,2240,3323,2224,3333,2196,3364,2171,3399,2151,3436,2135,3474,2112,3547,2099,3603"/>
+<area shape="rect" id="Node000229" href="$classrack_1_1CCorOp.html" title="DOC: Add class description." alt="" coords="2265,3344,2335,3369"/>
+<area shape="poly" id="edge236_Node000225_Node000229" title=" " alt="" coords="2097,3602,2112,3554,2137,3494,2173,3432,2195,3404,2221,3379,2242,3366,2264,3359,2265,3364,2244,3371,2224,3383,2199,3407,2177,3435,2141,3497,2117,3556,2102,3603"/>
+<area shape="rect" id="Node000230" href="$classrack_1_1ClutterOp.html" title="Based on pre&#45;computed clutter map, scales the clutter probability for desired sweeps." alt="" coords="2258,3393,2342,3419"/>
+<area shape="poly" id="edge237_Node000225_Node000230" title=" " alt="" coords="2100,3602,2118,3564,2144,3517,2178,3469,2221,3428,2257,3411,2259,3416,2224,3432,2183,3473,2148,3520,2123,3566,2105,3604"/>
+<area shape="rect" id="Node000231" href="$classrack_1_1DefaultOp.html" title="Simply, &quot;detects&quot; precipitation ie sets its probability." alt="" coords="2256,3443,2344,3468"/>
+<area shape="poly" id="edge238_Node000225_Node000231" title=" " alt="" coords="2105,3603,2152,3540,2184,3506,2221,3477,2255,3462,2257,3467,2224,3482,2188,3510,2156,3544,2110,3606"/>
+<area shape="rect" id="Node000232" href="$classrack_1_1DopplerNoiseOp.html" title="Detects suspicious variance in Doppler speed (VRAD)." alt="" coords="2236,3492,2364,3517"/>
+<area shape="poly" id="edge239_Node000225_Node000232" title=" " alt="" coords="2114,3605,2162,3565,2221,3526,2248,3515,2250,3520,2224,3531,2165,3569,2118,3609"/>
+<area shape="rect" id="Node000233" href="$classrack_1_1EmitterOp.html" title="A quick emitter detection based on subtracting horizontal window medians by vertical ones." alt="" coords="2256,3541,2344,3567"/>
+<area shape="poly" id="edge240_Node000225_Node000233" title=" " alt="" coords="2135,3608,2222,3575,2256,3564,2258,3569,2224,3581,2137,3613"/>
+<area shape="rect" id="Node000234" href="$classrack_1_1ExtAndreOp.html" title="Base class for radar data processors." alt="" coords="2251,3591,2349,3616"/>
+<area shape="poly" id="edge241_Node000225_Node000234" title=" " alt="" coords="2152,3619,2250,3607,2251,3612,2153,3624"/>
+<area shape="rect" id="Node000235" href="$classrack_1_1FuzzyDetectorOp.html" title="Base class for BirdOp and InsectOp." alt="" coords="2233,3640,2367,3665"/>
+<area shape="poly" id="edge242_Node000225_Node000235" title=" " alt="" coords="2153,3633,2233,3642,2233,3648,2153,3638"/>
+<area shape="rect" id="Node000241" href="$classrack_1_1HydroClassBasedOp.html" title="Sets probabilities of non&#45;meteorological echoes based on precomputed hydrometeor classification." alt="" coords="2223,3689,2377,3715"/>
+<area shape="poly" id="edge248_Node000225_Node000241" title=" " alt="" coords="2154,3642,2176,3650,2224,3674,2258,3687,2256,3692,2222,3679,2174,3655,2152,3647"/>
+<area shape="rect" id="Node000242" href="$classrack_1_1JammingOp.html" title="A detector for widespread electromagnetic interference." alt="" coords="2251,3739,2349,3764"/>
+<area shape="poly" id="edge249_Node000225_Node000242" title=" " alt="" coords="2153,3638,2176,3651,2193,3669,2201,3688,2209,3706,2224,3724,2252,3738,2249,3743,2221,3728,2204,3709,2196,3690,2189,3672,2173,3655,2151,3643"/>
+<area shape="rect" id="Node000243" href="$classrack_1_1LineOp.html" title="Quick emitter detection based on subtracting a horizontal segment lengths by inversed vertical segmen..." alt="" coords="2267,3788,2333,3813"/>
+<area shape="poly" id="edge250_Node000225_Node000243" title=" " alt="" coords="2154,3637,2176,3651,2190,3666,2197,3682,2202,3713,2206,3744,2212,3759,2224,3773,2245,3786,2267,3794,2266,3799,2242,3791,2221,3777,2208,3762,2201,3745,2196,3714,2192,3684,2185,3669,2173,3655,2151,3641"/>
+<area shape="rect" id="Node000244" href="$classrack_1_1MarkSectorOp.html" title="Create rectangular fake anomaly (value) and &#39;detect&#39; it with desired probability (prob)" alt="" coords="2243,3837,2357,3863"/>
+<area shape="poly" id="edge251_Node000225_Node000244" title=" " alt="" coords="2154,3636,2176,3651,2193,3673,2201,3695,2202,3739,2202,3782,2209,3803,2225,3824,2244,3837,2241,3842,2221,3828,2205,3806,2197,3783,2196,3739,2195,3696,2188,3675,2173,3655,2151,3641"/>
+<area shape="rect" id="Node000245" href="$classrack_1_1NonMetOp.html" title="Marks bins with low RhoHV value as probable anomalies." alt="" coords="2255,3887,2345,3912"/>
+<area shape="poly" id="edge252_Node000225_Node000245" title=" " alt="" coords="2154,3635,2177,3651,2196,3679,2204,3708,2205,3736,2202,3764,2198,3792,2199,3819,2206,3846,2225,3874,2239,3884,2255,3891,2253,3896,2236,3889,2221,3877,2201,3848,2193,3820,2193,3791,2196,3763,2200,3736,2199,3709,2191,3682,2173,3655,2151,3640"/>
+<area shape="rect" id="Node000246" href="$classrack_1_1PrecipOp.html" title="Simply, &quot;detects&quot; precipitation ie sets its probability." alt="" coords="2260,3936,2340,3961"/>
+<area shape="poly" id="edge253_Node000225_Node000246" title=" " alt="" coords="2154,3636,2177,3651,2199,3686,2208,3720,2207,3755,2202,3789,2196,3822,2195,3856,2203,3889,2225,3923,2241,3935,2261,3942,2259,3947,2238,3940,2221,3926,2198,3891,2190,3856,2191,3822,2196,3788,2202,3754,2203,3721,2194,3688,2173,3655,2151,3640"/>
+<area shape="rect" id="Node000247" href="$classrack_1_1ShipFastOp.html" title="Detects ships." alt="" coords="2253,3985,2347,4011"/>
+<area shape="poly" id="edge254_Node000225_Node000247" title=" " alt="" coords="2154,3635,2177,3651,2192,3672,2203,3692,2212,3733,2209,3774,2202,3813,2194,3853,2192,3893,2200,3932,2210,3952,2225,3972,2238,3983,2254,3990,2251,3995,2235,3987,2221,3976,2205,3955,2195,3934,2186,3893,2189,3852,2196,3812,2204,3773,2206,3734,2198,3694,2188,3674,2173,3655,2151,3639"/>
+<area shape="rect" id="Node000248" href="$classrack_1_1ShipOp.html" title="Detects ships." alt="" coords="2266,4035,2334,4060"/>
+<area shape="poly" id="edge255_Node000225_Node000248" title=" " alt="" coords="2154,3635,2177,3651,2194,3675,2206,3699,2213,3722,2215,3746,2212,3792,2202,3838,2192,3884,2188,3929,2191,3952,2197,3975,2208,3998,2225,4021,2244,4035,2267,4042,2265,4047,2241,4040,2221,4025,2203,4001,2192,3977,2185,3953,2183,3929,2186,3883,2197,3837,2207,3791,2210,3746,2207,3723,2201,3701,2190,3678,2173,3655,2151,3639"/>
+<area shape="rect" id="Node000249" href="$classrack_1_1SpeckleOp.html" title="DOC: Add class description." alt="" coords="2255,4084,2345,4109"/>
+<area shape="poly" id="edge256_Node000225_Node000249" title=" " alt="" coords="2154,3635,2177,3651,2196,3678,2209,3705,2216,3732,2219,3759,2214,3811,2202,3863,2190,3914,2184,3966,2187,3992,2194,4018,2206,4044,2225,4071,2239,4082,2256,4089,2254,4094,2236,4087,2221,4074,2201,4047,2189,4020,2182,3993,2179,3966,2184,3914,2197,3862,2209,3810,2214,3759,2211,3733,2204,3707,2192,3681,2173,3655,2151,3639"/>
+<area shape="rect" id="Node000250" href="$classrack_1_1SunOp.html" title="Detects birds and insects." alt="" coords="2268,4133,2332,4159"/>
+<area shape="poly" id="edge257_Node000225_Node000250" title=" " alt="" coords="2154,3635,2177,3651,2198,3681,2212,3712,2220,3741,2223,3771,2217,3830,2202,3887,2187,3945,2181,4003,2183,4032,2191,4061,2204,4090,2225,4120,2245,4135,2269,4142,2267,4147,2242,4139,2221,4124,2199,4093,2186,4063,2178,4033,2176,4003,2182,3944,2197,3886,2211,3829,2217,3771,2215,3742,2207,3713,2194,3684,2173,3655,2151,3639"/>
+<area shape="rect" id="Node000251" href="$classrack_1_1TestOp.html" title="A helper class for new developments." alt="" coords="2267,4183,2333,4208"/>
+<area shape="poly" id="edge258_Node000225_Node000251" title=" " alt="" coords="2154,3635,2177,3651,2189,3671,2197,3696,2206,3759,2206,3832,2202,3912,2198,3991,2198,4065,2205,4126,2213,4151,2225,4170,2244,4184,2267,4191,2266,4196,2241,4189,2221,4173,2209,4153,2200,4127,2192,4065,2192,3991,2196,3912,2200,3832,2200,3759,2192,3698,2184,3673,2173,3654,2151,3639"/>
+<area shape="rect" id="Node000252" href="$classrack_1_1TimeOp.html" title="A radio interference detector." alt="" coords="2263,3097,2337,3123"/>
+<area shape="poly" id="edge259_Node000225_Node000252" title=" " alt="" coords="2094,3602,2109,3500,2137,3359,2154,3288,2174,3223,2196,3169,2221,3132,2240,3119,2262,3111,2264,3116,2243,3123,2225,3136,2201,3172,2179,3225,2159,3289,2142,3360,2115,3501,2099,3603"/>
+<area shape="rect" id="Node000253" href="$classrack_1_1ZDRvarOp.html" title="DOC: Add class description." alt="" coords="2255,3147,2345,3172"/>
+<area shape="poly" id="edge260_Node000225_Node000253" title=" " alt="" coords="2090,3602,2094,3522,2100,3468,2111,3409,2127,3348,2150,3288,2181,3231,2221,3181,2236,3170,2254,3163,2256,3168,2239,3175,2225,3185,2185,3234,2155,3290,2132,3350,2116,3410,2105,3469,2099,3522,2095,3603"/>
+<area shape="rect" id="Node000236" href="$classrack_1_1ChaffOp.html" title="DOC: Add class description." alt="" coords="2456,3689,2531,3715"/>
+<area shape="poly" id="edge243_Node000235_Node000236" title=" " alt="" coords="2364,3666,2456,3690,2455,3695,2363,3671"/>
+<area shape="rect" id="Node000237" href="$classrack_1_1DualPolBioMetOp.html" title="DOC: Add class description." alt="" coords="2425,3591,2561,3616"/>
+<area shape="poly" id="edge244_Node000235_Node000237" title=" " alt="" coords="2363,3634,2442,3614,2443,3619,2364,3639"/>
+<area shape="rect" id="Node000240" href="$classrack_1_1NonMet2Op.html" title="Marks bins with low RhoHV value as probable anomalies." alt="" coords="2444,3640,2543,3665"/>
+<area shape="poly" id="edge247_Node000235_Node000240" title=" " alt="" coords="2381,3650,2444,3650,2444,3655,2381,3655"/>
+<area shape="rect" id="Node000238" href="$classrack_1_1BirdOp.html" title="DOC: Add class description." alt="" coords="2615,3565,2682,3591"/>
+<area shape="poly" id="edge245_Node000237_Node000238" title=" " alt="" coords="2575,3587,2615,3581,2616,3586,2576,3593"/>
+<area shape="rect" id="Node000239" href="$classrack_1_1InsectOp.html" title="DOC: Add class description." alt="" coords="2609,3615,2688,3640"/>
+<area shape="poly" id="edge246_Node000237_Node000239" title=" " alt="" coords="2575,3613,2609,3619,2609,3624,2575,3619"/>
+<area shape="rect" id="Node000256" href="$classrack_1_1DamperOp.html" title=" " alt="" coords="2254,2999,2346,3024"/>
+<area shape="poly" id="edge263_Node000255_Node000256" title=" " alt="" coords="2154,3043,2253,3019,2254,3025,2155,3049"/>
+<area shape="rect" id="Node000257" href="$classrack_1_1GapFillOpBase.html" title="The base class for operators removing detected anomalies by overriding low&#45;quality pixels with neighb..." alt="" coords="2241,3048,2359,3073"/>
+<area shape="poly" id="edge264_Node000255_Node000257" title=" " alt="" coords="2154,3058,2241,3058,2241,3063,2154,3063"/>
+<area shape="rect" id="Node000258" href="$classrack_1_1GapFillOp.html" title="A simple gap filler based on distance transformation." alt="" coords="2451,3024,2536,3049"/>
+<area shape="poly" id="edge265_Node000257_Node000258" title=" " alt="" coords="2372,3049,2450,3039,2451,3045,2373,3054"/>
+<area shape="rect" id="Node000259" href="$classrack_1_1GapFillRecOp.html" title="Recursive, &#39;splinic&#39; gap filler based on fast averaging." alt="" coords="2439,3073,2548,3099"/>
+<area shape="poly" id="edge266_Node000257_Node000259" title=" " alt="" coords="2373,3067,2439,3076,2438,3082,2372,3073"/>
+<area shape="rect" id="Node000261" href="$classrack_1_1PseudoRhiOp.html" title="Pseudo Range&#45;Height indicator." alt="" coords="1223,3968,1331,3993"/>
+<area shape="poly" id="edge268_Node000260_Node000261" title=" " alt="" coords="1076,3978,1223,3978,1223,3983,1076,3983"/>
+<area shape="rect" id="Node000263" href="$classrack_1_1VerticalIntersectionOp.html" title=" " alt="" coords="1193,4116,1360,4141"/>
+<area shape="poly" id="edge270_Node000262_Node000263" title=" " alt="" coords="1066,4080,1158,4102,1211,4113,1210,4119,1157,4107,1065,4085"/>
+<area shape="rect" id="Node000264" href="$classrack_1_1VerticalProfileOp.html" title="Computes vertical profiles of reflectivity (DBZH), including raw and polarized reflectivity." alt="" coords="1211,4017,1342,4043"/>
+<area shape="poly" id="edge271_Node000262_Node000264" title=" " alt="" coords="1085,4046,1211,4034,1211,4039,1085,4051"/>
+<area shape="rect" id="Node000265" href="$classrack_1_1VerticalWindProfileOp.html" title="Computes vertical profiles of reflectivity (DBZH), including raw and polarized reflectivity." alt="" coords="1195,4067,1358,4092"/>
+<area shape="poly" id="edge272_Node000262_Node000265" title=" " alt="" coords="1085,4064,1195,4071,1195,4077,1085,4069"/>
+<area shape="rect" id="Node000270" href="$classdrain_1_1Context.html" title=" " alt="" coords="14,3827,87,3852"/>
+<area shape="rect" id="Node000269" href="$classdrain_1_1SmartContext.html" title=" " alt="" coords="175,3851,287,3876"/>
+<area shape="poly" id="edge273_Node000270_Node000269" title=" " alt="" coords="102,3843,176,3853,175,3859,101,3849"/>
+<area shape="poly" id="edge274_Node000269_Node000267" title=" " alt="" coords="301,3853,393,3842,394,3847,301,3858"/>
+<area shape="rect" id="Node000271" href="$classdrain_1_1ContextKit.html" title="Utilities." alt="" coords="5,3876,96,3901"/>
+<area shape="poly" id="edge275_Node000271_Node000269" title=" " alt="" coords="109,3878,175,3869,175,3874,110,3883"/>
 <area shape="rect" id="Node000062" href="$structdrain_1_1image_1_1FunctorWrapper.html" title="Helper class that only ensures that functor is initialized before ImageOp." alt="" coords="601,1535,764,1560"/>
-<area shape="poly" id="edge275_Node000062_Node000061" title=" " alt="" coords="775,1530,789,1520,805,1499,812,1477,813,1455,812,1432,810,1409,811,1386,819,1363,837,1341,854,1329,874,1321,876,1326,857,1334,841,1345,824,1366,817,1387,815,1409,817,1432,819,1455,817,1478,810,1501,793,1524,778,1535"/>
-<area shape="poly" id="edge276_Node000062_Node000063" title=" " alt="" coords="775,1529,789,1520,801,1507,807,1493,812,1464,817,1435,824,1420,837,1405,867,1387,870,1392,840,1409,828,1423,822,1436,817,1465,813,1495,805,1510,792,1524,778,1534"/>
-<area shape="poly" id="edge277_Node000062_Node000064" title=" " alt="" coords="775,1527,789,1520,804,1505,812,1489,820,1472,837,1456,873,1440,910,1432,911,1438,874,1445,840,1460,825,1475,817,1491,809,1508,792,1524,778,1532"/>
-<area shape="rect" id="Node000271" href="$classrack_1_1GraphicsContext.html" title=" " alt="" coords="166,3900,297,3925"/>
-<area shape="poly" id="edge278_Node000271_Node000266" title=" " alt="" coords="294,3894,318,3886,415,3848,417,3853,320,3891,296,3899"/>
-<area shape="rect" id="Node000272" href="$classrack_1_1Hdf5Context.html" title=" " alt="" coords="179,3949,283,3975"/>
-<area shape="poly" id="edge279_Node000272_Node000266" title=" " alt="" coords="295,3945,317,3936,352,3915,384,3891,431,3849,435,3853,387,3895,355,3920,320,3940,297,3950"/>
-<area shape="rect" id="Node000273" href="$classrack_1_1ImageContext.html" title=" " alt="" coords="174,3752,289,3777"/>
-<area shape="poly" id="edge280_Node000273_Node000266" title=" " alt="" coords="296,3779,320,3786,416,3823,414,3828,318,3791,294,3784"/>
-<area shape="rect" id="Node000265" href="$classrack_1_1ProductConf.html" title="Shared properties for meteorological products and Cartesian products (composites and single&#45;radar ima..." alt="" coords="181,3703,282,3728"/>
-<area shape="poly" id="edge282_Node000265_Node000266" title=" " alt="" coords="296,3727,320,3737,354,3757,386,3781,434,3823,431,3827,383,3785,351,3762,317,3742,294,3732"/>
-<area shape="poly" id="edge281_Node000265_Node000176" title=" " alt="" coords="296,3713,395,3713,395,3718,296,3718"/>
+<area shape="poly" id="edge276_Node000062_Node000061" title=" " alt="" coords="775,1530,789,1520,805,1499,812,1477,813,1455,812,1432,810,1409,811,1386,819,1363,837,1341,854,1329,874,1321,876,1326,857,1334,841,1345,824,1366,817,1387,815,1409,817,1432,819,1455,817,1478,810,1501,793,1524,778,1535"/>
+<area shape="poly" id="edge277_Node000062_Node000063" title=" " alt="" coords="775,1529,789,1520,801,1507,807,1493,812,1464,817,1435,824,1420,837,1405,867,1387,870,1392,840,1409,828,1423,822,1436,817,1465,813,1495,805,1510,792,1524,778,1534"/>
+<area shape="poly" id="edge278_Node000062_Node000064" title=" " alt="" coords="775,1527,789,1520,804,1505,812,1489,820,1472,837,1456,873,1440,910,1432,911,1438,874,1445,840,1460,825,1475,817,1491,809,1508,792,1524,778,1532"/>
+<area shape="rect" id="Node000272" href="$classrack_1_1GraphicsContext.html" title=" " alt="" coords="166,3900,297,3925"/>
+<area shape="poly" id="edge279_Node000272_Node000267" title=" " alt="" coords="294,3894,318,3886,415,3848,417,3853,320,3891,296,3899"/>
+<area shape="rect" id="Node000273" href="$classrack_1_1Hdf5Context.html" title=" " alt="" coords="179,3949,283,3975"/>
+<area shape="poly" id="edge280_Node000273_Node000267" title=" " alt="" coords="295,3945,317,3936,352,3915,384,3891,431,3849,435,3853,387,3895,355,3920,320,3940,297,3950"/>
+<area shape="rect" id="Node000274" href="$classrack_1_1ImageContext.html" title=" " alt="" coords="174,3752,289,3777"/>
+<area shape="poly" id="edge281_Node000274_Node000267" title=" " alt="" coords="296,3779,320,3786,416,3823,414,3828,318,3791,294,3784"/>
+<area shape="rect" id="Node000266" href="$classrack_1_1ProductConf.html" title="Shared properties for meteorological products and Cartesian products (composites and single&#45;radar ima..." alt="" coords="181,3703,282,3728"/>
+<area shape="poly" id="edge283_Node000266_Node000267" title=" " alt="" coords="296,3727,320,3737,354,3757,386,3781,434,3823,431,3827,383,3785,351,3762,317,3742,294,3732"/>
+<area shape="poly" id="edge282_Node000266_Node000176" title=" " alt="" coords="296,3713,395,3713,395,3718,296,3718"/>
 <area shape="rect" id="Node000073" href="$classrack_1_1RadarFunctorBase.html" title=" " alt="" coords="613,1485,753,1511"/>
-<area shape="poly" id="edge283_Node000073_Node000074" title=" " alt="" coords="764,1486,789,1471,805,1449,812,1428,813,1405,811,1382,810,1359,811,1336,819,1313,837,1291,862,1275,890,1266,944,1263,944,1268,891,1271,864,1280,840,1295,824,1315,816,1337,815,1359,817,1382,819,1405,817,1429,810,1452,792,1475,767,1491"/>
+<area shape="poly" id="edge284_Node000073_Node000074" title=" " alt="" coords="764,1486,789,1471,805,1449,812,1428,813,1405,811,1382,810,1359,811,1336,819,1313,837,1291,862,1275,890,1266,944,1263,944,1268,891,1271,864,1280,840,1295,824,1315,816,1337,815,1359,817,1382,819,1405,817,1429,810,1452,792,1475,767,1491"/>
 <area shape="rect" id="Node000072" href="$classrack_1_1RadarFunctorBaseOp.html" title=" " alt="" coords="1197,1216,1356,1241"/>
-<area shape="poly" id="edge284_Node000073_Node000072" title=" " alt="" coords="764,1487,789,1471,808,1443,815,1414,814,1385,809,1356,805,1326,805,1297,814,1268,837,1241,884,1211,937,1192,993,1183,1050,1181,1105,1185,1156,1193,1237,1213,1236,1218,1155,1199,1104,1191,1049,1187,993,1188,938,1197,887,1216,840,1245,819,1271,810,1297,810,1325,815,1355,819,1385,820,1415,813,1445,793,1475,767,1491"/>
-<area shape="poly" id="edge285_Node000072_Node000071" title=" " alt="" coords="1370,1237,1491,1251,1491,1256,1369,1242"/>
+<area shape="poly" id="edge285_Node000073_Node000072" title=" " alt="" coords="764,1487,789,1471,808,1443,815,1414,814,1385,809,1356,805,1326,805,1297,814,1268,837,1241,884,1211,937,1192,993,1183,1050,1181,1105,1185,1156,1193,1237,1213,1236,1218,1155,1199,1104,1191,1049,1187,993,1188,938,1197,887,1216,840,1245,819,1271,810,1297,810,1325,815,1355,819,1385,820,1415,813,1445,793,1475,767,1491"/>
+<area shape="poly" id="edge286_Node000072_Node000071" title=" " alt="" coords="1370,1237,1491,1251,1491,1256,1369,1242"/>
 </map>

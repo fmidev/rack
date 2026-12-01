@@ -91,7 +91,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>A helper class for <a class="el" href="classdrain_1_1StringMapper.html">StringMapper</a>.  
+<p>A helper class that works as a literal or a variable in <a class="el" href="classdrain_1_1StringMapper.html">StringMapper</a>.  
  <a href="classdrain_1_1Stringlet.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="StringMapper_8h_source.html">StringMapper.h</a>&gt;</code></p>
@@ -100,7 +100,7 @@ Inheritance diagram for Stringlet:</div>
 <div class="dyncontent">
 <div class="center"><img src="classdrain_1_1Stringlet__inherit__graph.png" border="0" usemap="#aStringlet_inherit__map" alt="Inheritance graph"/></div>
 <map name="aStringlet_inherit__map" id="aStringlet_inherit__map">
-<area shape="rect" title="A helper class for StringMapper." alt="" coords="5,79,83,104"/>
+<area shape="rect" title="A helper class that works as a literal or a variable in StringMapper." alt="" coords="5,79,83,104"/>
 <area shape="rect" title=" " alt="" coords="15,5,73,31"/>
 <area shape="poly" title=" " alt="" coords="47,44,47,79,41,79,41,44"/>
 </map>
@@ -110,7 +110,7 @@ Collaboration diagram for Stringlet:</div>
 <div class="dyncontent">
 <div class="center"><img src="classdrain_1_1Stringlet__coll__graph.png" border="0" usemap="#aStringlet_coll__map" alt="Collaboration graph"/></div>
 <map name="aStringlet_coll__map" id="aStringlet_coll__map">
-<area shape="rect" title="A helper class for StringMapper." alt="" coords="5,79,83,104"/>
+<area shape="rect" title="A helper class that works as a literal or a variable in StringMapper." alt="" coords="5,79,83,104"/>
 <area shape="rect" title=" " alt="" coords="15,5,73,31"/>
 <area shape="poly" title=" " alt="" coords="47,44,47,79,41,79,41,44"/>
 </map>
@@ -118,33 +118,132 @@ Collaboration diagram for Stringlet:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:abd793721cff84ffd8a710432c4168e44" id="r_abd793721cff84ffd8a710432c4168e44"><td class="memItemLeft" align="right" valign="top"><a id="abd793721cff84ffd8a710432c4168e44" name="abd793721cff84ffd8a710432c4168e44"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>Stringlet</b> (const std::string &amp;s=&quot;&quot;, bool isVariable=false)</td></tr>
+<tr class="memitem:abd793721cff84ffd8a710432c4168e44" id="r_abd793721cff84ffd8a710432c4168e44"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1Stringlet.html#abd793721cff84ffd8a710432c4168e44">Stringlet</a> (const std::string &amp;s=&quot;&quot;, bool isVariable=false)</td></tr>
+<tr class="memdesc:abd793721cff84ffd8a710432c4168e44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default functor.  <br /></td></tr>
 <tr class="separator:abd793721cff84ffd8a710432c4168e44"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab3981bc3ff5464b2aed080803f5d66c0" id="r_ab3981bc3ff5464b2aed080803f5d66c0"><td class="memItemLeft" align="right" valign="top"><a id="ab3981bc3ff5464b2aed080803f5d66c0" name="ab3981bc3ff5464b2aed080803f5d66c0"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>Stringlet</b> (const std::string &amp;s, const std::string &amp;format)</td></tr>
+<tr class="separator:ab3981bc3ff5464b2aed080803f5d66c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1835b549695df8569c21b2d94ff327ea" id="r_a1835b549695df8569c21b2d94ff327ea"><td class="memItemLeft" align="right" valign="top"><a id="a1835b549695df8569c21b2d94ff327ea" name="a1835b549695df8569c21b2d94ff327ea"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>Stringlet</b> (const <a class="el" href="classdrain_1_1Stringlet.html">Stringlet</a> &amp;s)</td></tr>
 <tr class="memdesc:a1835b549695df8569c21b2d94ff327ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy constructor. <br /></td></tr>
 <tr class="separator:a1835b549695df8569c21b2d94ff327ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d81628d5fbc3e7aa2632294c1ac3b50" id="r_a9d81628d5fbc3e7aa2632294c1ac3b50"><td class="memItemLeft" align="right" valign="top"><a id="a9d81628d5fbc3e7aa2632294c1ac3b50" name="a9d81628d5fbc3e7aa2632294c1ac3b50"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>Stringlet</b> (char c)</td></tr>
+<tr class="separator:a9d81628d5fbc3e7aa2632294c1ac3b50"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a72cc96a2f05c51fa985027e6b4d5322b" id="r_a72cc96a2f05c51fa985027e6b4d5322b"><td class="memItemLeft" align="right" valign="top"><a id="a72cc96a2f05c51fa985027e6b4d5322b" name="a72cc96a2f05c51fa985027e6b4d5322b"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>isVariable</b> () const</td></tr>
 <tr class="separator:a72cc96a2f05c51fa985027e6b4d5322b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a35197e68a81dbb9ee8a144a91cf04096" id="r_a35197e68a81dbb9ee8a144a91cf04096"><td class="memItemLeft" align="right" valign="top"><a id="a35197e68a81dbb9ee8a144a91cf04096" name="a35197e68a81dbb9ee8a144a91cf04096"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setVariable</b> (bool isVariable=true)</td></tr>
-<tr class="separator:a35197e68a81dbb9ee8a144a91cf04096"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae2c8479ba0fd9da1d5b91bf2c672ffae" id="r_ae2c8479ba0fd9da1d5b91bf2c672ffae"><td class="memItemLeft" align="right" valign="top"><a id="ae2c8479ba0fd9da1d5b91bf2c672ffae" name="ae2c8479ba0fd9da1d5b91bf2c672ffae"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setLiteral</b> (const std::string &amp;s)</td></tr>
+<tr class="memitem:ae2c8479ba0fd9da1d5b91bf2c672ffae" id="r_ae2c8479ba0fd9da1d5b91bf2c672ffae"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1Stringlet.html#ae2c8479ba0fd9da1d5b91bf2c672ffae">setLiteral</a> (const std::string &amp;s)</td></tr>
+<tr class="memdesc:ae2c8479ba0fd9da1d5b91bf2c672ffae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set type to variable or literal.  <br /></td></tr>
 <tr class="separator:ae2c8479ba0fd9da1d5b91bf2c672ffae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9b82707444fda0251362631b686aed4e" id="r_a9b82707444fda0251362631b686aed4e"><td class="memItemLeft" align="right" valign="top"><a id="a9b82707444fda0251362631b686aed4e" name="a9b82707444fda0251362631b686aed4e"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>setVariable</b> (const std::string &amp;s)</td></tr>
+<tr class="separator:a9b82707444fda0251362631b686aed4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79ef1ae43a6ae8c84f85d079d5b4a295" id="r_a79ef1ae43a6ae8c84f85d079d5b4a295"><td class="memItemLeft" align="right" valign="top"><a id="a79ef1ae43a6ae8c84f85d079d5b4a295" name="a79ef1ae43a6ae8c84f85d079d5b4a295"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>setVariable</b> (const std::string &amp;key, const std::string &amp;fmt)</td></tr>
+<tr class="separator:a79ef1ae43a6ae8c84f85d079d5b4a295"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec27c0311ae9eefdba26ad8980ba5b30" id="r_aec27c0311ae9eefdba26ad8980ba5b30"><td class="memItemLeft" align="right" valign="top"><a id="aec27c0311ae9eefdba26ad8980ba5b30" name="aec27c0311ae9eefdba26ad8980ba5b30"></a>
+const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>getStr</b> () const</td></tr>
+<tr class="memdesc:aec27c0311ae9eefdba26ad8980ba5b30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the internal string as is. <br /></td></tr>
+<tr class="separator:aec27c0311ae9eefdba26ad8980ba5b30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a46e68d7a7c6e1e3b48c8862227a88734" id="r_a46e68d7a7c6e1e3b48c8862227a88734"><td class="memItemLeft" align="right" valign="top"><a id="a46e68d7a7c6e1e3b48c8862227a88734" name="a46e68d7a7c6e1e3b48c8862227a88734"></a>
+const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>getFormat</b> () const</td></tr>
+<tr class="memdesc:a46e68d7a7c6e1e3b48c8862227a88734"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the internal formatting string. <br /></td></tr>
+<tr class="separator:a46e68d7a7c6e1e3b48c8862227a88734"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
 <tr class="memitem:ac3f01769552fc9d1abab02ef366748cf" id="r_ac3f01769552fc9d1abab02ef366748cf"><td class="memItemLeft" align="right" valign="top"><a id="ac3f01769552fc9d1abab02ef366748cf" name="ac3f01769552fc9d1abab02ef366748cf"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>isVar</b></td></tr>
 <tr class="separator:ac3f01769552fc9d1abab02ef366748cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad77fc85d76514f2d1ea5618480b51108" id="r_ad77fc85d76514f2d1ea5618480b51108"><td class="memItemLeft" align="right" valign="top"><a id="ad77fc85d76514f2d1ea5618480b51108" name="ad77fc85d76514f2d1ea5618480b51108"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>format</b></td></tr>
+<tr class="separator:ad77fc85d76514f2d1ea5618480b51108"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>A helper class for <a class="el" href="classdrain_1_1StringMapper.html">StringMapper</a>. </p>
-<p><a class="el" href="classdrain_1_1Stringlet.html" title="A helper class for StringMapper.">Stringlet</a> is a std::string that is used literally or as a variable, ie. a key pointing to a map. When a <a class="el" href="classdrain_1_1StringMapper.html">StringMapper</a> parses a given std::string, it splits the std::string to segments containing literals and variables, in turn. The result is stored in a list. </p>
-</div><hr/>The documentation for this class was generated from the following file:<ul>
+<div class="textblock"><p>A helper class that works as a literal or a variable in <a class="el" href="classdrain_1_1StringMapper.html">StringMapper</a>. </p>
+<p><a class="el" href="classdrain_1_1Stringlet.html" title="A helper class that works as a literal or a variable in StringMapper.">Stringlet</a> is a std::string that is used either literally or as a variable name referring to an entry in a map (values of which can be of any type).</p>
+<p>When a <a class="el" href="classdrain_1_1StringMapper.html">StringMapper</a> parses a given std::string, it splits the std::string to segments containing literals and variables, in turn. The result is stored in a list.</p>
+<p>Examples:</p>
+<p>Supports also empty format string, for example ${name|}, since perhaps an empty variable value, like ${name|$FORMAT}</p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="classdrain_1_1StringMapper.html">StringMapper</a> </dd></dl>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="abd793721cff84ffd8a710432c4168e44" name="abd793721cff84ffd8a710432c4168e44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd793721cff84ffd8a710432c4168e44">&#9670;&#160;</a></span>Stringlet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdrain_1_1Stringlet.html">Stringlet</a> </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>s</em> = <code>&quot;&quot;</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>isVariable</em> = <code>false</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Default functor. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>- string that should be treated either as a literal or variable (with optional formatting) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ae2c8479ba0fd9da1d5b91bf2c672ffae" name="ae2c8479ba0fd9da1d5b91bf2c672ffae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2c8479ba0fd9da1d5b91bf2c672ffae">&#9670;&#160;</a></span>setLiteral()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setLiteral </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>s</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set type to variable or literal. </p>
+<p>Contradictory! Consider x = "| Title | Description |" inline void setVariable(bool isVariable=true) { if (!isVar){ <a class="el" href="classdrain_1_1StringTools.html#a146128c47f87d3064846eb32846914dc" title="Splits and trims a given std::string to a std Sequence.">StringTools::split2</a>(*this, *this, format, '|'); isVar = isVariable; } }; inline void setFormat(const std::string &amp;s) { setVariable(...) format.assign(s); isVar = true; }; Assing a value as a literal. </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
 <li>src/drain/util/<a class="el" href="StringMapper_8h_source.html">StringMapper.h</a></li>
 </ul>
 </div><!-- contents -->

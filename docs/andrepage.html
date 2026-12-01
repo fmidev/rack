@@ -103,13 +103,12 @@ $(function() {
 <li class="level1"><a href="#andreremoval">Anomaly removal</a></li>
 <li class="level1"><a href="#otherQuality">Other quality fields</a><ul><li class="level2"><a href="#aAttenuation">Attenuation in rain</a></li>
 <li class="level2"><a href="#aCCor">Using Doppler filtering result</a></li>
-<li class="level2"><a href="#aTime">Timing based quality</a></li>
+<li class="level2"><a href="#andre_external">Using external information</a></li>
 </ul>
 </li>
 </ul>
 </div>
-<div class="textblock"><p><em></em></p>
-<h1><a class="anchor" id="andreintro"></a>
+<div class="textblock"><h1><a class="anchor" id="andreintro"></a>
 Introduction</h1>
 <p>This section explains <b>AnDRe</b>, the set of anomaly detection and removal functions of <b>Rack</b>. A quick reference of all the commands is found in <a class="el" href="quickpage.html#commands_andre">Anomaly detection and removal</a>.</p>
 <h2><a class="anchor" id="anomalies"></a>
@@ -375,18 +374,10 @@ Using Doppler filtering result</h2>
 <div class="caption">
 Detection results of <code>--aCCor</code> .</div></div>
  <p>Note that this field should NOT be used for removing echoes; the radar has already cleaned data in signal processor. However, this operator should be computed after removal operators (if applied). The resulting (total) quality field can be used in further production, like quality based compositing in which input bins of lower quality will be overridden by other, overlapping bins of higher quality.</p>
-<h2><a class="anchor" id="aTime"></a>
-Timing based quality</h2>
-<p>Likewise, we can associate timing based quality field that describes the extent in which each measurement bin is representative of the nomimal time of the volume or some other desired time, like the nominal time of a composite.</p>
-<div class="fragment"><div class="line">rack volume.h5 --aTime &#39;NOMINAL,1,-1&#39; -o aTime.h5</div>
-<div class="line">  % time=NOMINAL [NOMINAL,NOW,&lt;YYYYmmddMMHH&gt;]</div>
-<div class="line">  % decayPast=1 [mins]</div>
-<div class="line">  % decayFuture=-1 [mins]</div>
-</div><!-- fragment --><div class="image">
-<img src="result-time.png" alt=""/>
-<div class="caption">
-'Detection' results of <code>--aTime</code> .</div></div>
-  </div></div><!-- contents -->
+<h2><a class="anchor" id="andre_external"></a>
+Using external information</h2>
+<p>See <a class="el" href="andremarkerpage.html">Marking anomalies with external information</a> . </p>
+</div></div><!-- contents -->
 </div><!-- PageDoc -->
 <!-- HTML footer for doxygen 1.8.17-->
 <!-- start footer part -->

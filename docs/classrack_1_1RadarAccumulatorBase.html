@@ -206,9 +206,8 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a2fe1ad87be83ea67c8e51843cb791be4" id="r_a2fe1ad87be83ea67c8e51843cb791be4"><td class="memItemLeft" align="right" valign="top"><a id="a2fe1ad87be83ea67c8e51843cb791be4" name="a2fe1ad87be83ea67c8e51843cb791be4"></a>
-<a class="el" href="classrack_1_1DataSelector.html">DataSelector</a>&#160;</td><td class="memItemRight" valign="bottom"><b>dataSelector</b></td></tr>
-<tr class="memdesc:a2fe1ad87be83ea67c8e51843cb791be4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Input data selector. <br /></td></tr>
+<tr class="memitem:a2fe1ad87be83ea67c8e51843cb791be4" id="r_a2fe1ad87be83ea67c8e51843cb791be4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classrack_1_1DataSelector.html">DataSelector</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrack_1_1RadarAccumulatorBase.html#a2fe1ad87be83ea67c8e51843cb791be4">dataSelector</a></td></tr>
+<tr class="memdesc:a2fe1ad87be83ea67c8e51843cb791be4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Input data selector. Could be protected, but accumulation.cpp accesses directly.  <br /></td></tr>
 <tr class="separator:a2fe1ad87be83ea67c8e51843cb791be4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab54d981940a84352459e2e205210429b" id="r_ab54d981940a84352459e2e205210429b"><td class="memItemLeft" align="right" valign="top"><a id="ab54d981940a84352459e2e205210429b" name="ab54d981940a84352459e2e205210429b"></a>
 legend_t&#160;</td><td class="memItemRight" valign="bottom"><b>legend</b></td></tr>
@@ -250,6 +249,23 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>targetEncoding
 
 <p>Book-keeping for new data. Finally, in extraction phase, added to odim.ACCnum . </p>
 <p>Must be kept separate during accumulation. The accumulation array channel count keeps track of bin hits. </p>
+
+</div>
+</div>
+<a id="a2fe1ad87be83ea67c8e51843cb791be4" name="a2fe1ad87be83ea67c8e51843cb791be4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fe1ad87be83ea67c8e51843cb791be4">&#9670;&#160;</a></span>dataSelector</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classrack_1_1DataSelector.html">DataSelector</a> dataSelector</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Input data selector. Could be protected, but accumulation.cpp accesses directly. </p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="classrack_1_1Composite.html#a8dd77f97e1b2e35e9b6c7cdc58ddb2b5" title="EXPERIMENTAL: save elangles TODO: consider rename metadataMap (for hairy details)">Composite::updateInputSelector</a> </dd></dl>
 
 </div>
 </div>

@@ -123,8 +123,8 @@ Doppler wind smoothing</h2>
 Raw Doppler data (left) and averaged data (right).</div></div>
  <p>There is also an exponential (yet asymmetric) <code>--pDopplerAvgExp</code> . It is recommended to use at least 16-bit resolution to store averaged fields.</p>
 <div class="fragment"><div class="line">rack volume.h5 --pDopplerAvgExp &#39;0.75:0.75,0.75:0.75,0,0&#39; -o pDopplerAvgExp.h5</div>
-<div class="line">  % decayHorz=0.75:0.75 </div>
-<div class="line">  % decayVert=0.75:0.75 </div>
+<div class="line">  % decayHorz=0.75:0.75 [UniTuple&lt;double,2&gt;]</div>
+<div class="line">  % decayVert=0.75:0.75 [UniTuple&lt;double,2&gt;]</div>
 <div class="line">  % horzExtension=0 [pix]</div>
 <div class="line">  % vertExtension=0 [pix]</div>
 </div><!-- fragment --><div class="image">
@@ -190,7 +190,7 @@ Detecting motion fields</h2>
 Motion field apparent in subsequent images</h3>
 <p>The technique is called <em>optical</em> <em>flow</em>, and is based on computing spatial and temporal differentials. Further, the implementation in <b>Rack</b> applies <em>sliding</em> <em>window</em> techniques which makes the approach computationally quick even with windows of size 75x75, for example.</p>
 <p>The command, <code>--cOpticalFlow</code> , takes several parameters. The first two define the size of the sliding window. </p><div class="fragment"><div class="line">rack volume.h5 --cOpticalFlow &#39;5:5,0,null,false,false&#39; -o cOpticalFlow.h5</div>
-<div class="line">  % width=5:5 </div>
+<div class="line">  % width=5:5 [UniTuple&lt;int32,2&gt;]</div>
 <div class="line">  % resize=0 [0.0..1.0|pix]</div>
 <div class="line">  % threshold=null [value]</div>
 <div class="line">  % spread=false [0|1]</div>
@@ -266,11 +266,11 @@ Vector field spread with <code>--iDistanceTransformFillExp</code>, window size 2
  <p>The linear and exponential approaches have same the computional complexity.</p>
 <h2><a class="anchor" id="motion-composites"></a>
 Composites of motion fields</h2>
-<p>It is possible to generate composites of single-radar motion fields presented above. The procedure is essenstially the same as with intensity data, explained in <a class="el" href="compositespage.html">Cartesian conversions and composites</a> . However, compositing has to be done separately for each parameter, in this case horizontal wind components <code>AMVU</code> and <code>AMVV</code> .</p>
+<p>It is possible to generate composites of single-radar motion fields presented above. The procedure is essenstially the same as with intensity data, explained in <a class="el" href="compositingpage.html">Cartesian conversions and composites</a> . However, compositing has to be done separately for each parameter, in this case horizontal wind components <code>AMVU</code> and <code>AMVV</code> .</p>
 <div class="dotgraph">
 <img src="dot_inline_dotgraph_6.png" alt="dot_inline_dotgraph_6.png" border="0" usemap="#dot_inline_dotgraph_6.map"/>
-<map name="dot_inline_dotgraph_6.map" id="dot_inline_dotgraph_6.map"><area shape="rect" href="compositespage.html" title="Composite | &lt;i&gt; AMVU" alt="" coords="195,31,289,83"/>
-<area shape="rect" href="compositespage.html" title="Composite | &lt;i&gt; AMVV" alt="" coords="195,107,289,159"/>
+<map name="dot_inline_dotgraph_6.map" id="dot_inline_dotgraph_6.map"><area shape="rect" href="compositingpage.html" title="Composite | &lt;i&gt; AMVU" alt="" coords="195,31,289,83"/>
+<area shape="rect" href="compositingpage.html" title="Composite | &lt;i&gt; AMVV" alt="" coords="195,107,289,159"/>
 </map>
 </div>
 <p>For example, assuming that &ndash;c <code>files</code> are a set of motion files to be composites: </p><div class="fragment"><div class="line">Q=AMVU; <a class="code hl_namespace" href="namespacerack.html">rack</a> --cMethod MAXW --script <span class="stringliteral">&quot;-Q $Q --cAdd&quot;</span> files.h5; --cExtract dw -o motion-$Q.h5</div>

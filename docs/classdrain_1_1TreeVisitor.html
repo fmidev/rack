@@ -117,8 +117,16 @@ Public Member Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;class T&gt;<br />
 class drain::TreeVisitor&lt; T &gt;</div><p>Default implementation of a tree visitor (concept) compatible TreeUtils::traverser() </p>
-<p>Notice that the first argument (visitor) of TreeUtils::traverser() is templated, hence does not have to be derived from this class. </p>
-</div><h2 class="groupheader">Member Function Documentation</h2>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">T</td><td>- Tree of type for which the visitor is designed.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Notice that the first argument (visitor) of TreeUtils::traverser() is templated, hence does not have to be derived from this class.</p>
+<p>Usage </p><div class="fragment"><div class="line"><a class="code hl_function" href="classdrain_1_1TreeUtils.html#a3487b023a9c115792f41c1f155ea2f0f">drain::TreeUtils::traverse</a>(floater, svgDoc);</div>
+<div class="ttc" id="aclassdrain_1_1TreeUtils_html_a3487b023a9c115792f41c1f155ea2f0f"><div class="ttname"><a href="classdrain_1_1TreeUtils.html#a3487b023a9c115792f41c1f155ea2f0f">drain::TreeUtils::traverse</a></div><div class="ttdeci">static void traverse(H &amp;visitor, T &amp;tree, const typename T::path_t &amp;path=typename T::path_t())</div><div class="ttdoc">Traverse tree, visiting each node as a prefix operation.</div><div class="ttdef"><b>Definition</b> TreeUtils.h:112</div></div>
+</div><!-- fragment --> </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a79898a5f2ed0bd16911b81b0d1f357b7" name="a79898a5f2ed0bd16911b81b0d1f357b7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a79898a5f2ed0bd16911b81b0d1f357b7">&#9670;&#160;</a></span>visitPostfix()</h2>
 

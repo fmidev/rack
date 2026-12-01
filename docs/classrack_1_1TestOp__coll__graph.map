@@ -1,5 +1,5 @@
 <map id="TestOp" name="TestOp">
-<area shape="rect" id="Node000001" title="DOC: Add class description." alt="" coords="1135,1288,1202,1313"/>
+<area shape="rect" id="Node000001" title="A helper class for new developments." alt="" coords="1135,1288,1202,1313"/>
 <area shape="rect" id="Node000002" href="$classrack_1_1DetectorOp.html" title="Base class for anomaly detectors." alt="" coords="1066,1213,1162,1239"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1133,1249,1162,1286,1158,1289,1129,1252"/>
 <area shape="rect" id="Node000003" href="$classrack_1_1AndreOp.html" title="The base class for detector and removal operators." alt="" coords="971,1139,1049,1164"/>

@@ -15,7 +15,7 @@ var searchData=
   ['polarinputhi5_12',['polarInputHi5',['../classrack_1_1Hdf5Context.html#a0d068e64313277f8aad77e8ffa797dcf',1,'rack::Hdf5Context']]],
   ['polarleftcoords_13',['polarLeftCoords',['../namespacerack.html#acb78d90f796066eca175346a0fee5a72',1,'rack']]],
   ['polarproducthi5_14',['polarProductHi5',['../classrack_1_1Hdf5Context.html#ad6ec7f699e7bc30f5a037079a15e2c03',1,'rack::Hdf5Context']]],
-  ['presets_15',['presets',['../classrack_1_1CmdFormat.html#a2599f07ad3e82a0d5666c99117818b80',1,'rack::CmdFormat::presets'],['../classrack_1_1Precip.html#a8568dc28ba6b3078121b3ea075b7e70f',1,'rack::Precip::presets']]],
+  ['presets_15',['presets',['../classrack_1_1Precip.html#a8568dc28ba6b3078121b3ea075b7e70f',1,'rack::Precip']]],
   ['prf_16',['prf',['../classrack_1_1DataSelector.html#a47f73c46409f54c7479a8a1f8e15594f',1,'rack::DataSelector']]],
   ['proj_17',['proj',['../classrack_1_1PolarDataPicker.html#acbff7c5b6a78963869cf34d15c6e7b66',1,'rack::PolarDataPicker']]],
   ['projdef_18',['projdef',['../classrack_1_1CartesianODIM.html#a92e33e03368428fc3c42a5b21e56f439',1,'rack::CartesianODIM']]],

@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['extracting_20statistics_0',['Python3 utilities for extracting statistics',['../python_statistics.html',1,'']]]
+  ['external_20information_0',['Marking anomalies with external information',['../andremarkerpage.html',1,'andrepage']]],
+  ['extracting_20statistics_1',['Python3 utilities for extracting statistics',['../python_statistics.html',1,'']]]
 ];

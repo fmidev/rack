@@ -130,14 +130,14 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a38a2a77d0974bc15a7e349679c9a38c1" id="r_a38a2a77d0974bc15a7e349679c9a38c1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1StringMapper.html#a38a2a77d0974bc15a7e349679c9a38c1">StringMapper</a> (const std::string &amp;format=&quot;&quot;, const std::string &amp;validChars=&quot;[a-zA-Z0-9_]+&quot;, bool formatting=true)</td></tr>
 <tr class="memdesc:a38a2a77d0974bc15a7e349679c9a38c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor.  <br /></td></tr>
 <tr class="separator:a38a2a77d0974bc15a7e349679c9a38c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa648ebfd6af64e0435257ac7d8061153" id="r_aa648ebfd6af64e0435257ac7d8061153"><td class="memItemLeft" align="right" valign="top"><a id="aa648ebfd6af64e0435257ac7d8061153" name="aa648ebfd6af64e0435257ac7d8061153"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>StringMapper</b> (const <a class="el" href="classdrain_1_1RegExp.html">RegExp</a> &amp;regexp, bool formatting=true)</td></tr>
-<tr class="memdesc:aa648ebfd6af64e0435257ac7d8061153"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize with the given <a class="el" href="classdrain_1_1RegExp.html">RegExp</a> // REMOVE! <br /></td></tr>
-<tr class="separator:aa648ebfd6af64e0435257ac7d8061153"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1fa7cb7a2693d4dac029ffa9b0ce601b" id="r_a1fa7cb7a2693d4dac029ffa9b0ce601b"><td class="memItemLeft" align="right" valign="top"><a id="a1fa7cb7a2693d4dac029ffa9b0ce601b" name="a1fa7cb7a2693d4dac029ffa9b0ce601b"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>StringMapper</b> (const <a class="el" href="classdrain_1_1StringMapper.html">StringMapper</a> &amp;mapper)</td></tr>
 <tr class="memdesc:a1fa7cb7a2693d4dac029ffa9b0ce601b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy constructor copies the parsed string and the regExp. <br /></td></tr>
 <tr class="separator:a1fa7cb7a2693d4dac029ffa9b0ce601b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa648ebfd6af64e0435257ac7d8061153" id="r_aa648ebfd6af64e0435257ac7d8061153"><td class="memItemLeft" align="right" valign="top"><a id="aa648ebfd6af64e0435257ac7d8061153" name="aa648ebfd6af64e0435257ac7d8061153"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>StringMapper</b> (const <a class="el" href="classdrain_1_1RegExp.html">RegExp</a> &amp;regexp, bool formatting=true)</td></tr>
+<tr class="memdesc:aa648ebfd6af64e0435257ac7d8061153"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize with the given <a class="el" href="classdrain_1_1RegExp.html">RegExp</a> // REMOVE! <br /></td></tr>
+<tr class="separator:aa648ebfd6af64e0435257ac7d8061153"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aec8aac9a65a2df8ebdb7fd5b062ce03c" id="r_aec8aac9a65a2df8ebdb7fd5b062ce03c"><td class="memItemLeft" align="right" valign="top"><a id="aec8aac9a65a2df8ebdb7fd5b062ce03c" name="aec8aac9a65a2df8ebdb7fd5b062ce03c"></a>
 <a class="el" href="classdrain_1_1StringMapper.html">StringMapper</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>setValidChars</b> (const std::string &amp;chars)</td></tr>
 <tr class="separator:aec8aac9a65a2df8ebdb7fd5b062ce03c"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -162,10 +162,10 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>isLiteral</b> () cons
 <tr class="memitem:a304934fa6a16bf388cb9f9491bad293c"><td class="memTemplItemLeft" align="right" valign="top">std::string&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdrain_1_1StringMapper.html#a304934fa6a16bf388cb9f9491bad293c">toStr</a> (const std::map&lt; std::string, T &gt; &amp;m, int replaceChar=REMOVE_MISSING_VARIABLE, const <a class="el" href="classdrain_1_1VariableFormatter.html">VariableFormatter</a>&lt; T &gt; &amp;formatter=<a class="el" href="classdrain_1_1VariableFormatter.html">VariableFormatter</a>&lt; T &gt;()) const</td></tr>
 <tr class="memdesc:a304934fa6a16bf388cb9f9491bad293c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expands the variables in the last parsed std::string to a std::string.  <br /></td></tr>
 <tr class="separator:a304934fa6a16bf388cb9f9491bad293c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a840aa0feb8c17d0580fd7677c14bff0d" id="r_a840aa0feb8c17d0580fd7677c14bff0d"><td class="memTemplParams" colspan="2">template&lt;class T &gt; </td></tr>
-<tr class="memitem:a840aa0feb8c17d0580fd7677c14bff0d"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdrain_1_1StringMapper.html#a840aa0feb8c17d0580fd7677c14bff0d">expand</a> (const std::map&lt; std::string, T &gt; &amp;m, const <a class="el" href="classdrain_1_1VariableFormatter.html">VariableFormatter</a>&lt; T &gt; &amp;formatter=<a class="el" href="classdrain_1_1VariableFormatter.html">VariableFormatter</a>&lt; T &gt;(), bool clear=false)</td></tr>
-<tr class="memdesc:a840aa0feb8c17d0580fd7677c14bff0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expands the variables <em>in</em> <a class="el" href="classdrain_1_1StringMapper.html">StringMapper</a>, turning expanded variables to constants.  <br /></td></tr>
-<tr class="separator:a840aa0feb8c17d0580fd7677c14bff0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51ee1e8a78d9d18a3670b992d668d311" id="r_a51ee1e8a78d9d18a3670b992d668d311"><td class="memTemplParams" colspan="2">template&lt;class T &gt; </td></tr>
+<tr class="memitem:a51ee1e8a78d9d18a3670b992d668d311"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdrain_1_1StringMapper.html#a51ee1e8a78d9d18a3670b992d668d311">expand</a> (const std::map&lt; std::string, T &gt; &amp;m, const <a class="el" href="classdrain_1_1VariableFormatter.html">VariableFormatter</a>&lt; T &gt; &amp;formatter=<a class="el" href="classdrain_1_1VariableFormatter.html">VariableFormatter</a>&lt; T &gt;(), int replaceChar=KEEP_MISSING_VARIABLE)</td></tr>
+<tr class="memdesc:a51ee1e8a78d9d18a3670b992d668d311"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expands the variables <em>in</em> <a class="el" href="classdrain_1_1StringMapper.html">StringMapper</a>, turning expanded variables to constants.  <br /></td></tr>
+<tr class="separator:a51ee1e8a78d9d18a3670b992d668d311"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa0251e21918935ed068840c5d5aa63be" id="r_aa0251e21918935ed068840c5d5aa63be"><td class="memTemplParams" colspan="2"><a id="aa0251e21918935ed068840c5d5aa63be" name="aa0251e21918935ed068840c5d5aa63be"></a>
 template&lt;class T &gt; </td></tr>
 <tr class="memitem:aa0251e21918935ed068840c5d5aa63be"><td class="memTemplItemLeft" align="right" valign="top">std::ostream &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><b>debug</b> (std::ostream &amp;ostr, const std::map&lt; std::string, T &gt; &amp;m) const</td></tr>
@@ -245,7 +245,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>formatting</b></td></
   <table class="params">
     <tr><td class="paramname">format</td><td>- string containing variables like <code>${name}</code> </td></tr>
     <tr><td class="paramname">validChars</td><td>- allowed characters in variable names, ie inside braces. </td></tr>
-    <tr><td class="paramname">formatting</td><td>- support postprocessing of variable value (number rounding, string operations) </td></tr>
+    <tr><td class="paramname">formatting</td><td>- support post processing of variable value (number rounding, string operations) </td></tr>
   </table>
   </dd>
 </dl>
@@ -282,8 +282,8 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>formatting</b></td></
 
 </div>
 </div>
-<a id="a840aa0feb8c17d0580fd7677c14bff0d" name="a840aa0feb8c17d0580fd7677c14bff0d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a840aa0feb8c17d0580fd7677c14bff0d">&#9670;&#160;</a></span>expand()</h2>
+<a id="a51ee1e8a78d9d18a3670b992d668d311" name="a51ee1e8a78d9d18a3670b992d668d311"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51ee1e8a78d9d18a3670b992d668d311">&#9670;&#160;</a></span>expand()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -308,8 +308,8 @@ template&lt;class T &gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool&#160;</td>
-          <td class="paramname"><em>clear</em> = <code>false</code>&#160;</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>replaceChar</em> = <code>KEEP_MISSING_VARIABLE</code>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -357,7 +357,7 @@ template&lt;class T &gt; </div>
 </div><div class="memdoc">
 
 <p>Converts a std::string containing variables like in "Hello, ${NAME}!" to a list of StringLet's. </p>
-<p>The <a class="el" href="classdrain_1_1Stringlet.html" title="A helper class for StringMapper.">Stringlet</a> list is internal. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>The <a class="el" href="classdrain_1_1Stringlet.html" title="A helper class that works as a literal or a variable in StringMapper.">Stringlet</a> list is internal. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">s</td><td>- string containing variables like in "Hello, ${NAME}!" </td></tr>
     <tr><td class="paramname">convertEscaped</td><td>- convert backslash+letter segments to actual chars (\t, \n) first </td></tr>
@@ -507,8 +507,8 @@ template&lt;class T &gt; </div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">ostr</td><td>- output stream </td></tr>
-    <tr><td class="paramname">variables</td><td>- map containing variable values </td></tr>
-    <tr><td class="paramname">replace</td><td>- if given, replace undefined variables with this char, or empty (if 0), else (-1) leave variable entry </td></tr>
+    <tr><td class="paramname">variables</td><td>- map of variables: (key,value) pairs </td></tr>
+    <tr><td class="paramname">replace</td><td>- [char] if given, replace undefined variable keys with this char, or empty (if 0), else (-1) leave variable entry </td></tr>
   </table>
   </dd>
 </dl>

@@ -128,9 +128,12 @@ typedef std::map&lt; std::string, T &gt;&#160;</td><td class="memItemRight" vali
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a4ac1755f50aa4edc7b9bd8d0a5739b22" id="r_a4ac1755f50aa4edc7b9bd8d0a5739b22"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1VariableFormatter.html#a4ac1755f50aa4edc7b9bd8d0a5739b22">handle</a> (const std::string &amp;key, const map_t &amp;variables, std::ostream &amp;ostr) const</td></tr>
-<tr class="memdesc:a4ac1755f50aa4edc7b9bd8d0a5739b22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Searches given key in a map, and if found, processes (formats) the value to ostream. Return false, if variable not found.  <br /></td></tr>
-<tr class="separator:a4ac1755f50aa4edc7b9bd8d0a5739b22"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7eb13e1c08d7d140c48b328887b6edf" id="r_aa7eb13e1c08d7d140c48b328887b6edf"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1VariableFormatter.html#aa7eb13e1c08d7d140c48b328887b6edf">handle</a> (const std::string &amp;key, const map_t &amp;variables, std::ostream &amp;ostr) const final</td></tr>
+<tr class="memdesc:aa7eb13e1c08d7d140c48b328887b6edf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Searches given key in a map, and if found, processes (formats) the value to ostream. Return false, if variable not found.  <br /></td></tr>
+<tr class="separator:aa7eb13e1c08d7d140c48b328887b6edf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac4415d86d4388ad48e84fb9e8c975657" id="r_ac4415d86d4388ad48e84fb9e8c975657"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1VariableFormatter.html#ac4415d86d4388ad48e84fb9e8c975657">handle</a> (const std::string &amp;key, const std::string &amp;format, const map_t &amp;variables, std::ostream &amp;ostr) const</td></tr>
+<tr class="memdesc:ac4415d86d4388ad48e84fb9e8c975657"><td class="mdescLeft">&#160;</td><td class="mdescRight">Searches given key in a map, and if found, processes (formats) the value to ostream. Return false, if variable not found.  <br /></td></tr>
+<tr class="separator:ac4415d86d4388ad48e84fb9e8c975657"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1cc38325830b73cfca63ae059ba0cefb" id="r_a1cc38325830b73cfca63ae059ba0cefb"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1VariableFormatter.html#a1cc38325830b73cfca63ae059ba0cefb">formatVariable</a> (const std::string &amp;key, const T &amp;value, const std::string &amp;format, std::ostream &amp;ostr) const</td></tr>
 <tr class="memdesc:a1cc38325830b73cfca63ae059ba0cefb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Given a key, retrieve an associated value from the map and print the value formatted into a stream.  <br /></td></tr>
 <tr class="separator:a1cc38325830b73cfca63ae059ba0cefb"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -280,8 +283,8 @@ template&lt;class T  = std::string&gt; </div>
 
 </div>
 </div>
-<a id="a4ac1755f50aa4edc7b9bd8d0a5739b22" name="a4ac1755f50aa4edc7b9bd8d0a5739b22"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4ac1755f50aa4edc7b9bd8d0a5739b22">&#9670;&#160;</a></span>handle()</h2>
+<a id="aa7eb13e1c08d7d140c48b328887b6edf" name="aa7eb13e1c08d7d140c48b328887b6edf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7eb13e1c08d7d140c48b328887b6edf">&#9670;&#160;</a></span>handle() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -317,13 +320,80 @@ template&lt;class T  = std::string&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">final</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Searches given key in a map, and if found, processes (formats) the value to ostream. Return false, if variable not found. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>- variable name, optionally followed by '|' and format expression</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>false, if variable not found.</dd></dl>
+<p>Then, further processors may handle the variable tag (remove, change, leave it). </p>
+
+</div>
+</div>
+<a id="ac4415d86d4388ad48e84fb9e8c975657" name="ac4415d86d4388ad48e84fb9e8c975657"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4415d86d4388ad48e84fb9e8c975657">&#9670;&#160;</a></span>handle() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T  = std::string&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool handle </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>format</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const map_t &amp;&#160;</td>
+          <td class="paramname"><em>variables</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::ostream &amp;&#160;</td>
+          <td class="paramname"><em>ostr</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>Searches given key in a map, and if found, processes (formats) the value to ostream. Return false, if variable not found. </p>
-<p>Return false, if variable not found. Then, further processors may handle the variable tag (remove, change, leave it). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>- variable name, optionally followed by '|' and format expression </td></tr>
+    <tr><td class="paramname">format</td><td>- format expression, like f2.5 for floating point numbers.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>false, if variable not found. Then, further processors may handle the variable tag (remove, change, leave it). </dd></dl>
 
 </div>
 </div>

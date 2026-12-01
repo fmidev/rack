@@ -83,39 +83,75 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 <div class="toc"><h3>Table of Contents</h3>
-<ul><li class="level1"><a href="#compositing">Compositing</a><ul><li class="level2"><a href="#cmethods">Compositing methods</a></li>
-<li class="level2"><a href="#cinitialisation">Initialisation</a><ul><li class="level3"><a href="#csize">Size</a></li>
-<li class="level3"><a href="#cprojections">Projection</a></li>
-<li class="level3"><a href="#cbbox">Bounding box</a></li>
-<li class="level3"><a href="#cinit">Initialisation</a></li>
-</ul>
-</li>
-<li class="level2"><a href="#specialcodes">Handling special codes</a></li>
-<li class="level2"><a href="#cschemes">Compositing schemes</a><ul><li class="level3"><a href="#directcompositing">Direct compositing</a></li>
-<li class="level3"><a href="#tiledcompositing">Tiled compositing</a></li>
-<li class="level3"><a href="#multitiles">Tiles containing several radars</a></li>
-<li class="level3"><a href="#livecomposite">Continuous compositing</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="level1"><a href="#composite-misc">Utilities</a><ul><li class="level2"><a href="#composite-bbox">Bounding box of input data</a></li>
-<li class="level2"><a href="#grid">Adding lat-lon grid to Cartesian images</a></li>
-</ul>
-</li>
+<ul><li class="level1"><a href="#cartesian">Mapping data from polar to Cartesian coordinates</a></li>
+<li class="level1"><a href="#compositing">Compositing</a></li>
 </ul>
 </div>
-<div class="textblock"><h1><a class="anchor" id="compositing"></a>
+<div class="textblock"><p><b>Rack</b> can also create radar image composites, sometimes called mosaics. In weather services, composites are often preferred to single-radar products. This section lists related commands and examples. A list of all the related command is <a class="el" href="quickpage.html#commands_cart">Compositing and Cartesian products</a>. Motion vectors are a separate topic, discussed in <a class="el" href="motionpage.html#motion-composites">Composites of motion fields</a> .</p>
+<h1><a class="anchor" id="cartesian"></a>
+Mapping data from polar to Cartesian coordinates</h1>
+<p>|Name|Description|Parameters| |cBBox|Bounding box of the Cartesian product.|llLon,llLat,urLon,urLat| |cSize|Set size of the compositing array. Does not allocate memory.|width,height| |cMethod|Method in accumulating values on a composite.|method| |select|Data selector for the next computation|path,quantity,elangle,count,order,prf,timespan| </p>
+<p>A single-radar Cartesian image is created simply with <code>--cCreate</code> (abbr. <code>-c</code> ) as follows: </p><div class="fragment"><div class="line">rack volume.h5 --cCreate -o cartesian.h5</div>
+</div><!-- fragment --><p> where <code>--cCreate</code> is actually a shorthand of <code>&ndash;cAdd &ndash;cExtract 'DATA,WEIGHT'</code> :</p>
+<div class="fragment"><div class="line">rack volume.h5 --cAdd --cExtract DATA,WEIGHT -o cartesian.h5</div>
+</div><!-- fragment --><div class="image">
+<img src="cart-single-radar.png" alt=""/>
+<div class="caption">
+A single-radar Cartesian image.</div></div>
+ <p>If not explicitly issued, the first data in the input volume – <code>/dataset1/data1</code> – is used. Conversion to Cartesian coordinates has several default settings, collected below as command line options.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Option   </th><th class="markdownTableHeadNone">Argument   </th><th class="markdownTableHeadNone">Default, based on input    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>--cProj</code>   </td><td class="markdownTableBodyNone">EPSG code, proj string, or "AEQD"   </td><td class="markdownTableBodyNone"><code>"AEQD"</code> (Azimuthal Equidistant centered at the radar)    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>--cBBox</code>   </td><td class="markdownTableBodyNone">xLL,yLL,xUR,yUR   </td><td class="markdownTableBodyNone">Matched to the radar range    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>--cSize</code>   </td><td class="markdownTableBodyNone">width,height   </td><td class="markdownTableBodyNone"><code>"500,500"</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>--cMethod</code>   </td><td class="markdownTableBodyNone">compositing method   </td><td class="markdownTableBodyNone"><code>"MAXIMUM"</code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>--select</code>   </td><td class="markdownTableBodyNone">path,quantity,...   </td><td class="markdownTableBodyNone"><code>"path=dataset1/data1"</code>   </td></tr>
+</table>
+<h1><a class="anchor" id="compositing"></a>
 Compositing</h1>
-<p><b>Rack</b> can also create radar image composites, sometimes called mosaics. In weather services, composites are often preferred to single-radar products. On the other hand, a Cartesian product displaying single-radar data is identified with an single-radar "composite" in <b>Rack</b> . This section lists related commands and examples. A list of all the related command is <a class="el" href="quickpage.html#commands_cart">Compositing and Cartesian products</a>. Motion vectors are a separate topic, discussed in <a class="el" href="motionpage.html#motion-composites">Composites of motion fields</a> .</p>
-<p>An example of a command that generates a composite:</p>
+<p>In <b>Rack</b> , any single-radar Cartesian image is technically a "single-radar composite". Internally, the composite is a separate memory array that supports <em>continuous</em> <em>accumulation</em> of data. That means that arbitrarily many input volumes can be added. For example, this command creates a dBZ composite of three radars:</p>
 <div class="fragment"><div class="line">rack \</div>
-<div class="line">    --cSize &#39;682,1006&#39; \</div>
-<div class="line">    --cProj &#39;3067&#39; \</div>
-<div class="line">    --cBBox &#39;-196593.0,6255329.0,1044176.0,8084432.0&#39; \</div>
-<div class="line">    --cInit \</div>
-<div class="line">    --cMethod &#39;MAXIMUM&#39; \</div>
+<div class="line">    volume-fikor.h5 --select quantity=DBZH --cAdd \</div>
+<div class="line">    volume-fikan.h5 --select quantity=DBZH --cAdd \</div>
+<div class="line">    volume-fivih.h5 --select quantity=DBZH --cAdd \</div>
+<div class="line">    --cExtract DATA,WEIGHT \</div>
+<div class="line">    -o out/composite-test.h5 </div>
+</div><!-- fragment --><p>The first <code>--cAdd</code> command initialises the composite with current geographical settings. As they are not given in this example, the composite applies AEQD projection centered around the first input (<code>fikor</code> , Korpo radar).</p>
+<dl class="section note"><dt>Note</dt><dd>For clarity, the applied <code>--select</code> command appears repeated in the above example. It would be sufficient to put it before <em>the</em> <em>first</em> <code>--cAdd</code> command – the selector is internally "understood" and stored as a <em>composite</em> <em>input</em> <em>selector</em> for all the remaining inputs.</dd></dl>
+<p>Instead of repeating arguments on the command line, it is handy to use <code>--script</code> to define a routine repeated for each input. (More details on <a class="el" href="scriptspage.html">Scripts</a> .) Likewise, if file paths are lengthy, their shared parts can be set with <code>--inputPrefix</code> and <code>--outputPrefix</code> . The previous command can be hence reformulated as follows, with an extended set of output files:</p>
+<div class="fragment"><div class="line">rack \</div>
+<div class="line">    --cProj 3067 \</div>
 <div class="line">    --script &#39;--select quantity=DBZH --cAdd&#39; \</div>
+<div class="line">    volume-fikor.h5 \</div>
+<div class="line">    volume-fikan.h5 \</div>
+<div class="line">    volume-fivih.h5 \</div>
+<div class="line">    --cExtract DATA,WEIGHT \</div>
+<div class="line">    --outputPrefix out/ \</div>
+<div class="line">    -o composite-test.h5 \</div>
+<div class="line">    -o composite-test.tif \</div>
+<div class="line">    --palette default -o composite-test.png \</div>
+<div class="line">    -o composite-test.txt</div>
+</div><!-- fragment --><div class="image">
+<img src="composite-test.png" alt=""/>
+<div class="caption">
+Appending several radars in a Cartesian image.</div></div>
+ <p>An example of a command that generates a composite image of Pseudo CAPPI product of 16 radars: <br  />
+</p>
+<div class="fragment"><div class="line">rack \</div>
+<div class="line">    --cSize &#39;640,768&#39; \</div>
+<div class="line">    --cProj &#39;3067&#39; \</div>
+<div class="line">    --cBBox &#39;-208000.0,6390000.0,1072000.0,7926000.0&#39; \</div>
+<div class="line">    --gStyle &#39;.IMAGE_BORDER=stroke:gray;width:1px&#39; \</div>
+<div class="line">    --select quantity=DBZH \</div>
+<div class="line">    --cInit \</div>
+<div class="line">    --cMethod &#39;WAVG,1,8&#39; \</div>
+<div class="line">    --script &#39;--pCappi &quot;500&quot; --cAdd&#39; \</div>
 <div class="line">    --inputPrefix &#39;data/&#39; \</div>
 <div class="line">    &#39;202609261800_radar.polar.fianj.h5&#39; \</div>
 <div class="line">    &#39;202609261800_radar.polar.fikan.h5&#39; \</div>
@@ -130,12 +166,27 @@ Compositing</h1>
 <div class="line">    &#39;202609261800_radar.polar.fivih.h5&#39; \</div>
 <div class="line">    &#39;202609261800_radar.polar.fivim.h5&#39; \</div>
 <div class="line">    --cExtract channels=DATA,WEIGHT:bbox= \</div>
-<div class="line">    --outputFile &#39;composite-fi.h5&#39;</div>
-</div><!-- fragment --><p>Experimental: the above command line can also be generated using Python utility <code>rack.composite</code> :</p>
+<div class="line">    --outputPrefix &#39;out/&#39; \</div>
+<div class="line">    --outputConf &#39;svg:paths=RELATIVE&#39; \</div>
+<div class="line">    --gLinkImage &#39;out/map-composite-fi.png&#39; \</div>
+<div class="line">    --gAlign &#39;HORZ_FILL:VERT_FILL&#39; \</div>
+<div class="line">    --paletteDefault \</div>
+<div class="line">    --imageTransp &#39;nodata=1,undetect=0&#39; \</div>
+<div class="line">    --outputFile &#39;composite-fi_DATA.png&#39; \</div>
+<div class="line">    --select &#39;quantity=QIND&#39; \</div>
+<div class="line">    --outputFile &#39;composite-fi_WEIGHT.png&#39; \</div>
+<div class="line">    --outputFile &#39;composite-fi.svg&#39;</div>
+</div><!-- fragment --><p>  <a href="composite-fi_rack.sh.txt" target="composite-fi_rack.sh" rel="noopener">composite-fi_rack.sh</a> </p>
+<div class="image">
+<img src="composite-fi.svg.png" alt=""/>
+<div class="caption">
+A radar composite image – Finnish (FMI) radars, Pseudo CAPPI 600m, weighted-average compositing method: main product (left) and quality field (right).</div></div>
+ <p><b>Experimental</b>. The above command line can be generated (and executed) using Python utility <code>rack.composite</code> . The equivalent command line is not remarkably shorter, but now the order of the options is insignificant:</p>
 <div class="fragment"><div class="line">python3 -m rack.composite  \</div>
-<div class="line">  --BBOX -196593.0,6255329.0,1044176.0,8084432.0 \</div>
+<div class="line">  --BBOX -208000.0,6390000.0,1072000.0,7926000.0 \</div>
 <div class="line">  --PROJ 3067 \</div>
-<div class="line">  --SIZE 682,1006 \</div>
+<div class="line">  --SIZE 640,768 \</div>
+<div class="line">  --METHOD WAVG,1,8 \</div>
 <div class="line">  202609261800_radar.polar.fianj.h5 \</div>
 <div class="line">  202609261800_radar.polar.fikan.h5 \</div>
 <div class="line">  202609261800_radar.polar.fikau.h5 \</div>
@@ -149,21 +200,44 @@ Compositing</h1>
 <div class="line">  202609261800_radar.polar.fivih.h5 \</div>
 <div class="line">  202609261800_radar.polar.fivim.h5 \</div>
 <div class="line">  --INDIR data/ \</div>
+<div class="line">  --OUTDIR out/ \</div>
 <div class="line">  --OUTFILE composite-fi.h5 \</div>
-<div class="line">  --select quantity=DBZH \</div>
+<div class="line">  --PPROD pCappi,500 \</div>
+<div class="line">  --QUANTITY DBZH \</div>
+<div class="line">  --FORMATS svg \</div>
+<div class="line">  --svgOutputs DATA,WEIGHT \</div>
+<div class="line">  --svgRelativePaths \</div>
+<div class="line">  --svgStyle &#39;.IMAGE_BORDER=stroke:gray;width:1px&#39; \</div>
+<div class="line">  --map out/map-composite-fi.png \</div>
 <div class="line">  --log_level INFO --print &#39; \\n  &#39; # or --exec</div>
-</div><!-- fragment --><div class="fragment"><div class="line"><span class="comment"># Initialize command line generator.</span></div>
+</div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>In above examples, the input files can be given equivalently using shell wildcards, with a single plain argument like: <code>data/20*</code>.fi*.h5 . That also makes option <code>--inputPrefix</code> or <code>--INDIR</code> (for Python) unneeded.</dd></dl>
+<p>The above command lines can be generated also inside a Python program, as follows.</p>
+<div class="fragment"><div class="line"><span class="comment"># Initialize command line generator.</span></div>
 <div class="line">composer = rack.cmdline.Composer(rack.composite)</div>
 <div class="line"> </div>
 <div class="line"><span class="comment"># Set parameters</span></div>
+<div class="line"><span class="comment"># To see thet supported command keywords, issue: python3 -m rack.composite</span></div>
+<div class="line"> </div>
 <div class="line">composer.set(PROJ=3067)</div>
-<div class="line">composer.set(BBOX=[-196593,6255329,1044176,8084432])</div>
-<div class="line">composer.set(SIZE=[682,1006])</div>
+<div class="line">composer.set(BBOX=[-208000,6390000,1072000,7926000])</div>
+<div class="line">composer.set(SIZE=[640,768])</div>
+<div class="line">composer.set(METHOD=<span class="stringliteral">&#39;WAVG,1,8&#39;</span>)</div>
 <div class="line"> </div>
 <div class="line">composer.set(INDIR=<span class="stringliteral">&#39;data/&#39;</span>) </div>
 <div class="line">composer.set(INFILE=<span class="stringliteral">&#39;202609261800_radar.polar.fi???.h5&#39;</span>) </div>
-<div class="line">composer.set(select=<span class="stringliteral">&#39;quantity=DBZH&#39;</span>) </div>
+<div class="line"> </div>
+<div class="line">composer.set(PPROD=<span class="stringliteral">&#39;pCappi,500&#39;</span>)</div>
+<div class="line"><span class="comment"># Alternatively, the measured parameter can be composited simply by selecting it: </span></div>
+<div class="line"><span class="comment"># composer.set(select=&#39;quantity=DBZH&#39;)</span></div>
+<div class="line"> </div>
+<div class="line">composer.set(OUTDIR=<span class="stringliteral">&#39;out&#39;</span>)</div>
 <div class="line">composer.set(OUTFILE=<span class="stringliteral">&#39;composite-fi.h5&#39;</span>)</div>
+<div class="line">composer.set(FORMATS=<span class="stringliteral">&#39;svg&#39;</span>)</div>
+<div class="line">composer.set(svgRelativePaths=<span class="keyword">True</span>)</div>
+<div class="line">composer.set(map=<span class="stringliteral">&#39;out/map-composite-fi.png&#39;</span>)</div>
+<div class="line"> </div>
+<div class="line">composer.set(svgStyle=<span class="stringliteral">&#39;.IMAGE_BORDER=stroke:gray;width:1px&#39;</span>)</div>
+<div class="line"> </div>
 <div class="line"> </div>
 <div class="line"><span class="comment"># Extract command sequence</span></div>
 <div class="line">prog = composer.get_prog()</div>
@@ -172,301 +246,12 @@ Compositing</h1>
 <div class="line">fmt = rack.cmdline.RackFormatter(params_format=<span class="stringliteral">&quot;&#39;{params}&#39;&quot;</span>) </div>
 <div class="line">print(prog.to_string(fmt))</div>
 <div class="line"> </div>
-<div class="line"><span class="comment"># Execute directly:</span></div>
+<div class="line"><span class="comment"># ... or execute directly:</span></div>
 <div class="line"><span class="comment"># rack.process.run(prog, logger=logger)</span></div>
-</div><!-- fragment --><div class="image">
-<img src="composite-baltic-pair.png" alt=""/>
-<div class="caption">
-A radar image composite over the Baltic area.</div></div>
- <h2><a class="anchor" id="cmethods"></a>
-Compositing methods</h2>
-<p>Compositing can be apply several <em>compositing</em> <em>methods</em> (or rules):</p><ul>
-<li><b>AVERAGE</b> - average value</li>
-<li><b>MAXIMUM</b> - maximum value</li>
-<li><b>MAXW</b> - maximum-quality (using a quality field provided with the data)</li>
-<li><b>WAVG</b>,<em>p</em>,<em>r</em>,<em>offset</em> - weighted average with data and quality enhancement coefficients <em>p</em> and <em>r</em> ; also <em>offset</em> is needed for ensuring positive data values. See also <a class="el" href="compositespage.html#specialcodes">Handling special codes</a> .</li>
+</div><!-- fragment --><p>See also</p><ul>
+<li><a class="el" href="compositing_parameters_page.html">Compositing parameters</a></li>
+<li><a class="el" href="compositing_schemes_page.html">Compositing schemes</a> </li>
 </ul>
-<p>The commands related to compositing and Cartesian products start with 'c'. In computation <b>Rack</b> supports two schemes:</p>
-<ul>
-<li><b>Direct</b> <b>scheme:</b> data from all the radars are added to a composite sequentially, applying a single command line</li>
-<li><b>Tiled</b> (distributed) <b>scheme:</b> data from each radar are pre-processed and stored in parallel, asynchronously; the tiles are later composited by a separate, fast process <br  />
-</li>
-</ul>
-<p>In both direct and tiled schemes, data of each radar can undergo anomaly detection and removal. In addition, a polar product (like pseudo CAPPI or echo height) can be computed.</p>
-<h2><a class="anchor" id="cinitialisation"></a>
-Initialisation</h2>
-<p>Essential properties of a composite are:</p><ul>
-<li>Size of the array (image)</li>
-<li>Geographical projection</li>
-<li>Geographical extent</li>
-</ul>
-<h3><a class="anchor" id="csize"></a>
-Size</h3>
-<p>The size of the composite, in pixels, is set with <code>–cSize</code>. </p><div class="fragment"><div class="line">--cSize &lt;width&gt;,&lt;height&gt;   (section: cart)</div>
-<div class="line">  Set size of the compositing array. Does not allocate memory.</div>
-<div class="line">  - width (400) [pixels]</div>
-<div class="line">  - height (0) [pixels]</div>
-<div class="line">  See also: cBBox,cProj,cRange,cReset</div>
-<div class="line"> </div>
-</div><!-- fragment --><h3><a class="anchor" id="cprojections"></a>
-Projection</h3>
-<p>Projection definition command &ndash;cProj uses <b>Proj.4</b> syntax and additionally supports direct EPSG codes, <code>--cProj\</code> 3067 . </p><div class="fragment"><div class="line">--cProj &lt;projection&gt;   (section: cart)</div>
-<div class="line">  Set projection</div>
-<div class="line">  - projection () [&lt;EPSG-code&gt;|&lt;projstr&gt; Proj.4 syntax]</div>
-<div class="line">  See also: cBBox,cReset,cSize</div>
-<div class="line"> </div>
-</div><!-- fragment --><p>If the projection is not given, <b>Rack</b> uses the Azimuthal Equidistant (AEQD) projection centered at radar site of the first input.</p>
-<p>When writing GeoTIFF files, using EPSG codes is recommended because not all <b>Proj.4</b> project definition strings are supported by the GeoTIFF library. The following list produced as a part of release tests.</p>
-<div class="fragment"><div class="line">4326</div>
-<div class="line">+init=epsg:4326</div>
-<div class="line"><span class="preprocessor"># Note: only partially conformant with WKT2:2019</span></div>
-<div class="line">+proj=longlat +datum=WGS84 +no_defs +type=crs</div>
-<div class="line"><span class="preprocessor"># Note: only partially conformant with WKT2:2019</span></div>
-<div class="line"> </div>
-<div class="line">2393</div>
-<div class="line">+init=epsg:2393</div>
-<div class="line">+proj=tmerc +lat_0=0 +lon_0=27 +k=1 +x_0=3500000 +y_0=0 +ellps=intl +units=m +no_defs +type=crs</div>
-<div class="line"> </div>
-<div class="line">3067</div>
-<div class="line">+init=epsg:3067</div>
-<div class="line">+proj=utm +zone=35 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs +type=crs</div>
-<div class="line"> </div>
-<div class="line">5125</div>
-<div class="line">+init=epsg:5125</div>
-<div class="line">+proj=tmerc +lat_0=58 +lon_0=25.5 +k=1 +x_0=100000 +y_0=1000000 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs +type=crs</div>
-<div class="line"> </div>
-<div class="line">3844</div>
-<div class="line">+init=epsg:3844</div>
-<div class="line"><span class="preprocessor"># LibGTIF fails with (plain) Proj.4 definition string:</span></div>
-<div class="line"><span class="preprocessor"># +proj=sterea +lat_0=46 +lon_0=25 +k=0.99975 +x_0=500000 +y_0=500000 +ellps=krass +units=m +no_defs +type=crs</span></div>
-<div class="line"> </div>
-<div class="line">3035</div>
-<div class="line">+init=epsg:3035</div>
-<div class="line"><span class="preprocessor"># LibGTIF fails with (plain) Proj.4 definition string:</span></div>
-<div class="line"><span class="preprocessor"># +proj=laea +lat_0=52 +lon_0=10 +x_0=4321000 +y_0=3210000 +ellps=GRS80 +units=m +no_defs +type=crs</span></div>
-<div class="line"> </div>
-<div class="line">3995</div>
-<div class="line">+init=epsg:3995</div>
-<div class="line"><span class="preprocessor"># LibGTIF fails with (plain) Proj.4 definition string:</span></div>
-<div class="line"><span class="preprocessor"># +proj=stere +lat_0=90 +lat_ts=71 +lon_0=0 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs +type=crs</span></div>
-<div class="line"> </div>
-</div><!-- fragment --><h3><a class="anchor" id="cbbox"></a>
-Bounding box</h3>
-<p>The geographical area – the bounding box – of the composite is set with <code>--cBBox</code> taking lower left and upper right points as arguments. The points can be always given in degrees. If the applied projection is metric, the coordinates can be given as meters. If the bounding box is not explictly given with <code>--cBBox</code> command, the corner points of the first radar input are used.</p>
-<div class="fragment"><div class="line">--cBBox &lt;llLon&gt;,&lt;llLat&gt;,&lt;urLon&gt;,&lt;urLat&gt;   (section: cart)</div>
-<div class="line">  Bounding box of the Cartesian product.</div>
-<div class="line">  - llLon (0) [deg|m]</div>
-<div class="line">  - llLat (0) [deg|m]</div>
-<div class="line">  - urLon (0) [deg|m]</div>
-<div class="line">  - urLat (0) [deg|m]</div>
-<div class="line">  See also: cBBoxTest,cBBoxTile,cCreateTile,cProj,cReset,cSize</div>
-<div class="line"> </div>
-</div><!-- fragment --><p>Hint: look at additional attributes of prefix <code>where:BBOX</code> written in output files. These attributes display the coordinates of metric projections in native (i.e. metric) units and also report extent and overlap of input data. The bounding boxes can be used in optimising composite products. (Write of additional non-standard attributes is controlled with the <code>--odim</code> command. )</p>
-<h3><a class="anchor" id="cinit"></a>
-Initialisation</h3>
-<p>Command <code>--cInit</code> creates an empty compositing array of desired size in the memory and stores the essential attributes listed above. The command is optional – initialisation is implicitly invoked when the first input is introduced with <code>--cAdd</code> or <code>--cAddWeighted</code> . However, explicit command is recommended, if the user wants to get an empty image (instead of an error) in case no inputs are available.</p>
-<div class="fragment"><div class="line">--cInit    (section: cart)</div>
-<div class="line">  Allocate memory to --cSize, applying --target and --select, if set.</div>
-<div class="line">  See also: cReset</div>
-<div class="line"> </div>
-</div><!-- fragment --><h2><a class="anchor" id="specialcodes"></a>
-Handling special codes</h2>
-<p>Radar data complying the ODIM standard applies special marker codes <code>undetect</code> and <code>nodata</code> . These codes have to be handled carefully in product generation and compositing. In <b>Rack</b> , pixel values with <code>nodata</code> are simply skipped; they are not accumulated in the composite array, for example.</p>
-<p>Handling of <code>undetect</code> can be tuned by the user with <code>--quantityConf</code> and <code>--undetectWeight</code> . The physical value or "virtual zero" replacing <code>undetect</code> codes is set using <code>--quantityConf</code> , <br  />
- for example, <code>--quantityConf</code> <code>DBZH</code>,zero=-32.0 (corresponding the limit of signal detection sensitivity). See also <a class="el" href="index.html#quantityConf">Default encoding of quantities</a>. The corresponding relative weight is set with <code>--undetectWeight</code> <code>&lt;value&gt;</code> . The value 0.0...1.0 describes the significance of the value relative to a "true" detected measurement value. The value is zero by default, which in compositing means that the location is marked as processed (a counter is incremented) but the value is not accumulated.</p>
-<h2><a class="anchor" id="cschemes"></a>
-Compositing schemes</h2>
-<h3><a class="anchor" id="directcompositing"></a>
-Direct compositing</h3>
-<p>Creating composites in a direct mode involves the following steps:</p><ol type="1">
-<li><b>Initialising</b> a composite to apply projection, geographical scope, size, and compositing method</li>
-<li>For each radar, reading and processing volume data and projecting them on the array</li>
-<li><b>Extracting</b> the final product from the array</li>
-</ol>
-<p>The process is illustrated in the graph below.</p>
-<div class="dotgraph">
-<img src="dot_inline_dotgraph_1.png" alt="dot_inline_dotgraph_1.png" border="0" usemap="#dot_inline_dotgraph_1.map"/>
-<map name="dot_inline_dotgraph_1.map" id="dot_inline_dotgraph_1.map"><area shape="rect" href="fileiopage.html" title="&lt;i&gt;Read volume file" alt="" coords="118,50,217,86"/>
-<area shape="rect" href="productspage.html" title="&lt;i&gt;Creation of meteorological product" alt="" coords="253,6,441,42"/>
-</map>
-</div>
-<p>A 800 x 1000 maximum composite over Finland in a lat-lon projection is obtained with</p>
-<div class="fragment"><div class="line">rack      \</div>
-<div class="line"> --cProj &#39;+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs&#39; \</div>
-<div class="line"> --cSize 800,1000 --cBBox 17,57.7,33,69.5     --cInit --cMethod MAXIMUM \</div>
-<div class="line">     \</div>
-<div class="line"> --script &#39;  -Q DBZH   --cAdd&#39;  \</div>
-<div class="line">  data/pvol_fianj.h5  \</div>
-<div class="line">  data/pvol_fiika.h5  \</div>
-<div class="line">  data/pvol_fikor.h5  \</div>
-<div class="line">  data/pvol_fikuo.h5  \</div>
-<div class="line">  data/pvol_filuo.h5  \</div>
-<div class="line">  data/pvol_fiuta.h5  \</div>
-<div class="line">  data/pvol_fivan.h5  \</div>
-<div class="line">  data/pvol_fivim.h5  \</div>
-<div class="line"> --cExtract DATA,WEIGHT,COUNT \</div>
-<div class="line"> --gTitle &#39;Rack Composite - ${what:date|%Y/%m}&#39; -o composite-fi.h5 </div>
-</div><!-- fragment --><p>A similar composite of CAPPI in 1000 m altitude, with quality-weighted compositing method is obtained with</p>
-<div class="fragment"><div class="line">rack      \</div>
-<div class="line"> --cProj &#39;+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs&#39; \</div>
-<div class="line"> --cSize 500,750 --cBBox 17,57.7,33,69.5     --cInit --cMethod WAVG,2,2,-32 \</div>
-<div class="line">     \</div>
-<div class="line"> --script &#39;  --pCappi 1000   --cAdd&#39;  \</div>
-<div class="line">  data/pvol_fianj.h5  \</div>
-<div class="line">  data/pvol_fiika.h5  \</div>
-<div class="line">  data/pvol_fikor.h5  \</div>
-<div class="line">  data/pvol_fikuo.h5  \</div>
-<div class="line">  data/pvol_filuo.h5  \</div>
-<div class="line">  data/pvol_fiuta.h5  \</div>
-<div class="line">  data/pvol_fivan.h5  \</div>
-<div class="line">  data/pvol_fivim.h5  \</div>
-<div class="line"> --cExtract DATA,WEIGHT,COUNT \</div>
-<div class="line"> --gTitle &#39;Rack Composite - ${what:date|%Y/%m}&#39; -o composite-fi-cappi.h5 </div>
-</div><!-- fragment --><p><b>Rack</b> installation package contains a utility script <code>make-composite.sh</code> which compiles a command line string - like the one above - and executes it. For example: </p><div class="fragment"><div class="line">PRODUCT=pCappi,1000 METHOD=WAVG,2,2,-32 SIZE=500,750 BBOX=17,57.7,33,69.5  ./make-composite.sh data/pvol_fi*.h5</div>
-</div><!-- fragment --><p>The extraction command <code>--cExtract</code> extracts one or more data layers out of the compositing (accumulation array):</p><ul>
-<li><code>DATA</code> - the actual composited data, like reflectivity (<code>DBZH</code> )</li>
-<li><code>WEIGHT</code> - quality (confidence) of the data value</li>
-<li><code>COUNT</code> - number of radars contributed</li>
-<li><code>DEVIATION</code> - difference or discrepancy of data (if more than one radar contributed)</li>
-</ul>
-<p>The desired combination is given as a comma-separated list of above keywords. Notice that the command <code>–cCreate</code> for creating single radar "composite" is equivalent to <code>--cAdd</code> <code>cExtract</code> <code>DATA</code>,WEIGHT . For example:</p>
-<p>Upon initialisation of the compositing array, <code>Rack</code> stores the encoding parameters – storage type, scaling and marker values (<code>undetect</code> , <code>nodata</code>) – given explicitly or adopted from the first input. Then, in extraction stage, that encoding is applied by default. The internal compositing array itself is floating point data, so encoding of the output can be also set upon extraction. Reusing the above single-radar example, as follows: <br  />
-</p>
-<p>The encoding is applied to the first field (like <code>DATA</code> ) listed; the remaining field (typically quality fields) use their default encodings. But if desired, encoding of each field can be set, for example as follows:</p>
-<p>For now, the old syntax is also supported: a string composed of single letters (<code>d</code> ), weight, (<code>w</code> ), deviation (std.dev., <code>s</code> ) and count of radars (<code>c</code> ).</p>
-<p>Cropping is supported by a new optional parameter: the desired bounding box can be given explicitly <code>LLx</code>,LLy,URx,URy or <code>DATA</code> (automatic bounding box) or <code>OVERLAP</code> (overlapping area).</p>
-<div class="fragment"><div class="line">--cExtract &lt;channels&gt;:&lt;bbox&gt;   (section: cart, separator: &#39;:&#39;)</div>
-<div class="line">  Extract (export) data from the internal accumulation array</div>
-<div class="line">  - channels (DATA,WEIGHT) [DATA,WEIGHT,WEIGHT_GLOBAL,COUNT,DEVIATION]</div>
-<div class="line">  - bbox () [Optional cropping: ...:&lt;LLx&gt;,&lt;LLy&gt;,&lt;URx&gt;,&lt;URy&gt; or INPUT or OVERLAP]</div>
-<div class="line">  See also: cAdd,cAddWeighted</div>
-<div class="line"> </div>
-</div><!-- fragment --><div class="image">
-<img src="composite-layers.png" alt=""/>
-<div class="caption">
-Layers extracted from the accumulation array: the composite, quality field, deviation and count of radars.</div></div>
- <p><b>Rack</b> makes composites of any selected quantity or polar product. Examples are shown in the image below.</p>
-<div class="image">
-<img src="composite-fi-all.png" alt=""/>
-<div class="caption">
-Composites of CAPPI, max echo, echo top, rhoHV, and HydroClass.</div></div>
- <p><b>Hint</b>. Command lines may get lengthy in compositing. You can shorten file arguments by using general options <code>--inputPrefix</code> and <code>--outputPrefix</code> .</p>
-<h3><a class="anchor" id="tiledcompositing"></a>
-Tiled compositing</h3>
-<p>In a Tiled (distributed) mode, the composite is initialized as in direct mode but the tile generated is with <code>--cCreateTile</code> and then saved with <code>--outputFile</code> command. In the accumulation stage, the composite is loaded and then copied to the internal compositing array with <code>--cAdd</code>. The stages are illustrated in the diagrams below.</p>
-<div class="dotgraph">
-<img src="dot_inline_dotgraph_2.png" alt="dot_inline_dotgraph_2.png" border="0" usemap="#dot_inline_dotgraph_2.map"/>
-<map name="dot_inline_dotgraph_2.map" id="dot_inline_dotgraph_2.map"><area shape="rect" href="fileiopage.html" title="&lt;i&gt;Load volume file" alt="" coords="140,5,257,48"/>
-<area shape="rect" href="productspage.html" title="&lt;i&gt;Creation of meteorological product" alt="" coords="299,5,524,48"/>
-<area shape="rect" href="fileiopage.html" title="&lt;i&gt;Saving tile | &#45;&#45;outputFile " alt="" coords="770,15,859,60"/>
-</map>
-</div>
-<p>For example, a tile can be created as follows:</p>
-<div class="fragment"><div class="line">rack \</div>
-<div class="line">    --cSize &#39;512,614&#39; \</div>
-<div class="line">    --cProj &#39;3067&#39; \</div>
-<div class="line">    --cBBox &#39;-208000.0,6390000.0,1072000.0,7926000.0&#39; \</div>
-<div class="line">    --outputPrefix &#39;tiles/&#39; \</div>
-<div class="line">    --script &#39;--select quantity=DBZH --cCreateTile --outputFile &quot;tile-fikor.h5&quot;&#39; \</div>
-<div class="line">    --inputPrefix &#39;data-20140525/&#39; \</div>
-<div class="line">    &#39;201405251200_radar.polar.fikor.h5&#39;</div>
-</div><!-- fragment --><p>Experimental: the above command line can also be generated using Python utility <code>rack.composite</code> : </p><div class="fragment"><div class="line">python3 -m rack.composite  \</div>
-<div class="line">  --BBOX -208000.0,6390000.0,1072000.0,7926000.0 \</div>
-<div class="line">  --PROJ 3067 \</div>
-<div class="line">  --SIZE 512,614 \</div>
-<div class="line">  --GEOCONF WRAPTEST \</div>
-<div class="line">  --SCHEME TILE \</div>
-<div class="line">  201405251200_radar.polar.fikor.h5 \</div>
-<div class="line">  --INDIR data-20140525/ \</div>
-<div class="line">  --OUTDIR &#39;&#39; \</div>
-<div class="line">  --OUTFILE tile-fikor.h5 \</div>
-<div class="line">  --QUANTITY DBZH \</div>
-<div class="line">  --log_level INFO --print &#39; \\n  &#39; # or --exec</div>
-</div><!-- fragment --><p>Or using Python API, as follows:</p>
-<div class="fragment"><div class="line"><span class="comment"># Initialize command line generator.</span></div>
-<div class="line">composer = rack.cmdline.Composer(rack.composite)</div>
-<div class="line"> </div>
-<div class="line"><span class="comment"># Set parameters</span></div>
-<div class="line">composer.set(SCHEME=<span class="stringliteral">&quot;TILE&quot;</span>)</div>
-<div class="line">composer.set(INDIR=<span class="stringliteral">&#39;data-20140525/&#39;</span>)</div>
-<div class="line">composer.set(INFILE=f<span class="stringliteral">&#39;201405251200_radar.polar.{SITE}.h5&#39;</span>) </div>
-<div class="line">composer.set(SCHEME=<span class="stringliteral">&quot;TILE&quot;</span>)</div>
-<div class="line">composer.set(OUTFILE=f<span class="stringliteral">&#39;tile-{SITE}.h5&#39;</span>)</div>
-<div class="line"> </div>
-<div class="line"><span class="comment"># Several options can be set at once</span></div>
-<div class="line"><span class="comment"># composer.set(SIZE=&quot;512,614&quot;, PROJ=3067, BBOX=&quot;-208000,6390000,1072000,7926000&quot;)</span></div>
-<div class="line"> </div>
-<div class="line"><span class="comment"># Alternatively, reads BBOX, SIZE and PROJ from geoconf/geoconf-WRAPTEST.json :</span></div>
-<div class="line">composer.set(GEOCONF=<span class="stringliteral">&#39;WRAPTEST&#39;</span>)</div>
-<div class="line"> </div>
-<div class="line"><span class="comment"># Extract command sequence</span></div>
-<div class="line">prog = composer.get_prog()</div>
-<div class="line"> </div>
-<div class="line"><span class="comment"># Apply formatting </span></div>
-<div class="line">fmt = rack.cmdline.RackFormatter(params_format=<span class="stringliteral">&quot;&#39;{params}&#39;&quot;</span>) </div>
-<div class="line"> </div>
-<div class="line"><span class="comment"># Extract as a single string (suited to os.system call).</span></div>
-<div class="line">rack_cmd = prog.to_string(fmt)</div>
-<div class="line">os.system(rack_cmd)</div>
-</div><!-- fragment --><div class="dotgraph">
-</div>
-<p>Then, tiles are collectively added to composite with a single command. Notice that the composite definitions should be exactly the same as in the tile creation:</p>
-<div class="fragment"><div class="line">rack      \</div>
-<div class="line"> --cProj &#39;+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs&#39; \</div>
-<div class="line"> --cSize 500,750 --cBBox 17,57.7,33,69.5     --cInit --cMethod WAVG,2,2,-32 \</div>
-<div class="line">     --script &#39;--cAdd&#39;  \</div>
-<div class="line">          tiles/201405251200_radar.polar.fianj-tile.h5  \</div>
-<div class="line">          tiles/201405251200_radar.polar.fiika-tile.h5  \</div>
-<div class="line">          tiles/201405251200_radar.polar.fikor-tile.h5  \</div>
-<div class="line">          tiles/201405251200_radar.polar.fikuo-tile.h5  \</div>
-<div class="line">          tiles/201405251200_radar.polar.filuo-tile.h5  \</div>
-<div class="line">          tiles/201405251200_radar.polar.fiuta-tile.h5  \</div>
-<div class="line">          tiles/201405251200_radar.polar.fivan-tile.h5  \</div>
-<div class="line">          tiles/201405251200_radar.polar.fivim-tile.h5  \</div>
-<div class="line"> --cExtract DATA,WEIGHT,COUNT \</div>
-<div class="line"> --gTitle &#39;Rack Composite - ${what:date|%Y/%m}&#39; -o composite-fi-cappi.h5 </div>
-</div><!-- fragment --><p>(The above commands have been generated using <code>make-composite.sh</code> with <code>SCHEME=TILE</code> and <code>SCHEME=TILED</code> .)</p>
-<h3><a class="anchor" id="multitiles"></a>
-Tiles containing several radars</h3>
-<p>By default, each tile contains data from a single radar. Alternatively, for a large composite, one can construct a tile containing data from several radars by calling <code>--cBBoxTile</code> command immediately after <code>--cBBox</code> and <code>--cSize</code> . The latter commands are equal to those of the large composite. A multi-radar tile is otherwise generated like any composite, that is, <code>--cAdd</code> and <code>--cExtract</code> commands are needed (unlike in constructing a single-radar tile).</p>
-<p>For example, consider receiving a precomputed the OPERA composite, to which the Russian and Belarussian radars are added. First, the latter data is composited to a tile cropped with <code>--cBBoxTile</code> under OPERA geometry:</p>
-<div class="fragment"><div class="line">rack      \</div>
-<div class="line"> --cProj &#39;+proj=laea +lat_0=55.0 +lon_0=10.0 +x_0=1950000.0 +y_0=2300000.0 +units=m +ellps=WGS84&#39; \</div>
-<div class="line"> --cSize 1900,2200 --cBBox -10.4346,31.7462,57.812,67.621 --cBBoxTile 24.4357,51.754,47.9115,65.4706    --cInit --cMethod MAXIMUM \</div>
-<div class="line">     \</div>
-<div class="line"> --script &#39;  -Q DBZH   --cAdd&#39;  \</div>
-<div class="line">  data-east/201703071200_radar.polar.bymin.h5  \</div>
-<div class="line">  data-east/201703071200_radar.polar.ruavn.h5  \</div>
-<div class="line">  data-east/201703071200_radar.polar.ruudb.h5  \</div>
-<div class="line">  data-east/201703071200_radar.polar.ruudk.h5  \</div>
-<div class="line">  data-east/201703071200_radar.polar.ruudl.h5  \</div>
-<div class="line">  data-east/201703071200_radar.polar.ruudp.h5  \</div>
-<div class="line">  data-east/201703071200_radar.polar.ruudv.h5  \</div>
-<div class="line">  data-east/201703071200_radar.polar.ruudx.h5  \</div>
-<div class="line">  data-east/201703071200_radar.polar.ruuwj.h5  \</div>
-<div class="line"> --cExtract DATA,WEIGHT,COUNT \</div>
-<div class="line"> --gTitle &#39;Rack Composite - ${what:date|%Y/%m}&#39; -o tile-east.h5 </div>
-</div><!-- fragment --><p>Finally, the two composites are combined </p><div class="fragment"><div class="line"><a class="code hl_namespace" href="namespacerack.html">rack</a> 201703071200_radar.opera.h5 --cAdd  tile-east.h5 --cAdd --cExtract dw -o composite-combined.h5 </div>
-<div class="ttc" id="anamespacerack_html"><div class="ttname"><a href="namespacerack.html">rack</a></div><div class="ttdef"><b>Definition</b> AltitudeOp.cpp:42</div></div>
-</div><!-- fragment --><p> Notice that the geometry is implicitly determined by the first composite data read (or projected).</p>
-<h3><a class="anchor" id="livecomposite"></a>
-Continuous compositing</h3>
-<p>It is also possible to continuously update a composite. It means that a previous composite is loaded as a "warm start" and <code>--cAddWeighted</code> command. The size and geometrical scope are set to those of the composite file. Fading with a low weight value is motivated by substituting missing radars with older measurements with however lower confidence. <br  />
-</p>
-<div class="fragment"><div class="line"><a class="code hl_namespace" href="namespacerack.html">rack</a>  composite.h5 --cAddWeighted 0.5  volume.h5  --cAdd  --cExtract dwsc -o composite-<span class="keyword">new</span>.h5</div>
-</div><!-- fragment --><div class="dotgraph">
-<img src="dot_inline_dotgraph_4.png" alt="dot_inline_dotgraph_4.png" border="0" usemap="#dot_inline_dotgraph_4.map"/>
-</div>
-<h1><a class="anchor" id="composite-misc"></a>
-Utilities</h1>
-<h2><a class="anchor" id="composite-bbox"></a>
-Bounding box of input data</h2>
-<p>Minimal bounding box of input data, cropped by the bounding box of the composite, is stored in <code>how:dataBBOX</code> variable. <br  />
-</p>
-<h2><a class="anchor" id="grid"></a>
-Adding lat-lon grid to Cartesian images</h2>
-<p>A grid of latitudes and longitudes can be added onto Cartesiand products with <code>--cGrid</code>. The following command creates a grid with 5 degree spacing in latitudes and longitudes, using width of 0.9 pixels and 50% gray intensity: </p><div class="fragment"><div class="line"><a class="code hl_namespace" href="namespacerack.html">rack</a> composite.h5 --palette <span class="keywordflow">default</span> --cGrid 5,5,0.9,0.5 -o composite-grid.png</div>
-</div><!-- fragment --><p> The input data &ndash; a Cartesian product &ndash; can be read as a file as in this example or generated from polar data with <code>--cCreate</code> . </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 <!-- HTML footer for doxygen 1.8.17-->
