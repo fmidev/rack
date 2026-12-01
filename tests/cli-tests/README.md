@@ -119,6 +119,13 @@ As to content of image files, validated by `rack.imagecheck`,
 graylevel or RGB data similarity is required to be currently at least 95%.
 I more complex tests are needed, they must be configured as explained below.
 
+**SVG files**
+
+Background maps Maps are retrieved to directory `cache/mapcache`.
+The data is retrieved with
+```
+make maps-get-all
+```
 
 
 **GeoTIFF: markers and physical units**

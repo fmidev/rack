@@ -1,1 +1,1 @@
-mapconf/Makefile
+geoconf/Makefile

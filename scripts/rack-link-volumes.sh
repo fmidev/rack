@@ -16,6 +16,12 @@ VOLUMES=()
 
 # Step 1: collect files having no info file 
 for i in $*; do
+
+    if [ ! -e $i ]; then
+	echo "# File does not exist: $i"
+	continue
+    fi
+    
     # Strip extension
     INFO_FILE=${i%.*}.txt
     # Change dir path
@@ -34,6 +40,12 @@ rack --format metadata --script "-o $INFO_DIR/"'${inputFileBasename}.txt'  ${VOL
 export TIMESTAMP SRC  
 #for i in ${VOLUMES[*]}; do
 for i in $*; do
+
+    if [ ! -e $i ]; then
+	echo "# File does not exist: $i"
+	continue
+    fi    
+
     # Strip extension
     INFO_FILE=${i%.*}.txt
     # Change dir path

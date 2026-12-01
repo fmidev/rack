@@ -172,7 +172,7 @@ Instead of repeating arguments on the command line, it is handy to use \c --scri
        ],
      "out/composite-nordic.txt": true,
      "out/composite-nordic_DATA.png": {"similarity": 0.95},
-     "out/composite-nordic.svg.png": {"similarity": 0.95}
+     "out/composite-nordic.svg.png": {"similarity": 0.9999999}
     }
 }
 \~

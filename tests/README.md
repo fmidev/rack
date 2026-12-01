@@ -1,25 +1,117 @@
 
-
 Testing Rack
 ============
 
+Quick start
+-----------
 
-Test categories
----------------
+```bash
+make tests
+```
 
-This directory contains tests that should be run before every release of Rack software.
+This runs all test suites in sequence via their standard `make tests` entry point:
 
-The modules are divided into the following categories, each residing in a separate directory
+```
+static-tests → unit-tests → cli-tests → python-tests
+```
 
-| Directory              | Contents                   | 
-| ---------------------- | -------------------------- | 
-| [static-tests]         | C++ code tests             | 
-| [unit-tests]           | Units tests of C++ code    | 
-| [image-tests]          | Tests for image operators  | 
-| [cli-tests]            | Tests of command line usage| 
-| [python-tests]         | Tests for Python3 utilities| 
-
-
-Test data is located under [./data], applied above all by `image-tests` and `cli-tests`.
+Test data must be available first — see [Data](#data) below.
 
 
+Test suites
+-----------
+
+Each suite lives in its own subdirectory and exposes a `make tests` target so it
+can be run standalone or through this top-level Makefile.
+
+| Directory                          | What it tests                              |
+| ---------------------------------- | ------------------------------------------ |
+| [static-tests](./static-tests/)    | C++ source analysis (no compilation)       |
+| [unit-tests](./unit-tests/)        | C++ library example programs               |
+| [image-tests](./image-tests/)      | Image operator output (pending)            |
+| [cli-tests](./cli-tests/)          | Command-line examples from the manual      |
+| [python-tests](./python-tests/)    | Python3 `rack` package                     |
+
+
+### static-tests
+
+Runs C++ static analysis tools on the source tree without compiling anything.
+Currently uses [cppcheck](https://cppcheck.sourceforge.io/) with C++17 rules
+covering warnings, style, performance and portability.  Results are written to
+`static-tests/log/`.  See [static-tests/README.md](./static-tests/README.md)
+for checker configuration and how to add more tools.
+
+
+### unit-tests
+
+Builds and runs small example programs from `unit-tests/src/` against a local
+drain library.  Each `src/*.cpp` compiles to a binary in `bin/` and is executed
+as a sanity check.  See [unit-tests/README.md](./unit-tests/README.md).
+
+
+### image-tests
+
+Tests for image operators.  Not yet wired into the top-level `make tests` run;
+see [image-tests/README.md](./image-tests/README.md).
+
+
+### cli-tests
+
+Tests the documented `rack` command-line examples.  The Python module
+`rack.doxymoron` scans Doxygen-formatted `.dox` source files, extracts
+`\code` and `\~exec` blocks, runs them in isolated environment directories
+under `cli-tests/env/`, and validates output files against references stored in
+`env/*/reference/`.  Supported file types include HDF5 (text diff), PNG/TIFF
+(pixel similarity ≥ 95 %), GeoTIFF (geographic metadata diff) and SVG/XML.
+
+See [cli-tests/README.md](./cli-tests/README.md) for the full configuration
+reference, including per-file test specs, `--on-mismatch` behaviour and how to
+run a single code block from a `.dox` file.
+
+
+### python-tests
+
+Runs the Python `unittest` suite for the `rack` package (located under
+`python-tests/python/rack/tests/`).  Covers modules including `rack.composite`,
+`rack.pseudorhi`, `rack.vpr`, `rack.stats` and `rack.doxymoron`.
+
+```bash
+# All tests
+make tests
+
+# Verbose
+cd python-tests && python3 -m unittest discover -s rack/tests -v
+
+# Single module
+python3 -m unittest -v rack.tests.test_prog_gnuplot
+```
+
+See [python-tests/README.md](./python-tests/README.md) for more examples.
+
+
+Data
+----
+
+Test data is kept under [`data/`](./data/) and is shared across suites.
+Individual test environments typically access it via soft links.
+
+```bash
+make get-data   # download radar volumes and reference files
+make get-maps   # download background map tiles
+```
+
+| Subdirectory       | Contents                              |
+| ------------------ | ------------------------------------- |
+| `data/data-fmi`    | Radar volumes from Finland            |
+| `data/data-nordic` | Radar volumes from BALTRAD / Nordic   |
+| `data/data-europe` | Radar volumes from OPERA              |
+
+See [data/README.md](./data/README.md) for details on retrieving and linking
+data into test environments.
+
+
+Geographic configuration
+------------------------
+
+Reusable projection and area definitions (`.cnf` / `.json` format) used by
+several test environments are collected under [`geoconf/`](./geoconf/).

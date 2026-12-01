@@ -7,11 +7,11 @@ Testing Rack uses various data sets. Some examples are listed below:
 
 | Directory              | Contents                   | 
 | ---------------------- | -------------------------- | 
-| (data-fmi)[data-fmi]   | Radar volumes from Finland | 
-| (data-nordic)[data-nordic] | Radar volumes from BALTRAD | 
-| (data-europe)[data-europe] | Radar volumes from OPERA |  
-| (data-synth-geom-basics)[data-synth-geom-basics] | Geometrical raster images   | 
-| (data-synth-precip)[data-synth-precip]           | Synthetic cloud-like images | 
+| (data-fmi)[./data-fmi]   | Radar volumes from Finland | 
+| (data-nordic)[./data-nordic] | Radar volumes from BALTRAD | 
+| (data-europe)[./data-europe] | Radar volumes from OPERA |  
+| (data-synth-geom-basics)[./data-synth-geom-basics] | Geometrical raster images   | 
+| (data-synth-precip)[./data-synth-precip]           | Synthetic cloud-like images | 
 
 Basic example
 -------------
@@ -27,9 +27,18 @@ For more information:
 make help
 ```
 
+How the tests use the data
+--------------------------
+
+As separate tests may use the same input data, the data is downloaded to a shared directory and
+a test environment (directory) accesses them typically using soft links.
+Partly, data retrieval is based on detecting the dependencies - the required files - from their local
+filenames.
+
 
 Adding data to examples and tests
 ---------------------------------
+
 
 
 # Download data manually
