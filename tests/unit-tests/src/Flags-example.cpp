@@ -65,16 +65,15 @@ void setValue(T & flagger, const std::string & arg){
 
 	try {
 
-		std::cout << drain::TypeName<T>::str() << '\n';
-
-		std::cout << "Flagger<" << drain::TypeName<T>::str() << ">, dict=" << flagger.getDict() << '\n';
+		// std::cout << drain::TypeName<T>::str() << '\n';
+		// std::cout << "Flagger<" << drain::TypeName<T>::str() << ">, dict=" << flagger.getDict() << '\n';
+		std::cout << drain::TypeName<T>::str() << ", dict=" << flagger.getDict() << '\n';
 		// std::cout << "test...\n";
 		if (arg.empty()){
 			std::cout << " empty assign, current=" << flagger.value << '\n';
 		}
 		else {
 			flagger.set(arg);
-			// << " value='" << arg << "' -> "
 			std::cout << flagger << " = (" << flagger.value << ')'; // << '\n';
 			// std::cout << "  Resolved: '" << drain::FlagResolver::getKeys(flagger.getDict(), flagger) << "'\n";
 		}
@@ -95,38 +94,6 @@ const drain::Enum<Mode>::dict_t  drain::Enum<Mode>::dict = {
 };
 */
 
-// Helper macros
-/*
-#define ENUM_PAIR(NSPACE, ARG) {#ARG, NSPACE::ARG}
-#define APPLY_ENUM_ENTRY(NSPACE, ...)  APPLY_ENUM_ENTRY_HELPER(NSPACE, __VA_ARGS__)
-
-#define APPLY_ENUM_ENTRY_HELPER(NSPACE, FIRST, ...) \
-    ENUM_PAIR(NSPACE, FIRST) IF_NOT_EMPTY(__VA_ARGS__)(, APPLY_ENUM_ENTRY(NSPACE, __VA_ARGS__))
-
-// Helper for variadic arguments expansion
-#define IF_NOT_EMPTY(...) IF_NOT_EMPTY_HELPER(__VA_ARGS__, 1, 0)
-#define IF_NOT_EMPTY_HELPER(_1, _2, NON_EMPTY, ...) NON_EMPTY
-
-// Main macro
-#define enum_entry(NSPACE, ...) APPLY_ENUM_ENTRY(NSPACE, __VA_ARGS__)
-*/
-/*
-#define IS_EMPTY(...) _IS_EMPTY_IMPL(__VA_ARGS__, ALL, OTHER)
-#define _IS_EMPTY_IMPL(_1, _2, N, ...) N
-
-
-#define ENUM_ENTRY(NSPACE, ARG1, ...) {#ARG1, NSPACE::ARG1}
-//, ENUM_ENTRY(NSPACE, __VA_ARGS__)
-#define _ARG2(_0, _1, _2, ...) _2
-#define NARG2(...) _ARG2(__VA_ARGS__, 2, 1, 0)
-*/
-//#define MAP_ENTRY(NSPACE, ARG1, ...) ({#ARG1, NSPACE::ARG1}, ENUM_ENTRY(NSPACE, ...) )
-
-/*
-std::map<std::string,int> m = {
-		{"test", 1}
-};
-*/
 
 
 enum Role {NONE=0, USER=1, GROUP=2, OTHER=4, ALL=USER|GROUP|OTHER};
@@ -141,20 +108,6 @@ DRAIN_ENUM_DICT(Role) = {
 
 DRAIN_ENUM_OSTREAM(Role);
 
-/*
-template <>
-const drain::Enum<Role>::dict_t drain::Enum<Role>::dict= {
-		//enum_entry(Role, NONE, USER, GROUP, OTHER, ALL)
-		{"NEUTRAL", Role::NONE},
-		{"USER", Role::USER},
-		{"GROUP", Role::GROUP},
-		{"OTHER", Role::OTHER},
-		{"ALL", Role::ALL},
-		{"E0", IS_EMPTY()},
-		//{"E1", IS_EMPTY(345)},
-		//{"E2", IS_EMPTY(567, 789, 788)},
-};
-*/
 
 typedef drain::EnumFlagger<drain::SingleFlagger<Role> > RoleFlagger;
 typedef drain::EnumFlagger<drain::MultiFlagger<Role> >  MultiRoleFlagger;
@@ -167,36 +120,23 @@ struct Mode {
 const int Mode::DATA  = 1;
 const int Mode::SPACE = 2;
 const int Mode::TIME  = 5;
-// DRAIN_ENUM_OSTREAM(Mode::DATA);
 
 
 typedef drain::SingleFlagger<int> ModeFlagger;
 typedef drain::MultiFlagger<int>  MultiModeFlagger;
 
-/** The dict itself cannot be declared with DRAIN_ENUM_DICT, as the dict maps (strings) to ints, not enums.
- *
+/** The dict could be declared with DRAIN_ENUM_DICT2, with OWNER=Mode template parameter.
+ *  But it would be const, and we want to modify the dict below.
  */
-ModeFlagger::dict_t modeDict = {
+// DRAIN_ENUM_DICT2(int, Mode) =
+// non-const!
+drain::Enum<int,Mode>::dict_t modeDict =
+{
 		DRAIN_ENUM_ENTRY(Mode, DATA),
 		DRAIN_ENUM_ENTRY(Mode, SPACE),
 		DRAIN_ENUM_ENTRY(Mode, TIME),
 };
 
-/*
-DRAIN_ENUM_DICT(Mode) = {
-	DRAIN_ENUM_ENTRY(Mode, DATA),
-};
-*/
-
-/*
-enum Oper {MIN=8, MAX=16};
-template <>
-const drain::Enum<Oper>::dict_t  drain::Enum<Oper>::dict = {
-		{"MIN",MIN},
-		{"MAX",MAX},
-};
-typedef drain::EnumFlagger<drain::SingleFlagger<Oper> > OperFlagger;
-*/
 
 template <typename T>
 void modifyDict(drain::Dictionary<std::string,T> & dict, const std::string & key, const T& value){
@@ -211,19 +151,15 @@ void modifyDict(drain::Dictionary<std::string,T> & dict, const std::string & key
 namespace drain {
 
 DRAIN_TYPENAME(Role);
-// DRAIN_TYPENAME_DEF(Oper);
-DRAIN_TYPENAME(Mode); // UNUSED!
-
+DRAIN_TYPENAME(Mode);
 
 DRAIN_TYPENAME(RoleFlagger);
 DRAIN_TYPENAME(MultiRoleFlagger);
 DRAIN_TYPENAME(ModeFlagger);
 DRAIN_TYPENAME(MultiModeFlagger);
-//DRAIN_TYPENAME_DEF(OperFlagger);
 
 }
 
-//using namespace drain::image;
 
 void test_exceptions(){
 
@@ -248,81 +184,190 @@ void test_exceptions(){
 }
 
 
+// #define DRAIN_CHECK(expectEqual, multiRole.str(), "NONE");
+// #define DRAIN_CHECK(func, value, reference) { std::cerr << #value << " == " << #reference << "?\n"; drain::Test::func(value, reference); }
+
+
+template <typename T>
+void test_flagger(){
+
+	using namespace drain;
+
+	Logger  mout(__FILE__, __FUNCTION__);
+
+	mout.note("Cross checking keys and states of: ", drain::TypeName<T>::str());
+
+	T flagger;
+	DRAIN_TEST("Initial state ~ zero:  ", expectEqual, 0, flagger);
+	DRAIN_TEST("Initial state ~ false: ", expectFalse, flagger);
+
+	//mout.note("Cross check keys and flagger states");
+	// TODO: template
+
+	const typename T::dict_t & dict = flagger.getDict();
+
+	//for (const auto & r: {Role::NONE, Role::USER, Role::GROUP, Role::ALL}){
+	for (const auto & entry: dict){
+		mout.note("...cross-check ", entry.first, " - ", entry.second);
+		const typename T::value_t & key = entry.second;
+		mout.info("...keys (enum/int) ", key);
+		Test::expectEqual(T(key), key);
+		mout.info("...as strings ", key);
+		Test::expectEqual(T(key).str(), dict.getKey(key));
+		mout.info("...assign ", key);
+		flagger.set(key);
+		Test::expectEqual(flagger, key);
+		/*
+		Test::expectEqual(RoleFlagger(r).str(), Enum<Role>::dict.getKey(r));
+		role.set(r);
+		Test::expectEqual(role, r);
+		// Two-way check:
+		role.set(Enum<Role>::dict.getKey(r));
+		Test::expectEqual(role, r);
+		*/
+	}
+
+
+
+}
 
 
 void run_tests(){
 
 	using namespace drain;
 
-	DRAIN_TEST_EXPECT(RoleFlagger(),  Role::NONE);
+	Logger  mout(__FILE__, __FUNCTION__);
 
+	mout.info("Test enum type: ", TypeName<Role>::str());
+	// mout.info("Test enum values");
+	DRAIN_TEST("An empty key should correspond to zero: ", expectEqual,      0, Role::NONE);
+	DRAIN_TEST("An empty key should correspond to false: ", expectEqual, false, Role::NONE);
+	DRAIN_TEST("Should be non-zero: ", expectNotEqual,     0, Role::GROUP);
+	DRAIN_TEST("Should be non-zero: ", expectNotEqual, false, Role::GROUP);
+	// mout.info("Test single-valued Flagger: ", TypeName<RoleFlagger>::str());
+	DRAIN_TEST("Initial state should be empty: ", expectEqual, RoleFlagger(),  Role::NONE);
+	DRAIN_TEST("Initial state should be empty: ", expectEqual, RoleFlagger().str(), "NONE");
+	/** Note: was initialized with std macro:
+	 *  DRAIN_ENUM_ENTRY(Role, NONE)
+	 *  so string is "NONE", not "" for example.
+	 */
+
+	test_flagger<RoleFlagger>();
+
+	/*
 	RoleFlagger role;
-	DRAIN_TEST_EXPECT(role,  Role::NONE)
-	DRAIN_TEST_EXPECT(role.str(), "NONE")
+	DRAIN_TEST("Initial state should be empty: ", expectEqual, role,  Role::NONE)
+	DRAIN_TEST("Initial state should be empty: ", expectEqual, role.str(), "NONE")
 
+	//mout.note("Cross check keys and flagger states");
+	// TODO: template
+	mout.note("Cross check keys and flagger states: ", drain::TypeName<RoleFlagger>::str());
 	for (const auto & r: {Role::NONE, Role::USER, Role::GROUP, Role::ALL}){
-		drain::Test::expect(RoleFlagger(r), r);
-		// Tester::expect(RoleFlagger(r), Enum<Role>::dict.getKey(r));
-		// Tester::expect(RoleFlagger(r).str(), r);
-		Test::expect(RoleFlagger(r).str(), Enum<Role>::dict.getKey(r));
+		mout.note("... cross-check ", r);
+		Test::expectEqual(RoleFlagger(r), r);
+		Test::expectEqual(RoleFlagger(r).str(), Enum<Role>::dict.getKey(r));
+		role.set(r);
+		Test::expectEqual(role, r);
+		// Two-way check:
+		role.set(Enum<Role>::dict.getKey(r));
+		Test::expectEqual(role, r);
 	}
+	*/
 
-	std::cerr << __FUNCTION__ << " fd: " << Role::NONE << std::endl;
-	//
-	//
-	// role.set(0); == char * null?
+	// std::cout << __FUNCTION__ << ' ' << drain::TypeName<RoleFlagger>::str() << '\n';
 
-	std::cout << __FUNCTION__ << ' ' << drain::TypeName<RoleFlagger>::str() << '\n';
-
-	role.set("");
-
-	role.set(Role::GROUP);
-	assert(role.isSet(Role::GROUP));
-
-	role.set("GROUP");
-	assert(role.isSet(Role::GROUP));
-	assert(not role.isSet(Role::USER));
+	//role.set("");
+	role.reset();
+	DRAIN_TEST("After reset", expectFalse, role);
+	DRAIN_TEST("After reset", expectEqual, role, Role::NONE);
+	DRAIN_TEST("After reset", expectFalse, role.isSet(Role::USER));
 
 	role.set(Role::ALL);
-	assert(not role.isSet(Role::USER));
-	assert(not role.isSet(Role::GROUP));
-	assert(not role.isSet(Role::OTHER));
+	DRAIN_CHECK(expectTrue, role);
+	DRAIN_CHECK(expectFalse, role.isSet(Role::USER));
+	DRAIN_CHECK(expectFalse, role.isSet(Role::GROUP));
+	DRAIN_CHECK(expectFalse, role.isSet(Role::OTHER));
+
+
+	mout.note("Testing: ", TypeName<MultiRoleFlagger>::str());
 
 	MultiRoleFlagger multiRole;
+	DRAIN_CHECK(expectEqual, multiRole, NONE);
+	DRAIN_CHECK(expectEqual, multiRole.str(), "");
+	DRAIN_CHECK(expectFalse, multiRole);
+
+	multiRole.set(Role::USER);
+	DRAIN_CHECK(expectEqual,    multiRole, Role::USER);
+	DRAIN_CHECK(expectNotEqual, multiRole, Role::GROUP);
+	DRAIN_CHECK(expectTrue, multiRole.isSet(Role::USER));
+	//DRAIN_CHECK(expectTrue, multiRole.isAnySet(Role::USER, Role::GROUP));
+
+
 	multiRole.set();
-	assert(multiRole.str() == "");
+	DRAIN_CHECK(expectEqual, multiRole, NONE);
+	DRAIN_CHECK(expectEqual, multiRole.str(), "");
+	DRAIN_CHECK(expectFalse, multiRole);
+
+	// assert(multiRole.str() == "");
+	// multiRole.set(Role::GROUP);
+	multiRole = Role::ALL;
+	DRAIN_CHECK(expectTrue, multiRole.isSet(Role::ALL));
+	DRAIN_CHECK(expectTrue, multiRole.isSet(Role::GROUP));
+	DRAIN_CHECK(expectTrue, multiRole.isAnySet(Role::GROUP, Role::OTHER));
+	DRAIN_CHECK(expectEqual, multiRole, Role::ALL);
+	DRAIN_CHECK(expectNotEqual, multiRole, Role::GROUP);
+	DRAIN_CHECK(expectNotEqual, multiRole, Role::USER);
+
+	DRAIN_TEST("Somewhat complex string...", expectEqual, multiRole.str(), "USER,GROUP,OTHER,ALL");
+	std::cout << __FUNCTION__ << ' ' << multiRole << '\n';
+
+	multiRole.set(Role::USER, Role::GROUP);
+	DRAIN_CHECK(expectEqual, multiRole.str(), "USER,GROUP");
+
+
+	ModeFlagger           modeFlagger(modeDict);
+	MultiModeFlagger multiModeFlagger(modeDict);
 
 }
 
 int main(int argc, char **argv){
 
+	drain::getLog().setVerbosity(LOG_INFO);
 
-
-	/*
-	drain::Flags2<drain::SingleFlagger<unsigned long> > flags({{"NONE", 16}, {"ERROR", 20}});
-	flags.value = 16;
-	*/
-	// drain::Flags2<drain::MultiFlagger<unsigned long> > multiFlags({{"NEUTRAL",0}, {"USER",1}, GROUP=2, OTHER=4, ALL=USER|GROUP|OTHER}});
+	/// Set 1: Flaggers using enum type \c Role .
 	RoleFlagger           roleFlagger;
 	MultiRoleFlagger multiRoleFlagger;
+
+	/// Set 2: Flaggers using integer
+	//drain::Enum<int,Mode>::dict_t & modeDict = drain::Enum<int,Mode>::dict;
+	//drain::Enum<int,Mode>::dict_t modeDict;
+
 	ModeFlagger           modeFlagger(modeDict); // ({{"DATA", Mode::DATA}, {"SPACE", Mode::SPACE}, {"TIME", Mode::TIME}});
-	//MultiModeFlagger multiModeFlagger(modeFlagger.getDict());
-	MultiModeFlagger multiModeFlagger(modeDict); // ( {{"DATA", Mode::DATA}, {"SPACE", Mode::SPACE}, {"TIME", Mode::TIME}});
+	MultiModeFlagger multiModeFlagger(modeDict); // ({{"DATA", Mode::DATA}, {"SPACE", Mode::SPACE}, {"TIME", Mode::TIME}});
+
+	// drain::Enum<int,Role>::dict;
 
 
 
 
 	if (argc == 1){
+
 		std::cerr << "Define flags as (key,value) pairs and then assign flags. \n";
 		std::cerr << "A flag is a bit or several bits in binary vectors, ie. unsigned integers.\n";
 		std::cerr << "This demo imitates setting and resetting file permission flags. \n";
+
+		std::cerr << "Usage:\n";
 		std::cerr << '\t' << argv[0] << " <key>=<value> [ <key>=<value> <key>=<value> ...]  <x>,<x2>,...\n";
-		std::cerr << "Usage:\n\t" << argv[0] << " <key>=<value> [ <key>=<value> <key>=<value> ...]  <x>,<x2>,...\n";
-		std::cerr << "Usage:\n\t" << argv[0] << " <key>=<value> [ <key>=<value> <key>=<value> ...]  <x>,<x2>,...\n";
-		std::cerr << "Example: " << argv[0] << " WAIT=32 SLEEP=64   96  WAIT SLEEP '' 0 \n";
+		std::cerr << "\t" << argv[0] << " test\n";
+		// std::cerr << "Usage:\n\t" << argv[0] << " <key>=<value> [ <key>=<value> <key>=<value> ...]  <x>,<x2>,...\n";
+
+		std::cerr << "Example: \n";
+		std::cerr << '\t' << argv[0] << " WAIT=32 SLEEP=64   96  WAIT SLEEP '' 0 \n";
+		std::cerr << '\t' << argv[0] << " test\n";
 		//std::cerr<< flags << '\n';
-		std::cerr << roleFlagger.getDict() << '\n';
-		std::cerr << modeFlagger.getDict() << '\n';
+		std::cerr << "Dictionaries: \n";
+		std::cerr << '\t' << drain::TypeName<Role>::str() << ": " << roleFlagger.getDict() << '\n';
+		std::cerr << '\t' << drain::TypeName<Mode>::str() << ": " << modeFlagger.getDict() << " (modifiable)" << '\n';
 		//std::cerr << flags.getKeys(9, '|') << '\n'; //td::endl;  // "RUN|LOG"
 		return 1;
 	}
@@ -344,46 +389,7 @@ int main(int argc, char **argv){
 
 	std::cout << '\n';
 
-	using namespace drain::image;
-	//AlignAdapterSVG align;
-
-
-	/*
-	for (int i = 1; i < argc; ++i) {
-		//AlignSVG::Owner owner = AlignSVG::Owner::OBJECT;
-		AlignSVG::Topol topol = AlignSVG::Topol::OUTSIDE;
-		HorzAlign halign = AlignSVG::UNDEFINED_HORZ;
-		VertAlign valign = AlignSVG::UNDEFINED_VERT;
-		std::list<std::string> args;
-		drain::StringTools::split(argv[i], args, ":");
-		for (std::string s: args){
-			if (drain::Enum<AlignSVG::Topol>::dict.hasKey(s)){
-				topol = drain::Enum<AlignSVG::Topol>::dict.getValue(s);
-			}
-			else if (drain::Enum<HorzAlign>::dict.hasKey(s)){
-				halign = drain::Enum<HorzAlign>::dict.getValue(s);
-				valign = AlignSVG::UNDEFINED_VERT;
-				//align.setAlign(owner, halign);
-				align.setAlign(topol, halign);
-				std::cerr << align.getAlignStr() << '\n'; // " " << align.alignment <<
-			}
-			else if (drain::Enum<VertAlign>::dict.hasKey(s)){
-				halign = AlignSVG::UNDEFINED_HORZ;
-				valign = drain::Enum<VertAlign>::dict.getValue(s);
-				// align.setAlign(owner, valign);
-				align.setAlign(topol, valign);
-				std::cerr << align.getAlignStr() << '\n';  // " " << align.alignment <<
-			}
-			else {
-				std::cerr << "could not interpret: " << s << '\n';
-			}
-		}
-
-		//align.setAlign(drain::image::AlignSVG::ANCHOR, drain::image::AlignSVG::RIGHT);
-		//std::cout << align.getAlignStr() << '\n';
-	}
-	exit(0);
-	*/
+	// using namespace drain::image;
 
 	for (int i = 1; i < argc; ++i) {
 
@@ -416,9 +422,13 @@ int main(int argc, char **argv){
 		else {
 			/// Assign flags and display resulting keys
 			setValue(roleFlagger, arg);
+			std::cout << '\n';
 			setValue(multiRoleFlagger, arg);
+			std::cout << '\n';
 			setValue(modeFlagger, arg);
+			std::cout << '\n';
 			setValue(multiModeFlagger, arg);
+			std::cout << '\n';
 		}
 
 	}
@@ -426,30 +436,6 @@ int main(int argc, char **argv){
 
 
 
-	/*
-	drain::StatusFlags statusFlags;
-	drain::StatusFlags::add("DEPRECATED");
-	statusFlags.set(13);
-	std::cout << "status dict: " << statusFlags.getDict() << std::endl;
-	std::cout << "status: " << statusFlags.value << '=' << statusFlags << std::endl;
-	std::cout << "globalStatus dict: " << statusFlags.getShared().getDict() << std::endl;
-	std::cout << "globalStatus: " << statusFlags.getShared().value << '=' << statusFlags.getShared() << std::endl;
-	*/
-
-	/*
-	Flagster flagster;
-	flagster.set(Crit::TIME);
-	flagster.set(Oper::MIN);
-	flagster.set(Crit::TIME, Oper::MIN);
-	// std::cout << flagster << '\n';
-	*/
-
-	/*
-	 std::cout << "Dict: ";
-	flags.keysToStream(std::cout);
-	std::cout << '\n';
-	 */
-	//std::cout << "value: " << flags.value << '\n';
 
 	return 0;
 }

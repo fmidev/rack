@@ -595,9 +595,13 @@ void CmdOutputFile::exec() const {
 		}
 
 		drain::TreePruner<drain::image::TreeSVG> textPruner;
+		// Remove all elements with tag UNDEFINED, even if they have attributes, text or children (inner elements).
 		textPruner.setEmptinessCriterion(svg::UNDEFINED, 0);
+		// Remove groups (g) that have no children
 		textPruner.setEmptinessCriterion(svg::GROUP, drain::XmlEmptiness::CHILDREN);
+		// Remove all the empty TEXT elements
 		textPruner.setEmptinessCriterion(svg::TEXT, drain::XmlEmptiness::TEXT, drain::XmlEmptiness::CHILDREN);
+		// Remove all the empty TSPAN elements
 		textPruner.setEmptinessCriterion(svg::TSPAN, drain::XmlEmptiness::TEXT);
 		/*
 		// Remove all UNDEFINED elements (Todo: optional, through outputConf svg:xxx

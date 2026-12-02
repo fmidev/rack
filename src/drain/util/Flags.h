@@ -266,13 +266,53 @@ public:
 	virtual inline
 	bool isSet(const storage_t & x) const override {
 		return ((this->value & x) == x);
-	};
+	}
 
-	/// Return true, all the bits of argument \c x are set.
+	/// Return true, any of the arguments is set.
+	/**
+	 *   Check XMLEmptiness! the bits?
+	 */
+	template <typename ... V>
 	inline
-	bool isAnySet(const storage_t & x) const {
-		return ((this->value & x) != 0);
-	};
+	bool isAnySet(const value_t & arg, const value_t & arg2, const V & ...args) const {
+		return isSet(arg) || isAnySet(arg2, args...);
+		//return ((this->value & x) != 0);
+	}
+
+	inline
+	bool isAnySet(const value_t & arg) const {
+		return isSet(arg);
+	}
+
+	template <typename C>
+	inline
+	bool isAnySet(const C & container) const {
+		for (const typename C::value_type & v: container) {
+			if (isSet(v)){
+				return true;
+			}
+		}
+		return false;
+	}
+
+
+protected:
+
+	/*
+	template <typename ... V>
+	inline
+	bool isAnySetVARG(const storage_t & arg, const V & ...args) const {
+		return isSet(arg) || isAnySetVARG(args...);
+		//return ((this->value & x) != 0);
+	}
+
+	inline
+	bool isAnySetVARG() const {
+		return false;
+	}
+	*/
+
+public:
 
 	/// Unset some bit(s).
 	inline

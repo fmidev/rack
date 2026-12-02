@@ -5,7 +5,7 @@
 # Links against a static drain library built in ../Build/libdrain.a
 #
 
-.PHONY: all clean help list
+.PHONY: all clean help list tests
 
 # Build configuration (matching root Makefile)
 CC := g++
@@ -16,10 +16,17 @@ CCFLAGS := -Isrc  -I/usr/include/geotiff
 LDFLAGS := -lproj -lpng -ltiff -lgeotiff
 
 # Source files
-TEST_SOURCES := $(wildcard src/*.cpp)
+CLASSES :=
+TEST_SOURCES := $(wildcard src/${CLASSES}*-example.cpp)
 
 # Binary targets in bin/
 TEST_BINARIES := $(patsubst src/%.cpp, bin/%, $(TEST_SOURCES))
+
+RUN_TESTS := $(patsubst bin/%, run-%, $(TEST_BINARIES))
+# Note: run-* targets are intentionally NOT declared .PHONY — GNU Make skips
+# pattern rule search for phony targets. Since no run-* files ever exist on
+# disk, Make always treats them as out-of-date and runs the recipe.
+# TESTS := $(patsubst src/%.cpp, bin/%, $(TEST_SOURCES))
 
 # Drain library build
 # OBJ_DIR := ../Build
@@ -33,29 +40,23 @@ DRAIN_LIBRARY := $(OBJ_DIR)/libdrain.a
 
 # Default target
 help:
-	@ cat Makefile | grep '^[a-z][a-z\-]*' -B 1 | cut -d ':' -f1
-
-tests: build
-	for i in bin/*-example; do echo $${i}; $${i} test; echo; done
-
-
-# Deprecated
-help-old:
 	@echo "Tests Makefile for building example binaries from tests/src"
 	@echo
-	@echo "Usage:"
-	@ X="`cat Makefile | grep -i '^[a-z][a-z\.\-]\+:' | cut -d' ' -f1 | tr -d ':'`"; echo make \[ $$X ... \]
-	@echo
 	@echo "Targets:"
-	@echo "  all           Build all test binaries in tests/bin/"
-	@echo "  help          Show this help"
-	@echo "  list          List available test binaries"
-	@echo "  clean         Remove tests/bin/"
-	@echo "  bin/*-example    Build a single binary by source name"
+	@ cat Makefile | grep '^[a-z][a-z\-]*' -B 1 | cut -d ':' -f1
+
+tests: $(RUN_TESTS)
+
+# Each run-NAME target builds bin/NAME (if needed) then runs it; Make stops on first failure
+run-%: bin/%
+	@echo $<
+	$< test
+	@echo
 
 
 # Build add the example programs
 build: $(TEST_BINARIES)
+
 
 # Create bin directory
 # bin:
@@ -68,12 +69,12 @@ bin/%: src/%.cpp $(DRAIN_LIBRARY)
 
 # Build a static drain library from the compiled drain object files
 $(DRAIN_LIBRARY): $(DRAIN_OBJECTS)
-	mkdir -p $(dir $@)
+	@ mkdir -vp $(dir $@)
 	ar rcs $@ $(DRAIN_OBJECTS)
 
 # Compile drain object files if needed
 $(OBJ_DIR)/%.o: src/%.cpp
-	mkdir -p $(dir $@)
+	@ mkdir -vp $(dir $@)
 	$(CC) $(CXXFLAGS) $(CCFLAGS) -c -o $@ $<
 
 # Clean target

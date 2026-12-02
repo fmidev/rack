@@ -140,6 +140,7 @@ int TreePruner<T>::visitPostfix(T & tree, const typename  T::path_t & path){
 
 	T & current = tree(path);
 
+	// or a set? duplicates may occur?
 	std::list<typename T::path_elem_t> elemsToDelete;
 
 	for (const auto & entry: current.getChildren()){
@@ -159,6 +160,8 @@ int TreePruner<T>::visitPostfix(T & tree, const typename  T::path_t & path){
 			}
 			else {
 
+				const drain::EnumFlagger<drain::MultiFlagger<XmlEmptiness> > emptinessRequest(it->second);
+
 				drain::EnumFlagger<drain::MultiFlagger<XmlEmptiness> > emptiness;
 
 				if (child.getChildren().empty())
@@ -174,9 +177,45 @@ int TreePruner<T>::visitPostfix(T & tree, const typename  T::path_t & path){
 				if (emptiness.isSet(it->second)){
 					elemsToDelete.push_back(entry.first);
 				}
+				else if (emptinessRequest.isSet(XmlEmptiness::ANY)){
+					mout.revised("Bits not checked, but single elements: ", emptiness.str(), " vs. ", emptinessRequest.str());
+					// std::cerr << "checking " << entry.first << '\n';
+					std::list<XmlEmptiness> el;
+					FlagResolver::getKeys(emptiness.getDict(), it->second, el);
+					/*
+					if (emptinessRequest.isAnySet(el)){ // DEBUG
+						std::cerr << "yes, some is set!" << emptiness.str() << " in " << emptinessRequest.str() << '\n';
+					}
+					*/
+					for (const auto & e: el){
+						if (emptinessRequest.isSet(e)){
+							// std::cerr << "yes, found: " << e << '\n';
+							mout.revised("FOUND: ", e, " in ", entry.first);
+							elemsToDelete.push_back(entry.first);
+							break;
+							//continue;
+						}
+					}
+				}
+
+				/*
+				else if (it->second & XmlEmptiness::ANY){
+					//  && emptiness.isAnySet(it->second))
+					std::list<XmlEmptiness> el;
+					FlagResolver::getKeys(emptiness.getDict(), it->second, el);
+					for (const auto & e: el){
+						if (emptiness.isSet(e)){
+							elemsToDelete.push_back(entry.first);
+							continue;
+						}
+					}
+				}
+				*/
+				/*
 				else if ((it->second & XmlEmptiness::ANY) && emptiness.isAnySet(it->second)){
 					elemsToDelete.push_back(entry.first);
 				}
+				*/
 			}
 
 		}

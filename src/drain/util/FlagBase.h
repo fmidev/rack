@@ -79,10 +79,19 @@ public:
 	static
 	ivalue_t getIntValue(const drain::Dictionary<key_t,T> & dict, const std::string & keys, char separator=',');
 
+	/// Given an integer, retrieves dictionary keys matching value.
+	/**
+	 *   \tparam T  -
+	 *   \tparam T2 - sequence (list, set, vector) supporting push_bottom().
+	 */
+	template <typename T, typename T2>
+	static
+	void getKeys(const drain::Dictionary<key_t,T> & dict, ivalue_t value, T2 & container);
+
 	/// Given an integer, retrieves dictionary keys corresponding to each index of set bits.
 	template <typename T>
 	static
-	std::string getKeys(const drain::Dictionary<key_t,T> & dict, ivalue_t, char separator=',');
+	std::string getKeys(const drain::Dictionary<key_t,T> & dict, ivalue_t value, char separator=',');
 
 	/// Write keys in a stream, in numeric order.
 	template <typename T>
@@ -268,6 +277,17 @@ std::string FlagResolver::getKeys(const drain::Dictionary<key_t,T> &dict, ivalue
 }
 
 
+template <typename T, typename S>
+void FlagResolver::getKeys(const drain::Dictionary<key_t,T> &dict, ivalue_t value, S & keys){
+	for (const auto & entry: dict){
+		if ((entry.second > 0) && ((entry.second & value) == entry.second)){ // fully covered in value
+			// ostr << entry.first;
+			keys.push_back(static_cast<typename S::value_type>(entry.second));
+			// container.push_back(entry.first);
+		}
+	}
+}
+
 
 //
 
@@ -303,7 +323,6 @@ std::ostream & FlagResolver::keysToStream(const drain::Dictionary<FlagResolver::
 
 	return ostr;
 }
-
 
 
 
@@ -374,6 +393,41 @@ public:
 
 	// Rember to add an initialized unit: template<> SingleFlagger<...>::dict = {{...,...}, ...}
 	// static const dict_t dict;
+
+	// experimental
+	template <typename T2>
+	inline
+	bool operator=(const T2 & x) {
+		return this->value = static_cast<T>(x);
+	}
+
+	inline
+	bool operator=(const FlaggerBase & x){
+		return this->value = x.value; // static_cast<T>(x);
+	}
+
+	inline
+	bool operator==(const T & x) const {
+		return this->value == x; // static_cast<T>(x);
+	}
+
+	inline
+	bool operator!=(const T & x) const {
+		return this->value != x; // static_cast<T>(x);
+	}
+
+	/*
+	inline
+	bool operator==(const FlaggerBase & x) const {
+		return this->value == x.value; // static_cast<T>(x);
+	}
+
+	inline
+	bool operator!=(const FlaggerBase & x) const {
+		return this->value != x.value; // static_cast<T>(x);
+	}
+	*/
+
 
 protected:
 	// Default constructor. Local value \c ownValue will be used.

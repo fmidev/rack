@@ -28,16 +28,70 @@ Part of Rack development has been done in the BALTRAD projects part-financed
 by the European Union (European Regional Development Fund and European
 Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 */
+
+
 #ifndef DRAIN_TEST
-#define DRAIN_TEST
+
+#define DRAIN_CHECK_1(func, value)           { std::cerr << #func << '(' << #value << ')' << '\n'; drain::Test::func(value); }
+#define DRAIN_CHECK_2(func, value, reference){ std::cerr << #func << '(' << #value << ',' << ' ' << #reference << ')' << '\n'; drain::Test::func(value, reference); }
+
+/// Internal: selects _1 or _2 variant by counting data args (those after func, or after title+func).
+#define DRAIN_CHECK_SELECT(_1, _2, MACRO_NAME, ...) MACRO_NAME
+#define DRAIN_CHECK(func, ...) DRAIN_CHECK_SELECT(__VA_ARGS__, DRAIN_CHECK_2, DRAIN_CHECK_1)(func, __VA_ARGS__); std::cerr << '\n';
+
+/// Titled variants: DRAIN_TEST(title, func, value) or DRAIN_TEST(title, func, value, reference)
+#define DRAIN_TEST_1(title, func, value)            { std::cerr << title << ": " << #func << '(' << #value << ')' << '\n'; drain::Test::func(value); }
+#define DRAIN_TEST_2(title, func, value, reference) { std::cerr << title << ": " << #func << '(' << #value << ',' << ' ' << #reference << ')' << '\n'; drain::Test::func(value, reference);}
+#define DRAIN_TEST(title, func, ...) DRAIN_CHECK_SELECT(__VA_ARGS__, DRAIN_TEST_2, DRAIN_TEST_1)(title, func, __VA_ARGS__); std::cerr << '\n';
 
 #include "drain/Log.h"
 
+#define PASSED "PASSED"
 
 namespace drain {
 
 class Test {
 public:
+
+	// const std::string PASSED = "PASSED";
+
+	/**
+	 *  \param value - returned by a function
+	 */
+	template <class T>
+	static
+	void expectTrue(const T & value){
+		Logger mout(__FILE__, __FUNCTION__);
+		if (!static_cast<bool>(value)){ // TODO std::boolalpha()
+			mout.error("'", value, "'");
+			// mout.error(" ");
+			// std::cerr << __FUNCTION__ << " failed: " <<  value << std::endl;
+			// throw std::runtime_error("test failed");
+		}
+		else {
+			// mout.ok(value);
+			mout.ok(PASSED);
+			// std::cerr << "[ OK ]\n";
+		}
+	}
+
+	/**
+	 *  \param value - returned by a function
+	 */
+	template <class T>
+	static
+	void expectFalse(const T & value){
+		Logger mout(__FILE__, __FUNCTION__);
+		if (static_cast<bool>(value)){ // TODO std::boolalpha()
+			mout.error(value);
+			// std::cerr << __FUNCTION__ << " failed: " <<  value << std::endl;
+			// throw std::runtime_error("test failed");
+		}
+		else {
+			mout.ok(PASSED);
+			// std::cerr << "[ OK ]\n";
+		}
+	}
 
 	/**
 	 *  \param value - data returned by a function
@@ -45,15 +99,57 @@ public:
 	 */
 	template <class T1, class T2>
 	static
-	void expect(const T1 & value, const T2 & reference){
-		if (value != reference){
-			std::cerr << __FUNCTION__ << " failed: " << value << " != " << reference << std::endl;
-			throw std::runtime_error("test failed");
+	void expectEqual(const T1 & value, const T2 & reference){
+		Logger mout(__FILE__, __FUNCTION__);
+		if (value != static_cast<T1>(reference)){
+			mout.error(value, " != ", reference);
+			// std::cerr << __FUNCTION__ << " failed: " << value << " != " << reference << std::endl;
+			// throw std::runtime_error("test failed");
 		}
 		else {
-			std::cerr << "[ OK ]\n";
+			mout.ok(PASSED);
+			// std::cerr << "[ OK ]\n";
 		}
 	}
+
+
+	/**
+	 *  \param value - data returned by a function
+	 *  \param reference - the correct value
+	 */
+	template <class T1, class T2>
+	static
+	void expectNotEqual(const T1 & value, const T2 & reference){
+		Logger mout(__FILE__, __FUNCTION__);
+		if (value == static_cast<T1>(reference)){
+			mout.error(value, " != ", reference);
+			// std::cerr << __FUNCTION__ << " failed: " << value << " != " << reference << std::endl;
+			// throw std::runtime_error("test failed");
+		}
+		else {
+			mout.ok(PASSED); // value);
+			// std::cerr << "[ OK ]\n";
+		}
+	}
+
+	/**
+	 *  \param value - returned by a function
+	 */
+	template <class T>
+	static
+	void expectException(const T & value){
+		Logger mout(__FILE__, __FUNCTION__);
+		try {
+			// TODO: ?
+		}
+		catch (const std::exception & e) {
+			return;
+		}
+
+		mout.error("Value ", value, " raised no exception");
+
+	}
+
 
 };
 
@@ -61,7 +157,9 @@ public:
 
 } // ::drain
 
-#define DRAIN_TEST_EXPECT(value, reference) { std::cerr << #value << " == " << #reference << "?\n"; drain::Test::expect(value, reference); }
+// Utility for displaying both the parameters and the arguments.
+// #define DRAIN_CHECK(func, value, reference) { std::cerr << #value << " == " << #reference << "?\n"; drain::Test::func(value, reference); }
+// #define DRAIN_CHECK_EXPECT(value, reference) { std::cerr << #value << " == " << #reference << "?\n"; drain::Test::expect(value, reference); }
 
 #endif // DRAIN_TEST
 
