@@ -59,7 +59,7 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
  *  - JSONtree output with single char and string fixed (writing zero char removed)
  *  Release 22.1.5
  *  - drain::Test
- *  Release 22.1.6beta
+ *  Release 22.1.6
  *  - More tests
  *
  *  Version 21.0

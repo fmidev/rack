@@ -29,6 +29,9 @@ by the European Union (European Regional Development Fund and European
 Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 */
 
+// Utility for displaying both the parameters and the arguments.
+// #define DRAIN_CHECK(func, value, reference) { std::cerr << #value << " == " << #reference << "?\n"; drain::Test::func(value, reference); }
+// #define DRAIN_CHECK_EXPECT(value, reference) { std::cerr << #value << " == " << #reference << "?\n"; drain::Test::expect(value, reference); }
 
 #ifndef DRAIN_TEST
 
@@ -157,9 +160,6 @@ public:
 
 } // ::drain
 
-// Utility for displaying both the parameters and the arguments.
-// #define DRAIN_CHECK(func, value, reference) { std::cerr << #value << " == " << #reference << "?\n"; drain::Test::func(value, reference); }
-// #define DRAIN_CHECK_EXPECT(value, reference) { std::cerr << #value << " == " << #reference << "?\n"; drain::Test::expect(value, reference); }
 
 #endif // DRAIN_TEST
 
