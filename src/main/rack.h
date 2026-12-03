@@ -33,7 +33,7 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 #define __RACK_API__
 
 #include <drain/Version.h>
-#define RACK_VERSION drain::Version<>(22,1,5)
+#define RACK_VERSION drain::Version<>(22,1,6,"beta")
 #define RACK_STAMP "Rack_fmi.fi"
 
 
@@ -59,6 +59,8 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
  *  - JSONtree output with single char and string fixed (writing zero char removed)
  *  Release 22.1.5
  *  - drain::Test
+ *  Release 22.1.6beta
+ *  - More tests
  *
  *  Version 21.0
  *  - HDF5 output: write chunk size; set Conventions only if unset
