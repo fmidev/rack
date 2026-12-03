@@ -51,22 +51,12 @@ pikamake.sh drain/examples/Flags-example.cpp
 #include <cassert>
 
 
-/*
-*/
-/*
-template <typename E, typename T>
-void setValue(drain::FlaggerBase<E,T> & flagger, const std::string & arg){
-*/
-
-//DRAIN_TYPENAME_T(drain::FlaggerBase, T);
 
 template <typename T>
 void setValue(T & flagger, const std::string & arg){
 
 	try {
 
-		// std::cout << drain::TypeName<T>::str() << '\n';
-		// std::cout << "Flagger<" << drain::TypeName<T>::str() << ">, dict=" << flagger.getDict() << '\n';
 		std::cout << drain::TypeName<T>::str() << ", dict=" << flagger.getDict() << '\n';
 		// std::cout << "test...\n";
 		if (arg.empty()){
@@ -75,7 +65,6 @@ void setValue(T & flagger, const std::string & arg){
 		else {
 			flagger.set(arg);
 			std::cout << flagger << " = (" << flagger.value << ')'; // << '\n';
-			// std::cout << "  Resolved: '" << drain::FlagResolver::getKeys(flagger.getDict(), flagger) << "'\n";
 		}
 	}
 	catch (const std::exception &e) {
@@ -84,6 +73,7 @@ void setValue(T & flagger, const std::string & arg){
 	std::cout << '\n';
 
 }
+
 /*
 enum Mode {DATA, SPACE, TIME};
 template <>
@@ -187,46 +177,97 @@ void test_exceptions(){
 // #define DRAIN_CHECK(expectEqual, multiRole.str(), "NONE");
 // #define DRAIN_CHECK(func, value, reference) { std::cerr << #value << " == " << #reference << "?\n"; drain::Test::func(value, reference); }
 
+/**
+ *  Works for SingleFlagger and MultiFlagger
+ *  (Does not call add().
+ */
+// template <typename T>
+// void test_flagger(){
+
+// template <typename E,typename V>
+// void test_flagger(drain::FlaggerBase<E,V> & flagger){
 
 template <typename T>
-void test_flagger(){
+void test_enum_flagger(){
 
 	using namespace drain;
+	Logger mout(__FILE__, __FUNCTION__);
 
-	Logger  mout(__FILE__, __FUNCTION__);
 
-	mout.note("Cross checking keys and states of: ", drain::TypeName<T>::str());
+	//typedef drain::FlaggerBase<E,V> flagger_t;
+	//typedef V value_t;
+	typedef T flagger_t;
+	typedef typename T::value_t value_t;
+	typedef typename T::storage_t storage_t;
 
-	T flagger;
-	DRAIN_TEST("Initial state ~ zero:  ", expectEqual, 0, flagger);
-	DRAIN_TEST("Initial state ~ false: ", expectFalse, flagger);
+	mout.note("Cross checking keys and states of ENUM : ", drain::TypeName<flagger_t>::str());
 
-	//mout.note("Cross check keys and flagger states");
-	// TODO: template
+	flagger_t flagger;
 
-	const typename T::dict_t & dict = flagger.getDict();
+
+	//const value_t ZERO = static_cast<value_t>(0);
+	const storage_t ZERO = static_cast<storage_t>(0);
+	DRAIN_TEST("Initial state ~ zero:  ", expectEqual, ZERO, flagger);
+	DRAIN_TEST("Initial state ~ empty str:  ", expectEqual, flagger.str(), "");
+
+	const typename flagger_t::dict_t & dict = flagger.getDict();
 
 	//for (const auto & r: {Role::NONE, Role::USER, Role::GROUP, Role::ALL}){
 	for (const auto & entry: dict){
 		mout.note("...cross-check ", entry.first, " - ", entry.second);
-		const typename T::value_t & key = entry.second;
+		const value_t & key = entry.second;
 		mout.info("...keys (enum/int) ", key);
-		Test::expectEqual(T(key), key);
+		Test::expectEqual(flagger_t(key), key);
 		mout.info("...as strings ", key);
-		Test::expectEqual(T(key).str(), dict.getKey(key));
-		mout.info("...assign ", key);
+		//if (static_cast<storage_t>(key) == 0){
+		if (static_cast<int>(key) == 0){
+			Test::expectEqual(flagger_t(key).str(), "");
+		}
+		else {
+			Test::expectEqual(flagger_t(key).str(), dict.getKey(key));
+		}
+		//std::cerr << __FUNCTION__ << ' ' << drain::TypeName<RoleFlagger>::str() << '\n';
+		mout.info("...set it ", key);
 		flagger.set(key);
 		Test::expectEqual(flagger, key);
-		/*
-		Test::expectEqual(RoleFlagger(r).str(), Enum<Role>::dict.getKey(r));
-		role.set(r);
-		Test::expectEqual(role, r);
-		// Two-way check:
-		role.set(Enum<Role>::dict.getKey(r));
-		Test::expectEqual(role, r);
-		*/
+		std::cerr << '\n';
 	}
 
+
+}
+
+
+template <typename T>
+void test_flagger(T & flagger){
+
+	using namespace drain;
+	Logger mout(__FILE__, __FUNCTION__);
+
+	typedef T flagger_t;
+	typedef typename T::value_t     value_t;
+	//typedef typename T::storage_t storage_t;
+
+	mout.note("Cross checking keys and states of: ", drain::TypeName<flagger_t>::str());
+
+	// const value_t ZERO = static_cast<value_t>(0);
+	flagger.reset();
+	DRAIN_TEST("Initial state ~ false: ", expectFalse, flagger);
+	// mout.note("Cross check keys and flagger states");
+	// TODO: template
+
+	const typename flagger_t::dict_t & dict = flagger.getDict();
+
+	//for (const auto & r: {Role::NONE, Role::USER, Role::GROUP, Role::ALL}){
+	for (const auto & entry: dict){
+		mout.note("...cross-check ", entry.first, " - ", entry.second);
+		const value_t & key = entry.second;
+		mout.info("...assign ", key);
+		flagger.set(key);
+		Test::expectTrue(flagger.isSet(key));
+		//Test::expectEqual(flagger, key);
+		// std::cerr << __FUNCTION__ << ' ' << drain::TypeName<RoleFlagger>::str() << '\n';
+		std::cerr << '\n';
+	}
 
 
 }
@@ -239,44 +280,34 @@ void run_tests(){
 	Logger  mout(__FILE__, __FUNCTION__);
 
 	mout.info("Test enum type: ", TypeName<Role>::str());
-	// mout.info("Test enum values");
+
 	DRAIN_TEST("An empty key should correspond to zero: ", expectEqual,      0, Role::NONE);
 	DRAIN_TEST("An empty key should correspond to false: ", expectEqual, false, Role::NONE);
 	DRAIN_TEST("Should be non-zero: ", expectNotEqual,     0, Role::GROUP);
 	DRAIN_TEST("Should be non-zero: ", expectNotEqual, false, Role::GROUP);
+
 	// mout.info("Test single-valued Flagger: ", TypeName<RoleFlagger>::str());
-	DRAIN_TEST("Initial state should be empty: ", expectEqual, RoleFlagger(),  Role::NONE);
-	DRAIN_TEST("Initial state should be empty: ", expectEqual, RoleFlagger().str(), "NONE");
 	/** Note: was initialized with std macro:
 	 *  DRAIN_ENUM_ENTRY(Role, NONE)
 	 *  so string is "NONE", not "" for example.
 	 */
 
-	test_flagger<RoleFlagger>();
+	mout.note("Testing flagger (enum, simple): ", TypeName<RoleFlagger>::str());
 
 	/*
-	RoleFlagger role;
-	DRAIN_TEST("Initial state should be empty: ", expectEqual, role,  Role::NONE)
-	DRAIN_TEST("Initial state should be empty: ", expectEqual, role.str(), "NONE")
-
-	//mout.note("Cross check keys and flagger states");
-	// TODO: template
-	mout.note("Cross check keys and flagger states: ", drain::TypeName<RoleFlagger>::str());
-	for (const auto & r: {Role::NONE, Role::USER, Role::GROUP, Role::ALL}){
-		mout.note("... cross-check ", r);
-		Test::expectEqual(RoleFlagger(r), r);
-		Test::expectEqual(RoleFlagger(r).str(), Enum<Role>::dict.getKey(r));
-		role.set(r);
-		Test::expectEqual(role, r);
-		// Two-way check:
-		role.set(Enum<Role>::dict.getKey(r));
-		Test::expectEqual(role, r);
-	}
+	DRAIN_TEST("Initial state should be empty: ", expectEqual, RoleFlagger(),  Role::NONE);
+	DRAIN_TEST("Initial state should be empty: ", expectEqual, RoleFlagger().str(), "");
 	*/
+	//DRAIN_TEST("Initial state ~ empty str:  ", expectEqual, flagger, "");
+
+	//test_flagger<RoleFlagger>();
+
+	RoleFlagger role;
+	test_flagger(role);
+	test_enum_flagger<RoleFlagger>();
 
 	// std::cout << __FUNCTION__ << ' ' << drain::TypeName<RoleFlagger>::str() << '\n';
-
-	//role.set("");
+	// role.set("");
 	role.reset();
 	DRAIN_TEST("After reset", expectFalse, role);
 	DRAIN_TEST("After reset", expectEqual, role, Role::NONE);
@@ -289,12 +320,19 @@ void run_tests(){
 	DRAIN_CHECK(expectFalse, role.isSet(Role::OTHER));
 
 
-	mout.note("Testing: ", TypeName<MultiRoleFlagger>::str());
+	mout.note("Testing flagger (enum, multiple): ", TypeName<MultiRoleFlagger>::str());
+
+	//RoleFlagger()::str();
+	mout.note("Enum empties: (single, multiple): ", RoleFlagger().str(), ',', MultiRoleFlagger().str());
 
 	MultiRoleFlagger multiRole;
+	test_flagger(multiRole);
+	test_enum_flagger<MultiRoleFlagger>();
+	/*
 	DRAIN_CHECK(expectEqual, multiRole, NONE);
 	DRAIN_CHECK(expectEqual, multiRole.str(), "");
 	DRAIN_CHECK(expectFalse, multiRole);
+	*/
 
 	multiRole.set(Role::USER);
 	DRAIN_CHECK(expectEqual,    multiRole, Role::USER);
@@ -302,11 +340,12 @@ void run_tests(){
 	DRAIN_CHECK(expectTrue, multiRole.isSet(Role::USER));
 	//DRAIN_CHECK(expectTrue, multiRole.isAnySet(Role::USER, Role::GROUP));
 
-
-	multiRole.set();
+	/*
+	multiRole.reset();
 	DRAIN_CHECK(expectEqual, multiRole, NONE);
 	DRAIN_CHECK(expectEqual, multiRole.str(), "");
 	DRAIN_CHECK(expectFalse, multiRole);
+	*/
 
 	// assert(multiRole.str() == "");
 	// multiRole.set(Role::GROUP);
@@ -318,15 +357,33 @@ void run_tests(){
 	DRAIN_CHECK(expectNotEqual, multiRole, Role::GROUP);
 	DRAIN_CHECK(expectNotEqual, multiRole, Role::USER);
 
-	DRAIN_TEST("Somewhat complex string...", expectEqual, multiRole.str(), "USER,GROUP,OTHER,ALL");
-	std::cout << __FUNCTION__ << ' ' << multiRole << '\n';
+	DRAIN_TEST("Somewhat complex string...", expectEqual, multiRole.str(), "ALL"); // "USER,GROUP,OTHER,ALL");
+	// std::cout << __FUNCTION__ << ' ' << multiRole << '\n';
 
 	multiRole.set(Role::USER, Role::GROUP);
 	DRAIN_CHECK(expectEqual, multiRole.str(), "USER,GROUP");
 
+	multiRole.set(Role::USER);
+	DRAIN_CHECK(expectEqual,    multiRole, Role::USER);
+	DRAIN_CHECK(expectNotEqual, multiRole, Role::GROUP);
 
-	ModeFlagger           modeFlagger(modeDict);
+	multiRole.add(Role::OTHER);
+	DRAIN_CHECK(expectTrue, multiRole.isSet( Role::USER));
+	DRAIN_CHECK(expectTrue, multiRole.isSet( Role::OTHER));
+	DRAIN_CHECK(expectFalse,multiRole.isSet( Role::GROUP));
+	DRAIN_CHECK(expectFalse,multiRole.isSet( Role::ALL));
+
+	DRAIN_CHECK(expectTrue, multiRole.isAnySet( Role::OTHER));
+	DRAIN_CHECK(expectFalse,multiRole.isAnySet( Role::GROUP, Role::ALL));
+
+
+	mout.note("Testing flagger (int, simple): ", TypeName<ModeFlagger>::str());
+	ModeFlagger modeFlagger(modeDict);
+	test_flagger(modeFlagger);
+
+	mout.note("Testing flagger (int, multiple): ", TypeName<MultiModeFlagger>::str());
 	MultiModeFlagger multiModeFlagger(modeDict);
+	test_flagger(multiModeFlagger);
 
 }
 
@@ -338,15 +395,8 @@ int main(int argc, char **argv){
 	RoleFlagger           roleFlagger;
 	MultiRoleFlagger multiRoleFlagger;
 
-	/// Set 2: Flaggers using integer
-	//drain::Enum<int,Mode>::dict_t & modeDict = drain::Enum<int,Mode>::dict;
-	//drain::Enum<int,Mode>::dict_t modeDict;
-
 	ModeFlagger           modeFlagger(modeDict); // ({{"DATA", Mode::DATA}, {"SPACE", Mode::SPACE}, {"TIME", Mode::TIME}});
 	MultiModeFlagger multiModeFlagger(modeDict); // ({{"DATA", Mode::DATA}, {"SPACE", Mode::SPACE}, {"TIME", Mode::TIME}});
-
-	// drain::Enum<int,Role>::dict;
-
 
 
 

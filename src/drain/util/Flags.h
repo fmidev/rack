@@ -150,10 +150,19 @@ public:
 		return *this;
 	}
 
-	/// String corresponding the current value. Returns empty, if not found.
+	/// String corresponding the current value. Returns empty on null element or if key not found.
+	/**
+	 *
+	 */
 	virtual inline
 	const key_t & str() const  override {
-		return this->getDict().getKey(this->value);
+		if (this->value == static_cast<storage_t>(0)){
+			static const key_t empty;
+			return empty;
+		}
+		else {
+			return this->getDict().getKey(this->value);
+		}
 	}
 
 protected:
@@ -347,25 +356,77 @@ public:
 
 	/// For exporting values.
 	virtual
-	const key_t & str() const  override  {
+	const key_t & str() const override  {
+		return updateCurrentStr();
+		/*
+		// First, try unset.
+		if (static_cast<int>(this->value)== 0){
+			// static const key_t empty;
+			// return empty;
+			return currentStr = "";
+		}
+
+		// Second, try exact match.
+		for (const auto & entry: this->getDict()){
+			std::cerr << this->value << " = " << entry.second << '\n';
+			if (this->value == static_cast<storage_t>(entry.second)){
+				return currentStr = entry.first;  // CHECK USAGE
+			}
+		}
+
 		// const dict_t & dict = this->getDict();
 		currentStr = FlagResolver::getKeys(this->getDict(), this->value, this->separator);
 		return currentStr;
+		*/
 	}
 
 
-	/// For importing values. After assignment, update() should be called. Experimental
-	virtual
-	std::string & str(){
-		// NEW: also non-const is updated
-		// const dict_t & dict = this->getDict();
-		currentStr = FlagResolver::getKeys(this->getDict(), this->value, this->separator);
-		return currentStr;  // CHECK USAGE
+	/// For importing values???. After assignment, update() should be called. Experimental
+	virtual inline
+	key_t & str(){
+		return updateCurrentStr();
+		/*
+		if (static_cast<int>(this->value)== 0){
+			return currentStr = "";
+		}
+
+		// Second, try exact match.
+		for (const auto & entry: this->getDict()){
+			// std::cerr << this->value << " = " << entry.second << '\n';
+			if (this->value == static_cast<storage_t>(entry.second)){
+				return currentStr = entry.first;  // CHECK USAGE
+			}
+		}
+
+		// currentStr = FlagResolver::getKeys(this->getDict(), this->value, this->separator);
+		return currentStr = FlagResolver::getKeys(this->getDict(), this->value, this->separator);
+		*/
 	}
 
 
 
 protected:
+
+	/// For exporting values.
+	std::string & updateCurrentStr() const  {
+
+		if (static_cast<int>(this->value)== 0){
+			return currentStr = "";
+		}
+
+		// Second, try exact match.
+		for (const auto & entry: this->getDict()){
+			// std::cerr << this->value << " = " << entry.second << '\n';
+			if (this->value == static_cast<storage_t>(entry.second)){
+				return currentStr = entry.first;  // CHECK USAGE
+			}
+		}
+
+		// currentStr = FlagResolver::getKeys(this->getDict(), this->value, this->separator);
+		return currentStr = FlagResolver::getKeys(this->getDict(), this->value, this->separator);
+
+	}
+
 
 	const dict_t & dict;
 

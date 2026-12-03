@@ -45,6 +45,7 @@ help:
 	@echo "Targets:"
 	@ cat Makefile | grep '^[a-z][a-z\-]*' -B 1 | cut -d ':' -f1
 
+# Make all the unit tests
 tests: $(RUN_TESTS)
 
 # Each run-NAME target builds bin/NAME (if needed) then runs it; Make stops on first failure
