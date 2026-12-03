@@ -57,7 +57,6 @@ class Test {
 public:
 
 	// const std::string PASSED = "PASSED";
-
 	/**
 	 *  \param value - returned by a function
 	 */
