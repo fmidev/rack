@@ -19,10 +19,10 @@ ${TESTS}:
 	$(MAKE) -C $@ tests
 	@echo
 
-# Retrieve or generate test data
+# Retrieve or generate test data. All options: run "make help" in directory ./data
 get-data:
 	cd data; make get-data
 
-# Retrieve maps
+# Retrieve maps. All options: run "make help" in directory ./data
 get-maps:
 	cd data; make get-maps

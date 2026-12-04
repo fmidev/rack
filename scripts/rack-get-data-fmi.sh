@@ -50,6 +50,8 @@ echo "# DATA_DIR=${DATA_DIR}"
 # Args: VOLUME (filename as it appears in the directory 202610140015_radar.polar.fivih.h5)
 # Former logic: VOLUME (filename as it appears in the bucket, e.g. 202610140015_fivih_PVOL.h5)
 download_volume() {
+
+    local VOLUME_ORIG=${1} # 
     local VOLUME=${1##*/}  # strip any leading path — filename only
 
     # Split filename on _ and . delimiters into an array.
@@ -82,9 +84,11 @@ download_volume() {
     fi
     
     if [ -e $DST ]; then
-	    echo "# Exists: $VOLUME , $DST"
-	    return 0
+	echo "# Exists: $VOLUME , $DST"
+	return 0
     fi
+
+    # Note: $VOLUME can be a link or an empty file
     
     # S3 object key: YYYY/MM/DD/site/filename
     # local S3_KEY="${YEAR}/${MONTH}/${DAY}/${SITE}/${VOLUME}"
@@ -107,6 +111,18 @@ download_volume() {
 
     echo "# ${cmd[*]}"
     "${cmd[@]}"
+
+
+    # -e file  True if file exists.
+    # -s file  True if file exists and has a size greater than zero.
+
+    # If an empty "touch" file, suggest linking
+    if [ -e $VOLUME_ORIG ] || [ ! -s $VOLUME_ORIG ]; then
+	echo "# Empty file: consider: "
+	echo "ln -vsf $DST $VOLUME"
+	sleep 1
+    fi
+    
 }
 
 # --- list_site ---

@@ -57,6 +57,67 @@ void run_tests(){
 	// proj.setProjectionDst(projDefOut); // , drain::Projector::REMOVE_CRS
 	// cerr << "Retrieved projStr dst: " << proj.getProjStrDst() << '\n';
 
+	// Absolute difference within tolerance
+	auto near = [](double a, double b, double eps){ return std::fabs(a - b) <= eps; };
+
+	// Projector: EPSG code detection
+	DRAIN_CHECK(expectEqual, Projector::extractEPSG("EPSG:3067"), 3067);
+	DRAIN_CHECK(expectEqual, Projector::extractEPSG("+proj=longlat +datum=WGS84 +no_defs"), 0);
+
+	// Source only: not yet a complete mapping
+	{
+		Proj6 p;
+		DRAIN_TEST("Empty: not set", expectFalse, p.isSet());
+		p.setProjectionSrc(4326);
+		DRAIN_TEST("Src only: EPSG code", expectEqual, p.getSrc().getEPSG(), 4326);
+		DRAIN_TEST("Src only: still not set", expectFalse, p.isSet());
+	}
+
+	// Lon-lat -> EPSG:3067 (ETRS-TM35FIN, UTM zone 35)
+	{
+		Proj6 p;
+		p.setProjectionSrc(4326);
+		p.setProjectionDst(3067);
+		DRAIN_TEST("EPSG:3067: set", expectTrue, p.isSet());
+		DRAIN_TEST("EPSG:3067: dst code", expectEqual, p.getDst().getEPSG(), 3067);
+		DRAIN_TEST("EPSG:3067: dst def", expectEqual, p.getProjStrDst(), "+proj=utm +zone=35 +ellps=GRS80 +no_defs");
+		DRAIN_TEST("EPSG:3067: src is lon-lat", expectTrue, p.getSrc().isLongLat());
+		DRAIN_TEST("EPSG:3067: dst is not lon-lat", expectFalse, p.isLongLat());
+
+		pnt2 src(25, 60);
+		pnt2 dst;
+		p.projectFwd(src, dst);
+		DRAIN_TEST("EPSG:3067: fwd easting (m)",  expectTrue, near(dst.x, 388455.958,  0.01));
+		DRAIN_TEST("EPSG:3067: fwd northing (m)", expectTrue, near(dst.y, 6653097.435, 0.01));
+
+		pnt2 back;
+		p.projectInv(dst, back);
+		DRAIN_TEST("EPSG:3067: round trip lon", expectTrue, near(back.x, src.x, 1e-9));
+		DRAIN_TEST("EPSG:3067: round trip lat", expectTrue, near(back.y, src.y, 1e-9));
+
+		// Scalar interface
+		double x2 = 0.0, y2 = 0.0;
+		p.projectFwd(25.0, 60.0, x2, y2);
+		DRAIN_CHECK(expectTrue, near(x2, dst.x, 1e-6) && near(y2, dst.y, 1e-6));
+	}
+
+	// Lon-lat <-> azimuthal equidistant (radar-centric) projection
+	{
+		Proj6 p;
+		p.setProjections("+proj=longlat +datum=WGS84 +no_defs +type=crs", "+proj=aeqd +lon_0=25 +lat_0=60 +ellps=WGS84 +type=crs");
+		DRAIN_TEST("AEQD: set", expectTrue, p.isSet());
+
+		pnt2 origin(25, 60);
+		p.projectFwd(origin);
+		DRAIN_TEST("AEQD: center x", expectTrue, near(origin.x, 0.0, 1e-6));
+		DRAIN_TEST("AEQD: center y", expectTrue, near(origin.y, 0.0, 1e-6));
+
+		// 100 km north of the center: same longitude, latitude higher by ~0.8975 deg
+		pnt2 north(0, 100000);
+		p.projectInv(north);
+		DRAIN_TEST("AEQD: 100 km north, lon", expectTrue, near(north.x, 25.0,    1e-9));
+		DRAIN_TEST("AEQD: 100 km north, lat", expectTrue, near(north.y, 60.8975, 1e-4));
+	}
 
 }
 
@@ -65,6 +126,7 @@ int main(int argc, char **argv){
 
 	if (argc == 2){
 		if (strcmp(argv[1], "test") == 0){
+			drain::getLog().setVerbosity(LOG_INFO);
 			run_tests();
 		}
 		return 0;
@@ -88,6 +150,7 @@ int main(int argc, char **argv){
 			cerr << "  echo 0 1000000  | " << argv[0] << " '+proj=aeqd +lon_0=25 +lat_0=60  +ellps=WGS84' 'EPSG:4326'\n";
 			cerr << "  echo 100000.0 0 | " << argv[0] << " '+proj=aeqd +lon_0=25 +lat_0=60  +ellps=WGS84 +type=crs' 'EPSG:4326' \n";
 			cerr << "  echo 25.0  70.0 | " << argv[0] << " 'EPSG:4326' '+proj=aeqd +lon_0=25 +lat_0=60  +ellps=WGS84 +type=crs' \n";
+			cerr << "  "<< argv[0] << "test \n";
 
 			return 0;
 			// no break
