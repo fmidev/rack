@@ -35,17 +35,28 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 
 #ifndef DRAIN_TEST
 
-#define DRAIN_CHECK_1(func, value)           { std::cerr << #func << '(' << #value << ')' << '\n'; drain::Test::func(value); }
-#define DRAIN_CHECK_2(func, value, reference){ std::cerr << #func << '(' << #value << ',' << ' ' << #reference << ')' << '\n'; drain::Test::func(value, reference); }
+// Untitled: the argument source texts are passed to the test function, which shows
+// them together with the evaluated values (the value is omitted if the text is a literal).
+#define DRAIN_CHECK_1(func, value)            do { drain::Test::func(value, #value); std::cerr << '\n'; } while (0)
+#define DRAIN_CHECK_2(func, value, reference) do { drain::Test::func(value, reference, #value, #reference); std::cerr << '\n'; } while (0)
 
 /// Internal: selects _1 or _2 variant by counting data args (those after func, or after title+func).
 #define DRAIN_CHECK_SELECT(_1, _2, MACRO_NAME, ...) MACRO_NAME
-#define DRAIN_CHECK(func, ...) DRAIN_CHECK_SELECT(__VA_ARGS__, DRAIN_CHECK_2, DRAIN_CHECK_1)(func, __VA_ARGS__); std::cerr << '\n';
+#define DRAIN_CHECK(func, ...) DRAIN_CHECK_SELECT(__VA_ARGS__, DRAIN_CHECK_2, DRAIN_CHECK_1)(func, __VA_ARGS__)
 
-/// Titled variants: DRAIN_TEST(title, func, value) or DRAIN_TEST(title, func, value, reference)
-#define DRAIN_TEST_1(title, func, value)            { std::cerr << title << ": " << #func << '(' << #value << ')' << '\n'; drain::Test::func(value); }
-#define DRAIN_TEST_2(title, func, value, reference) { std::cerr << title << ": " << #func << '(' << #value << ',' << ' ' << #reference << ')' << '\n'; drain::Test::func(value, reference);}
-#define DRAIN_TEST(title, func, ...) DRAIN_CHECK_SELECT(__VA_ARGS__, DRAIN_TEST_2, DRAIN_TEST_1)(title, func, __VA_ARGS__); std::cerr << '\n';
+// Titled: the title describes the test, so only the evaluated values are shown.
+// DRAIN_TEST(title, func, value) or DRAIN_TEST(title, func, value, reference)
+#define DRAIN_TEST_1(title, func, value)            do { std::cerr << title << '\n'; drain::Test::func(value); std::cerr << '\n'; } while (0)
+#define DRAIN_TEST_2(title, func, value, reference) do { std::cerr << title << '\n'; drain::Test::func(value, reference); std::cerr << '\n'; } while (0)
+#define DRAIN_TEST(title, func, ...) DRAIN_CHECK_SELECT(__VA_ARGS__, DRAIN_TEST_2, DRAIN_TEST_1)(title, func, __VA_ARGS__)
+
+// Special version for testing equality using string presentations
+#define DRAIN_TEST_SSTR(title, value, reference) do { std::cerr << title << '\n'; \
+	drain::Test::expectEqual(drain::sprinter(value).str(), reference, #value); \
+	std::cerr << '\n'; } while (0)
+
+#include <sstream>
+#include <string>
 
 #include "drain/Log.h"
 
@@ -56,14 +67,20 @@ namespace drain {
 class Test {
 public:
 
-	// const std::string PASSED = "PASSED";
+	/// Renders a tested argument. If its source text (expr) is just a literal, only the text is shown;
+	/// otherwise "expr => value". Without expr, only the value.
+	template <class T>
+	static std::string describe(const T &value, const char *expr);
+
 	/**
 	 *  \param value - returned by a function
+	 *  \param valueExpr - source text of the argument (set by DRAIN_CHECK)
 	 */
 	template <class T>
 	static
-	void expectTrue(const T & value){
+	void expectTrue(const T & value, const char *valueExpr = ""){
 		Logger mout(__FILE__, __FUNCTION__);
+		mout.test(describe(value, valueExpr));
 		if (!static_cast<bool>(value)){ // TODO std::boolalpha()
 			mout.error("'", value, "'");
 			// mout.error(" ");
@@ -82,8 +99,9 @@ public:
 	 */
 	template <class T>
 	static
-	void expectFalse(const T & value){
+	void expectFalse(const T & value, const char *valueExpr = ""){
 		Logger mout(__FILE__, __FUNCTION__);
+		mout.test(describe(value, valueExpr));
 		if (static_cast<bool>(value)){ // TODO std::boolalpha()
 			mout.error(value);
 			// std::cerr << __FUNCTION__ << " failed: " <<  value << std::endl;
@@ -101,8 +119,9 @@ public:
 	 */
 	template <class T1, class T2>
 	static
-	void expectEqual(const T1 & value, const T2 & reference){
+	void expectEqual(const T1 & value, const T2 & reference, const char *valueExpr = "", const char *referenceExpr = ""){
 		Logger mout(__FILE__, __FUNCTION__);
+		mout.test(describe(value, valueExpr), " == ", describe(reference, referenceExpr));
 		if (value != static_cast<T1>(reference)){
 			mout.error(value, " != ", reference);
 			// std::cerr << __FUNCTION__ << " failed: " << value << " != " << reference << std::endl;
@@ -121,8 +140,9 @@ public:
 	 */
 	template <class T1, class T2>
 	static
-	void expectNotEqual(const T1 & value, const T2 & reference){
+	void expectNotEqual(const T1 & value, const T2 & reference, const char *valueExpr = "", const char *referenceExpr = ""){
 		Logger mout(__FILE__, __FUNCTION__);
+		mout.test(describe(value, valueExpr), " != ", describe(reference, referenceExpr));
 		if (value == static_cast<T1>(reference)){
 			mout.error(value, " != ", reference);
 			// std::cerr << __FUNCTION__ << " failed: " << value << " != " << reference << std::endl;
@@ -155,7 +175,21 @@ public:
 
 };
 
-
+/// Renders a tested argument. If its source text (expr) is just a literal, only the text is shown;
+/// otherwise "expr => value". Without expr, only the value.
+template<class T>
+inline std::string Test::describe(const T &value, const char *expr) {
+	std::stringstream sstr;
+	sstr << std::boolalpha << value;
+	const std::string rendered = sstr.str();
+	if ((expr == nullptr) || (*expr == '\0')) {
+		return rendered;
+	}
+	if ((rendered == expr) || (('"' + rendered + '"') == expr)) {
+		return expr;
+	}
+	return std::string(expr) + " => " + rendered;
+}
 
 } // ::drain
 

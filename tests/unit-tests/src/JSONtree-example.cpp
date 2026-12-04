@@ -167,9 +167,7 @@ void test_OLD(const std::string & title, const drain::JSONtree & json, const std
 	std::cerr << "[ OK ]\n\n";
 }
 
-#define DRAIN_TEST_SSTR(title, value, reference) {std::cerr << title << ' ' << ':' << #value << ',' << ' ' << reference << ')' << '\n'; \
-	drain::Test::expectEqual(sprinter(value).str(), reference); \
-	std::cerr << '\n';}
+
 
 void run_tests(){
 
@@ -349,8 +347,8 @@ void run_tests(){
 int main(int argc, char **argv){
 
 	drain::Logger mout(__FILE__, __FUNCTION__);
-
 	drain::getLog().setVerbosity(LOG_INFO);
+	drain::getLog().USE_VT100 = true;
 
 	if (argc == 1){
 

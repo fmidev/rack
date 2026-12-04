@@ -29,10 +29,10 @@ g+s+ -I. drain/examples/StringMapper-example.cpp drain/util/{Caster,Castable,JSO
  */
 #include <cmath>
 #include <iostream>
-//#include <cassert>
 #include <stdexcept>
 
 #include <drain/util/StringMapper.h>
+#include <drain/util/Test.h>
 
 using namespace drain;
 
@@ -53,8 +53,9 @@ void test_format(const VariableFormatter<T> & formatter, const std::string & des
 	std::stringstream sstr;
 	formatter.formatValue(value, fmt, sstr);
 	const std::string s = sstr.str();
-	std::cout << desc << '\n' << "-- value=" << value << '|' << fmt << " => " << s << std::endl;
-	compare(s, truth);
+	DRAIN_TEST(desc+": '"+fmt+"'", expectEqual, sstr.str(), truth);
+	// std::cout << desc << '\n' << "-- value=" << value << '|' << fmt << " => " << s << std::endl;
+	// compare(s, truth);
 }
 
 
@@ -83,16 +84,18 @@ void run_tests(){
 	m["e"]  = "2.718";  // M_E;
 	m["pi"] = "3.1416"; // M_PI;
 
-	compare(mapper.toStr(m, StringMapper::KEEP_MISSING_VARIABLE),   "Hello, 2.718 and 3.1416! My name is ${x}.");
-	compare(mapper.toStr(m, StringMapper::REMOVE_MISSING_VARIABLE), "Hello, 2.718 and 3.1416! My name is .");
+	DRAIN_CHECK(expectEqual, mapper.toStr(m, StringMapper::KEEP_MISSING_VARIABLE),   "Hello, 2.718 and 3.1416! My name is ${x}.");
+	// compare(mapper.toStr(m, StringMapper::KEEP_MISSING_VARIABLE),   "Hello, 2.718 and 3.1416! My name is ${x}.");
+	DRAIN_CHECK(expectEqual, mapper.toStr(m, StringMapper::REMOVE_MISSING_VARIABLE), "Hello, 2.718 and 3.1416! My name is .");
+	// compare(mapper.toStr(m, StringMapper::REMOVE_MISSING_VARIABLE), "Hello, 2.718 and 3.1416! My name is .");
 
-	/*
+	// DRAIN_CHECK(expectEqual, mapper.toStr(m,StringMapper::KEEP_MISSING_VARIABLE), "");
+
 	test_format(fmt, "Identity mapping (no formatting)", sqrt2str, "", sqrt2str);
 	test_format(fmt, "First 5 chars", sqrt2str, ":0:5", "1.414");
 	test_format(fmt, "3 chars after first 2 chars", sqrt2str, ":2:3", "414");
 	test_format(fmt, "Fill and truncate", sqrt2str, "%05.1f", "001.4");
 	test_format(fmt, "Round to integer and fill", sqrt2str, "%04d", "0001");
-	*/
 
 	// compare(mapper.toStr(m, StringMapper::KEEP_MISSING_VARIABLE), s);
 	// drain::VariableFormatter<float_map::mapped_type> formatter;
@@ -104,26 +107,35 @@ void run_tests(){
 
 int main(int argc, char **argv){
 
-	StringMapper mapper; //(argv[1]);
 
-	if (argc < 4){
+	//drain::getLog().setVerbosity(LOG_DEBUG);
+	drain::getLog().setVerbosity(LOG_INFO);
+	drain::getLog().USE_VT100 = true;
+	Logger mout(__FILE__, __FUNCTION__);
+
+
+	// drain::getLog().setVerbosity(LOG_INFO);
+
+	if (argc == 2){
+		if (strcmp(argv[1], "test") == 0){
+			run_tests();
+		}
+		return 0;
+	}
+	else if (argc < 4){
 		std::cerr << "Usage:\n  " << argv[0] << " <keychars> <sample-string>  <key>=<value> <key2>=<value2> ...\n";
 		std::cerr << "Example:\n  " << argv[0] << " '[a-zA-Z0-9]+'  'Hello, ${e} and ${pi}! My name is ${x}.'  e=world  x=test\n";
 		std::cerr << "Example:\n  " << argv[0] << " '\\w+' 'Hello, ${e} and ${pi}! My name is ${x}.'  e=world  x=test\n";
 		std::cerr << "Example:\n  " << argv[0] << " '[a-zA-Z0-9][a-zA-Z0-9_:]*' 'Hello ${unknown} Neper-${x}, ${e} ${y|%4.3f} ${e|%06.2f} ${e|:6:2}..'  x=test y=2.7182818284590452354\n";
 		// mapper.setValidChars("[a-zA-Z0-9][a-zA-Z0-9_:]*");
-		std::cerr << "Running tests...\n";
-
-		run_tests();
+		// std::cerr << "Running tests...\n";
 
 		return 1;
 	}
 
-	drain::getLog().setVerbosity(LOG_DEBUG);
-	drain::getLog().USE_VT100 = true;
-	Logger mout(__FILE__, __FUNCTION__);
 
 	/// Initialize StringMapper to accept variable names containing letters of argv[1].
+	StringMapper mapper; //(argv[1]);
 
 	mapper.setValidChars(argv[1]);
 

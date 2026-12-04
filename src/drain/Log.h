@@ -579,6 +579,15 @@ public:
 
 	template<int L=LOG_INFO,typename ... TT>
 	inline
+	Logger & test(const TT &... args){
+		static const Notification notif(__FUNCTION__, TextStyle::YELLOW, TextStyle::ITALIC); //32);
+		initMessage<L>(notif);
+		flush(args...);
+		return *this;
+	}
+
+	template<int L=LOG_INFO,typename ... TT>
+	inline
 	Logger & ok(const TT &... args){
 		static const Notification notif(__FUNCTION__, TextStyle::GREEN); //32);
 		initMessage<L>(notif);
