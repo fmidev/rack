@@ -37,6 +37,7 @@ g++ -I. drain/examples/JSONtree-example.cpp drain/util/{JSONwriter,JSON,JSONtree
 
 #include <drain/util/JSON.h>
 #include <drain/util/Input.h>
+#include <drain/util/Test.h>
 
 /*
 bool superDumper(const drain::JSONtree::node_data_t & data, std::ostream &ostr){
@@ -45,7 +46,8 @@ bool superDumper(const drain::JSONtree::node_data_t & data, std::ostream &ostr){
 };
 */
 
-void dump(const std::string & sample, std::ostream & ostr= std::cerr){
+// Deprecated
+void dump_OLD(const std::string & sample, std::ostream & ostr= std::cerr){
 	ostr << "->" << sample  << "<-" << '\n'; // TODO: detect trailing endline
 	for (const char & c: sample){
 		if ((c >= 'a') && (c <= 'z')){
@@ -78,23 +80,19 @@ void dump(const std::string & sample, std::ostream & ostr= std::cerr){
 	}
 }
 
-
-
-void compare(const std::string & sample, const std::string & reference){
+/** Line by line check, and then dump.
+ *
+ *  TODO: add special treatment to drain::Test
+ *
+ */
+// Deprecated
+void compare_OLD(const std::string & sample, const std::string & reference){
 
 	std::string::const_iterator sit = sample.begin();
 	std::string::const_iterator rit = reference.begin();
 
 	std::stringstream s;
 	std::stringstream r;
-
-	/*
-	if (sample != reference){
-		std::cerr << "NOT same\n";
-		std::cout << sample    << '\n';
-		std::cout << reference << '\n';
-	}
-	*/
 
 	while (sit != sample.end()){
 
@@ -108,17 +106,17 @@ void compare(const std::string & sample, const std::string & reference){
 			std::cerr << "error:\n";
 			std::cerr << static_cast<int>(*sit) <<  "!=" << static_cast<int>(*rit) << "\n";
 			std::cerr << "   sample: \n";
-			dump(sample);
+			dump_OLD(sample);
 			std::cerr << '\n';
 			std::cerr << "reference: \n";
-			dump(reference);
+			dump_OLD(reference);
 			std::cerr << '\n';
 
 			std::cerr << "   sample, last line: "; // << s.str() << '\n';
-			dump(s.str());
+			dump_OLD(s.str());
 			std::cerr << '\n';
 			std::cerr << "reference, last line: "; // << r.str() << '\n';
-			dump(r.str());
+			dump_OLD(r.str());
 			std::cerr << '\n';
 
 			throw std::runtime_error("test failed");
@@ -145,13 +143,13 @@ void compare(const std::string & sample, const std::string & reference){
 
 }
 
-
-void test(const drain::JSONtree & json, const std::string & reference){
+// Deprecated
+void test_OLD(const drain::JSONtree & json, const std::string & reference){
 	std::stringstream sstr;
 	drain::Sprinter::toStream(sstr, json, drain::Sprinter::jsonLayout);
 	try {
 		std::cout << sstr.str() << std::endl;
-		compare(sstr.str(), reference);
+		compare_OLD(sstr.str(), reference);
 	}
 	catch (const std::exception & e){
 		std::cerr << "\nTreeUtils::dump:\n";
@@ -160,41 +158,44 @@ void test(const drain::JSONtree & json, const std::string & reference){
 		drain::Sprinter::toStream(std::cerr, json, drain::Sprinter::jsonLayout);
 		throw e;
 	}
-	/*
-	if (sstr.str() != reference){
-		std::cerr << "output:  \n" << sstr.str() << '\n';
-		std::cerr << "expected:\n" << reference  << '\n';
-		throw std::runtime_error("test failed");
-	}
-	*/
 }
 
-void test(const std::string & title, const drain::JSONtree & json, const std::string & reference){
+// Deprecated
+void test_OLD(const std::string & title, const drain::JSONtree & json, const std::string & reference){
 	std::cerr << "" << title << '\n';
-	test(json, reference);
+	test_OLD(json, reference);
 	std::cerr << "[ OK ]\n\n";
 }
+
+#define DRAIN_TEST_SSTR(title, value, reference) {std::cerr << title << ' ' << ':' << #value << ',' << ' ' << reference << ')' << '\n'; \
+	drain::Test::expectEqual(sprinter(value).str(), reference); \
+	std::cerr << '\n';}
 
 void run_tests(){
 
 	using namespace drain;
 
 	// Initial test: check that comparison of char arrays and literal char arrays work.
-	compare("[1,2,3]", R"#([1,2,3])#");
+	// compare_OLD("[1,2,3]", R"#([1,2,3])#");
+	DRAIN_TEST("Empty structure", expectEqual, std::string("[1,2,3]"), R"#([1,2,3])#");
 	std::cerr <<  '\n'; // TODO: remove
 
+
 	// Elementary tests - outputting data only.
-	test("Empty structure", JSONtree(), "{}");
-	test("Boolean", JSONtree()=true,  "true");
-	test("Boolean", JSONtree()=false, "false");
-	test("Integer", JSONtree()=123, "123");
-	test("Float",   JSONtree()=123.456, "123.456");
-	test("Char",    JSONtree()='x', R"#("x")#");
-	test("String",  JSONtree()="Hello, world!", R"#("Hello, world!")#");
+	DRAIN_TEST_SSTR("Empty structure", JSONtree(), "{}");
+	DRAIN_TEST_SSTR("Empty structure", JSONtree(), "{}");
+
+	DRAIN_TEST_SSTR("Empty structure", JSONtree(), "{}");
+	DRAIN_TEST_SSTR("Boolean", JSONtree()=true,  "true");
+	DRAIN_TEST_SSTR("Boolean", JSONtree()=false, "false");
+	DRAIN_TEST_SSTR("Integer", JSONtree()=123, "123");
+	DRAIN_TEST_SSTR("Float",   JSONtree()=123.456, "123.456");
+	DRAIN_TEST_SSTR("Char",    JSONtree()='x', R"#("x")#");
+	DRAIN_TEST_SSTR("String",  JSONtree()="Hello, world!", R"#("Hello, world!")#");
 
 	// Ambiguity: subtree has no children (OK), but data is explicitly set to null
 	// Currently, caster does not support null_ptr – it only support unset type (void) and zero size.
-	test("Null",    JSONtree()=nullptr,  "{}"); // could (should?) be: null
+	DRAIN_TEST_SSTR("Null",    JSONtree()=nullptr,  "{}"); // could (should?) be: null
 
 	JSONtree json;
 
@@ -212,7 +213,7 @@ void run_tests(){
 
 	//const char * s = R"JS("koe")JS";
 
-	test("Extensive", json,  R"#({
+	DRAIN_TEST_SSTR("Extensive", json,  R"#({
   "A": {},
   "B": true,
   "C": "c",
@@ -243,13 +244,13 @@ void run_tests(){
 	 *
 	 */
 	json.clear();
-	test("Cleared", json, R"#({})#");
+	DRAIN_TEST_SSTR("Cleared", json, R"#({})#");
 
 	json["A"] = 'a';
 	json("B/2")    = 2;
 	json(JSONtree::path_t("C", "3")) = 3.3;
 	json.addChild("D") = "d";
-	test("Reconstructed", json, R"#({
+	DRAIN_TEST_SSTR("Reconstructed", json, R"#({
   "A": "a",
   "B": {
     "2": 2
@@ -262,7 +263,34 @@ void run_tests(){
 
 	// Oddities
 	json.data = "blocker";
-	test("Blocked", json, R"#("blocker")#");
+	DRAIN_TEST_SSTR("Blocked", json, R"#("blocker")#");
+
+	json.clear();
+
+	// EXCLUSIVE mode: value removed upon child (subtree) assigment.
+	DRAIN_TEST("", expectTrue, json["A"].data.empty());
+	DRAIN_TEST("", expectTrue, json["A"].data.getType() == typeid(void));
+
+	// EXCLUSIVE mode: children removed upon value assigment.
+	json["A"] = {1,2,3};
+	// drain::TreeUtils::dump(json, std::cerr);
+	// std::cerr.put('\n');
+	DRAIN_TEST("", expectFalse, json["A"].hasChildren());
+	DRAIN_TEST("", expectFalse, json["A"].empty());
+	DRAIN_TEST("", expectFalse, json["A"].data.empty());
+	DRAIN_TEST("", expectTrue, json["A"].data.getElementCount() == 3);
+	DRAIN_TEST("", expectTrue, json["A"].data.getType() == typeid(int));
+
+	json["B"] = "Hello!";
+	json["C"] = {true, false, true};
+
+	//json.data = "JSON"; // title
+	std::cerr << "\nJSON dump:\n";
+	drain::TreeUtils::dump(json, std::cerr);
+	std::cerr << "\nJSON Sprinter stream:\n";
+	drain::Sprinter::toStream(std::cerr, json, drain::Sprinter::jsonLayout);
+	std::cerr.put('\n');
+	std::cerr << "- - -" << '\n';
 
 	CheckJSON checkJSON;
 	TreeUtils::traverse(checkJSON, json);
@@ -288,25 +316,14 @@ void run_tests(){
 	std::cerr << "\nTreeUtils::dump: should have 'reset' only\n";
 	drain::TreeUtils::dump(json, std::cerr);
 
-
 	return;
 
-
-	json.data.reset();
-	std::cerr << "\nTreeUtils::dump:\n";
-	drain::TreeUtils::dump(json, std::cerr);
-	std::cerr << "\nJSON Sprinter stream:\n";
-	drain::Sprinter::toStream(std::cerr, json, drain::Sprinter::jsonLayout);
-	std::cerr << "\n";
-
-	return;
-
+	/*
 	json.data = "JSON"; // correct later (with assign)
 	std::cerr << "\nJSON Sprinter stream:\n";
 	drain::Sprinter::toStream(std::cerr, json, drain::Sprinter::jsonLayout);
 	drain::TreeUtils::dump(json, std::cerr);
 	std::cerr.put('\n');
-
 
 	json["A"]["a1"] = "first";
 	json["A"]["a2"] = {1,22,333};
@@ -324,45 +341,6 @@ void run_tests(){
 	std::cerr << "Dummy debug: "; //<< '\n';
 	json.getEmpty().data.info(std::cerr);
 	std::cerr.put('\n');
-
-	// EXCLUSIVE mode: value removed upon child (subtree) assigment.
-	assert(json["A"].data.empty());
-	assert(json["A"].data.getType() == typeid(void));
-
-	// EXCLUSIVE mode: children removed upon value assigment.
-	json["A"] = {1,2,3};
-	drain::TreeUtils::dump(json, std::cerr);
-	std::cerr.put('\n');
-	assert(!json["A"].hasChildren());
-	assert(!json["A"].empty());
-	assert(!json["A"].data.empty());
-	assert(json["A"].data.getElementCount() == 3);
-	assert(json["A"].data.getType() == typeid(int));
-
-	json["B"] = "Hello!";
-	json["C"] = {true, false, true};
-
-	//json.data = "JSON"; // title
-	std::cerr << "\nJSON dump:\n";
-	drain::TreeUtils::dump(json, std::cerr);
-	std::cerr << "\nJSON Sprinter stream:\n";
-	drain::Sprinter::toStream(std::cerr, json, drain::Sprinter::jsonLayout);
-	std::cerr.put('\n');
-	std::cerr << "- - -" << '\n';
-
-	//std::cerr << json2 << '\n';
-	//json.adapt("test") = 1;
-
-	/*
-	json["met"].data["index"]         = 64;
-	json["met"]["rain"].data["index"] = 68;
-	json["met"]["snow"].data["index"] = 72;
-	json["met"]["graupel"] = 76;
-	json["met"]["graupel"].data["visible"] = false;
-	json["met"]["hail"] = 82;
-	json["met"]["hail"].data["visible"] = true;
-	json["met"]["yes"].data["visible"].setType(typeid(bool));
-	json["met"]["yes"].data["visible"] = true;
 	*/
 
 }

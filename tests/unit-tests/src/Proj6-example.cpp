@@ -30,40 +30,45 @@
 #include <cmath>
 #include <iostream>
 #include <sstream>
-// #include <proj.h>
 
-//#include <drain/Log.h>
-//#include <drain/util/Point.h>
 #include <drain/util/Proj6.h>
-//#include <drain/util/Sprinter.h>
+#include <drain/util/Test.h>
 
 using namespace std;
 using namespace drain;
 
-void tests(){
+void run_tests(){
 
 	std::list<int> epsg = {3067, 3035};
+
+	Proj6 proj;
+
+	proj.setProjectionSrc(4326); // , drain::Projector::REMOVE_CRS
+	DRAIN_TEST("Lon-lat: ", expectEqual, proj.getProjStrSrc(), "+proj=longlat +datum=WGS84 +no_defs");
+
+	typedef drain::Point2D<double> pnt2;
+	pnt2 pSrc(25,60);
+	pnt2 pDst;
+
+	proj.projectFwd(pSrc, pDst);
+	DRAIN_TEST("Lon-lat: ", expectEqual, pSrc, pDst);
+
+	// cerr << "Retrieved projStr src: " << proj.getProjStrDst() << '\n';
+	// proj.setProjectionDst(projDefOut); // , drain::Projector::REMOVE_CRS
+	// cerr << "Retrieved projStr dst: " << proj.getProjStrDst() << '\n';
 
 
 }
 
 int main(int argc, char **argv){
 
-	// UNUSED: const PJ_INFO & pj_info = proj_info();
 
-
-	//drain::getLog().setVerbosity(LOG_INFO);
-
-	// NOTICE: Sprinter cannot hande non-arg options like +no_defs !
-	// drain::Sprinter::sequenceToStream(cerr, projDef, SprinterLayout(" ","","=", "",""));
-	// drain::Sprinter::mapToStream(cout, tree, Sprinter::jsonLayout, {});
-	// std::cerr << drain::sprinter(tree) << std::endl;
-
-
-	//PJ_CONTEXT * projCtx = proj_context_create();
-
-
-
+	if (argc == 2){
+		if (strcmp(argv[1], "test") == 0){
+			run_tests();
+		}
+		return 0;
+	}
 
 
 	const char *projDefIn  = "+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs +type=crs";
