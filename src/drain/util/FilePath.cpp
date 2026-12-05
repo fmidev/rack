@@ -92,7 +92,17 @@ void FilePath::append(const FilePath & path){
 */
 
 
-void FilePath::handleBasename(const std::string & basename){
+/// The regexp group of leading dirs may end with repeated separators ("a//b.txt" gives "a/").
+/// Remove them here; the separator policy of path_t (repeated, trailing) is applied only by dir.append().
+static
+std::string stripTrailingSeparators(std::string s){
+	while (!s.empty() && (s.back() == FilePath::path_t::separator.character)){
+		s.pop_back();
+	}
+	return s;
+}
+
+void FilePath::handleBasename(const std::string & basename, bool warnAmbiguous){
 
 	//if (!drain::StringTools::split2(result[3], this->tail, this->extension, '.')){
 
@@ -101,8 +111,16 @@ void FilePath::handleBasename(const std::string & basename){
 	// mout.warn("check :", basename);
 
 	const size_t i = basename.find_last_of('.');
-	if (i == std::string::npos){
+	if ((basename == ".") || (basename == "..")){
+		// Special directory names: no extension
+		this->tail = basename;
+	}
+	else if (i == std::string::npos){
 		// mout.warn("appending (no period) :", basename);
+		if (warnAmbiguous){
+			mout.warn("path ends with '", basename, "' having no extension nor trailing '", path_t::separator.character, "': handled as a directory, but could be a file");
+			mout.advice("add explicit trailing '", path_t::separator.character, "' to mark a directory, or an extension to mark a file");
+		}
 		this->dir.append(basename);
 	}
 	else {
@@ -119,7 +137,9 @@ void FilePath::handleBasename(const std::string & basename){
 				//this->extension.assign(basename,i+1);
 			}
 			else {
+				// Keep the period, otherwise str() would not return the original name.
 				mout.warn("filename (basename) ending with a period '.' :", basename);
+				this->tail = basename;
 			}
 		}
 		// this->tail  = result[3];
@@ -128,6 +148,10 @@ void FilePath::handleBasename(const std::string & basename){
 
 
 void FilePath::append(const std::string & s){
+	appendString(s, true);
+}
+
+void FilePath::appendString(const std::string & s, bool warnAmbiguous){
 
 	drain::Logger mout(__FILE__, __FUNCTION__);
 
@@ -163,7 +187,8 @@ void FilePath::append(const std::string & s){
 
 
 		static const char SEP = path_t::separator.character;
-		static const drain::StringBuilder<> sb("^((\\S*)", SEP, ")?([^", SEP, " ]+)?$");
+		// Note: spaces are legal in file and directory names, hence '.' instead of \\S
+		static const drain::StringBuilder<> sb("^((.*)", SEP, ")?([^", SEP, "]+)?$");
 		static const RegExp pathRegExp(sb);
 		/*
 		 	  1 leading part ending with SEP
@@ -181,15 +206,15 @@ void FilePath::append(const std::string & s){
 			switch (result.size()) {
 			case 4:
 				// The last segment not containing SEP
-				this->dir.append(result[2]);
-				this->handleBasename(result[3]);
+				this->dir.append(stripTrailingSeparators(result[2]));
+				this->handleBasename(result[3], warnAmbiguous);
 				break;
 			case 3:
 				// The segment until the last SEP
-				this->dir.append(result[2]);
+				this->dir.append(stripTrailingSeparators(result[2]));
 				break;
 			case 2:
-				this->handleBasename(result[1]);
+				this->handleBasename(result[1], warnAmbiguous);
 				// this->tail  = result[1];
 				break;
 			default:

@@ -169,9 +169,15 @@ protected:
 		_append(ostr, true, args...);
 	}
 
+	/// Control::RESET: closes the current definition (if any), and writes the VT100 reset sequence.
 	template <typename ... TT>
-	void _append(std::ostream & ostr, bool START, const Control & ctrl) const {
-		_appendControlSuffix(ostr);
+	void _append(std::ostream & ostr, bool START, const Control & ctrl, const TT &... args) const {
+		if (START){
+			_appendControlSuffix(ostr);
+		}
+		(void)ctrl; // RESET is the only code
+		ostr << "\033[0m";
+		_append(ostr, false, args...);
 	}
 
 	inline

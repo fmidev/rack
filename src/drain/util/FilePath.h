@@ -109,6 +109,14 @@ public:
 	 */
 	void append(const std::string & s);
 
+	/// A string followed by more arguments is a directory part; hence the "no extension" warning is not issued.
+	template<typename ...TT>
+	inline
+	void append(const std::string & s, const TT &... args){
+		appendString(s, false);
+		append(args...);
+	}
+
 
 	inline
 	void append(const char *s){
@@ -215,7 +223,10 @@ public:
 
 protected:
 
-	void handleBasename(const std::string & basename);
+	/// Parses the string. If \c warnAmbiguous , warn if the last element has no extension and could be a dir or a file.
+	void appendString(const std::string & s, bool warnAmbiguous);
+
+	void handleBasename(const std::string & basename, bool warnAmbiguous);
 
 };
 

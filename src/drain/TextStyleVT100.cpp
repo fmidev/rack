@@ -95,7 +95,7 @@ const std::map<TextStyle::Line,int> & TextStyleVT100::getCodeMap(){
 			{NO_LINE, 0},
 			{UNDERLINE, 4},
 			{DOUBLE_UNDERLINE, 21}, // Double underline
-			{OVERLINE, 9}
+			{OVERLINE, 53} // Note: 9 is strikethrough
 	};
 
 	return map;

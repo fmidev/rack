@@ -59,6 +59,11 @@ public:
 	enum Control {RESET=0};
 
 
+	/// Default style: default colour, no line, no style flags.
+	inline
+	TextStyle() : colour(Colour::DEFAULT_COLOR), line(Line::NO_LINE){
+	}
+
 	// Could be: EnumFlagger<SingleFlagger> ? -> see TextDecorator
 	Colour colour;
 
@@ -71,14 +76,10 @@ public:
 	template <typename ... T>
 	inline
 	void set(Control ctrl, const T &... args) {
-		if (ctrl == Control::RESET){
-			reset();
-			add(args...);
-		}
-		else {
-			// Or warn about unhandled control character?
-			add(ctrl, args...);
-		}
+		// RESET is the only control code; in any case, start from scratch.
+		(void)ctrl;
+		reset();
+		add(args...);
 	}
 
 	template <typename ... T>
@@ -108,10 +109,18 @@ protected:
 
 
 	inline
-	void set(){};
+	void set(){
+		reset();
+	};
 
 	inline
 	void add(){};
+
+	/// Control::RESET clears everything set so far (also in the middle of an argument list).
+	inline
+	void _add(const Control & ){
+		reset();
+	};
 
 	inline
 	void _add(const Colour & c){
