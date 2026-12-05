@@ -55,7 +55,7 @@ public:
 	template <typename ... T>
 	inline
 	TextStyleVT100(const T &... args){
-		//set(args...);
+		set(args...); // starts from default, then applies the arguments (colour, style, line, control)
 	}
 
 	inline virtual

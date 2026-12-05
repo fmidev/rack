@@ -157,6 +157,28 @@ void run_tests(){
 		DRAIN_TEST("TextStyle: RESET in the end", expectEqual, style.colour, TS::DEFAULT_COLOR);
 	}
 
+	// Constructor applies its arguments
+	{
+		drain::TextStyleVT100 empty;
+		DRAIN_TEST("VT100 ctor: default colour", expectEqual, empty.colour, TS::DEFAULT_COLOR);
+		DRAIN_TEST("VT100 ctor: default styles", expectEqual, empty.style.size(), 0);
+
+		drain::TextStyleVT100 v(TS::RED, TS::BOLD, TS::ITALIC, TS::UNDERLINE);
+		DRAIN_TEST("VT100 ctor: colour", expectEqual, v.colour, TS::RED);
+		DRAIN_TEST("VT100 ctor: line",   expectEqual, v.line, TS::UNDERLINE);
+		DRAIN_TEST("VT100 ctor: styles", expectEqual, v.style.size(), 2);
+
+		drain::TextStyleVT100 r(TS::RED, TS::RESET, TS::BLUE);
+		DRAIN_TEST("VT100 ctor: RESET in args", expectEqual, r.colour, TS::BLUE);
+
+		drain::TextStyleVT100 copy(v);
+		DRAIN_TEST("VT100 copy ctor: colour", expectEqual, copy.colour, TS::RED);
+		DRAIN_TEST("VT100 copy ctor: styles", expectEqual, copy.style.size(), 2);
+		drain::TextStyleVT100 & vref = v;
+		drain::TextStyleVT100 copy2(vref); // non-const lvalue must still copy
+		DRAIN_TEST("VT100 copy ctor (non-const): line", expectEqual, copy2.line, TS::UNDERLINE);
+	}
+
 	// Numeric codes
 	DRAIN_CHECK(expectEqual, drain::TextStyleVT100::getIntCode(TS::RED), 31);
 	DRAIN_CHECK(expectEqual, drain::TextStyleVT100::getIntCode(TS::BOLD), 1);
