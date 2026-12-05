@@ -273,6 +273,335 @@ void test_flagger(T & flagger){
 }
 
 
+/// Returns true, if the function raises an error (Logger throws std::runtime_error when verbosity is above LOG_ERR).
+template <typename F>
+bool raisesError(F func){
+	try {
+		func();
+	}
+	catch (const std::runtime_error & e) {
+		return true;
+	}
+	return false;
+}
+
+
+/// Assigning flags using keys and numeric strings, like in command line arguments.
+void test_string_assignment(){
+
+	using namespace drain;
+
+	// Single-valued: exactly one key (or its numeric value)
+	{
+		RoleFlagger role;
+
+		role.set(std::string("GROUP"));
+		DRAIN_TEST("Single: key", expectEqual, role.getValue(), Role::GROUP);
+		DRAIN_CHECK(expectEqual, role.str(), "GROUP");
+
+		role.set(std::string("4"));
+		DRAIN_TEST("Single: numeric string", expectEqual, role.getValue(), Role::OTHER);
+		DRAIN_CHECK(expectEqual, role.str(), "OTHER");
+
+		role.set(std::string(""));
+		DRAIN_TEST("Single: empty string leaves value intact", expectEqual, role.getValue(), Role::OTHER);
+
+		DRAIN_TEST("Single: combination of keys is an error", expectTrue, raisesError([&](){ role.set(std::string("USER,GROUP")); }));
+		DRAIN_TEST("Single: number not in dict is an error",  expectTrue, raisesError([&](){ role.set(std::string("3")); }));
+	}
+
+	// Multi-valued: keys and numbers combined with bitwise OR
+	{
+		MultiRoleFlagger role;
+
+		role.set(std::string("USER,GROUP"));
+		DRAIN_TEST("Multi: two keys", expectEqual, role.getValue(), 3);
+		DRAIN_CHECK(expectEqual, role.str(), "USER,GROUP");
+
+		role.set(std::string("3"));
+		DRAIN_TEST("Multi: numeric string", expectEqual, role.getValue(), 3);
+
+		role.set(std::string("USER,4"));
+		DRAIN_TEST("Multi: key and number", expectEqual, role.getValue(), 5);
+		DRAIN_CHECK(expectEqual, role.str(), "USER,OTHER");
+
+		role.set(std::string("ALL"));
+		DRAIN_TEST("Multi: combined key", expectEqual, role.getValue(), 7);
+		DRAIN_CHECK(expectEqual, role.str(), "ALL");
+
+		role.set(std::string(""));
+		DRAIN_TEST("Multi: empty string resets", expectFalse, role);
+
+		role.set(Role::ALL);
+		role.set(std::string("0"));
+		DRAIN_TEST("Multi: '0' resets", expectFalse, role);
+
+		DRAIN_TEST("Multi: unknown key is an error", expectTrue, raisesError([&](){ role.set(std::string("FOO")); }));
+		DRAIN_TEST("Multi: '|' is not a separator",  expectTrue, raisesError([&](){ role.set(std::string("USER|GROUP")); }));
+	}
+
+	// Numeric strings are accepted only as a whole, with optional surrounding spaces
+	{
+		RoleFlagger role;
+		role.set(Role::GROUP);
+		role.set(std::string(" 4 "));
+		DRAIN_TEST("Single: number with spaces", expectEqual, role.getValue(), Role::OTHER);
+	}
+
+	// Failed assignments must not store a wrong state: the flagger is left unchanged.
+	// First as errors are thrown (verbosity above LOG_ERR), then as they are only logged.
+	const std::vector<std::string> badKeys = {"FOO", "3abc", "3", "-1", "USER,GROUP"};
+	{
+		RoleFlagger single;
+		single.set(Role::OTHER);
+		for (const std::string & key: badKeys){
+			DRAIN_TEST("Single: bad key '" + key + "' raises an error", expectTrue, raisesError([&](){ single.set(key); }));
+			DRAIN_TEST("Single: bad key '" + key + "' leaves value", expectEqual, single.getValue(), Role::OTHER);
+		}
+
+		MultiRoleFlagger multi;
+		multi.set(Role::USER, Role::OTHER);
+		for (const std::string & key: {"USER,FOO", "3abc", "-1", "USER,3abc"}){
+			DRAIN_TEST("Multi: bad key '" + key + "' raises an error", expectTrue, raisesError([&](){ multi.set(key); }));
+			DRAIN_TEST("Multi: bad key '" + key + "' leaves value", expectEqual, multi.getValue(), 5);
+		}
+	}
+
+	{
+		const int verbosity = drain::getLog().getVerbosity();
+		drain::getLog().setVerbosity(LOG_ERR);  // errors are only logged
+
+		RoleFlagger single;
+		single.set(Role::OTHER);
+		for (const std::string & key: badKeys){
+			single.set(key);
+			DRAIN_TEST("Single, not throwing: bad key '" + key + "' leaves value", expectEqual, single.getValue(), Role::OTHER);
+		}
+
+		// Invalid parts of a multi-key string contribute nothing, in particular "3abc" is not taken as 3.
+		MultiRoleFlagger multi;
+		multi.set(std::string("3abc"));
+		DRAIN_TEST("Multi, not throwing: '3abc' is not 3", expectEqual, multi.getValue(), 0);
+		multi.set(std::string("USER,3abc"));
+		DRAIN_TEST("Multi, not throwing: valid part kept", expectEqual, multi.getValue(), Role::USER);
+		multi.set(std::string("-1"));
+		DRAIN_TEST("Multi, not throwing: '-1' is not all bits", expectEqual, multi.getValue(), 0);
+
+		drain::getLog().setVerbosity(verbosity);
+	}
+
+	// String literals, not only std::string
+	{
+		MultiRoleFlagger role;
+
+		role.set("USER,GROUP");
+		DRAIN_TEST("Multi literal: set", expectEqual, role.getValue(), 3);
+
+		role.add("OTHER");
+		DRAIN_TEST("Multi literal: add", expectEqual, role.getValue(), 7);
+
+		role.set("USER", "OTHER");
+		DRAIN_TEST("Multi literal: several keys", expectEqual, role.getValue(), 5);
+
+		role.set("USER", Role::GROUP);
+		DRAIN_TEST("Multi literal: key and enum value", expectEqual, role.getValue(), 3);
+
+		MultiRoleFlagger constructed("GROUP,OTHER");
+		DRAIN_TEST("Multi literal: constructor", expectEqual, constructed.getValue(), 6);
+
+		RoleFlagger single;
+		single.set("GROUP");
+		DRAIN_TEST("Single literal: set", expectEqual, single.getValue(), Role::GROUP);
+	}
+
+	// Checking by key
+	{
+		MultiRoleFlagger multi;
+		multi.set(Role::USER, Role::OTHER);
+		DRAIN_TEST("Multi: isSet(key), set",   expectTrue,  multi.isSet("USER"));
+		DRAIN_TEST("Multi: isSet(key), unset", expectFalse, multi.isSet("GROUP"));
+		DRAIN_TEST("Multi: isSet(key), combined key not fully set", expectFalse, multi.isSet("ALL"));
+
+		RoleFlagger single;
+		single.set(Role::GROUP);
+		DRAIN_TEST("Single: isSet(key), set",   expectTrue,  single.isSet("GROUP"));
+		DRAIN_TEST("Single: isSet(key), unset", expectFalse, single.isSet("USER"));
+	}
+
+}
+
+
+/// A copy has a value of its own, unless the source is linked to an external variable
+void test_copying(){
+
+	using namespace drain;
+
+	{
+		MultiRoleFlagger a;
+		a.set(Role::USER);
+
+		MultiRoleFlagger b(a);
+		DRAIN_TEST("Multi copy: same value", expectEqual, b.getValue(), Role::USER);
+
+		b.set(Role::GROUP);
+		DRAIN_TEST("Multi copy: source unaffected", expectEqual, a.getValue(), Role::USER);
+		DRAIN_TEST("Multi copy: copy modified",     expectEqual, b.getValue(), Role::GROUP);
+
+		a.set(Role::OTHER);
+		DRAIN_TEST("Multi copy: copy unaffected by source", expectEqual, b.getValue(), Role::GROUP);
+	}
+
+	{
+		RoleFlagger a;
+		a.set(Role::USER);
+
+		RoleFlagger b(a);
+		b.set(Role::OTHER);
+		DRAIN_TEST("Single copy: source unaffected", expectEqual, a.getValue(), Role::USER);
+		DRAIN_TEST("Single copy: copy modified",     expectEqual, b.getValue(), Role::OTHER);
+	}
+
+	// The copy must not refer to the storage of a destroyed source
+	{
+		MultiRoleFlagger *source = new MultiRoleFlagger;
+		source->set(Role::ALL);
+		MultiRoleFlagger copy(*source);
+		delete source;
+		DRAIN_TEST("Copy outlives the source", expectEqual, copy.getValue(), Role::ALL);
+		copy.set(Role::USER);
+		DRAIN_TEST("Copy outlives the source, modified", expectEqual, copy.getValue(), Role::USER);
+	}
+
+	// Linked flagger: the copy remains linked to the same external variable
+	{
+		std::size_t bits = 0;
+		MultiModeFlagger linked(modeDict, bits);
+		MultiModeFlagger copy(linked);
+
+		copy.set(std::string("SPACE"));
+		DRAIN_TEST("Linked copy: writes to the same variable", expectEqual, bits, 2);
+		DRAIN_TEST("Linked copy: source sees the change", expectEqual, linked.str(), "SPACE");
+	}
+
+}
+
+
+/// Bit manipulation and string presentation of multi-valued flaggers
+void test_multiflagger_bits(){
+
+	using namespace drain;
+
+	MultiRoleFlagger role;
+
+	role.set(Role::ALL);
+	role.unset(Role::GROUP);
+	DRAIN_TEST("Unset one bit", expectEqual, role.getValue(), 5);
+	DRAIN_CHECK(expectEqual, role.str(), "USER,OTHER");
+	DRAIN_CHECK(expectFalse, role.isSet(Role::ALL));
+	DRAIN_CHECK(expectTrue,  role.isSet(Role::USER));
+
+	role.set(Role::USER);
+	DRAIN_TEST("Zero bits are always set", expectTrue, role.isSet(Role::NONE));
+
+	role.set(Role::USER, Role::OTHER);
+	std::stringstream sstr;
+	sstr << role;
+	DRAIN_TEST("Output stream", expectEqual, sstr.str(), "USER,OTHER");
+
+	role.set(Role::USER, Role::GROUP, Role::OTHER);
+	DRAIN_TEST("An exact match is preferred over a list of keys", expectEqual, role.str(), "ALL");
+
+	role.reset();
+	DRAIN_TEST("Reset: false", expectFalse, role);
+	DRAIN_TEST("Reset: empty string", expectEqual, role.str(), "");
+}
+
+
+/// Flaggers of integer type, with overlapping values: Mode::TIME (5) contains the bit of Mode::DATA (1).
+void test_int_flaggers(){
+
+	using namespace drain;
+
+	{
+		ModeFlagger mode(modeDict);
+
+		mode.set(std::string("TIME"));
+		DRAIN_TEST("Int single: key", expectEqual, mode.getValue(), Mode::TIME);
+		DRAIN_CHECK(expectEqual, mode.str(), "TIME");
+
+		mode.set(std::string("2"));
+		DRAIN_TEST("Int single: numeric string", expectEqual, mode.getValue(), Mode::SPACE);
+		DRAIN_CHECK(expectEqual, mode.str(), "SPACE");
+
+		DRAIN_TEST("Int single: number not in dict is an error", expectTrue, raisesError([&](){ mode.set(std::string("3")); }));
+	}
+
+	{
+		MultiModeFlagger mode(modeDict);
+
+		mode.set(std::string("DATA,SPACE"));
+		DRAIN_TEST("Int multi: two keys", expectEqual, mode.getValue(), 3);
+		DRAIN_CHECK(expectEqual, mode.str(), "DATA,SPACE");
+
+		mode.set(std::string("TIME"));
+		DRAIN_TEST("Int multi: overlapping value, exact match", expectEqual, mode.str(), "TIME");
+
+		mode.set(std::string("DATA,SPACE,TIME"));
+		DRAIN_TEST("Int multi: all three", expectEqual, mode.getValue(), 7);
+		DRAIN_CHECK(expectEqual, mode.str(), "DATA,SPACE,TIME");
+
+		mode.set(Mode::DATA, Mode::SPACE);
+		DRAIN_TEST("Int multi: overlapping value not covered", expectFalse, mode.isSet(Mode::TIME));
+		DRAIN_TEST("Int multi: partial value covered", expectTrue, mode.isSet(Mode::DATA));
+	}
+
+	// A flagger can be linked to an external variable
+	{
+		std::size_t bits = 0;
+		MultiModeFlagger mode(modeDict, bits);
+
+		mode.set(std::string("DATA,SPACE"));
+		DRAIN_TEST("Linked: writes to external variable", expectEqual, bits, 3);
+
+		bits = 2;
+		DRAIN_TEST("Linked: reads external variable", expectEqual, mode.str(), "SPACE");
+	}
+
+}
+
+
+/// Static utilities for dictionaries of bit flags
+void test_flag_resolver(){
+
+	using namespace drain;
+
+	FlagResolver::dict_t dict;
+
+	DRAIN_TEST("addEntry: first free bit",  expectEqual, FlagResolver::addEntry(dict, "A"), 1);
+	DRAIN_TEST("addEntry: second free bit", expectEqual, FlagResolver::addEntry(dict, "B"), 2);
+	DRAIN_TEST("addEntry: third free bit",  expectEqual, FlagResolver::addEntry(dict, "C"), 4);
+	DRAIN_TEST("addEntry: existing key keeps its value", expectEqual, FlagResolver::addEntry(dict, "A"), 1);
+	DRAIN_TEST("addEntry: explicit value", expectEqual, FlagResolver::addEntry(dict, "G", 64), 64);
+	DRAIN_TEST("addEntry: free bit skips used ones", expectEqual, FlagResolver::addEntry(dict, "D"), 8);
+	DRAIN_TEST("getFreeBit", expectEqual, FlagResolver::getFreeBit(dict), 16);
+
+	DRAIN_TEST("getIntValue: keys",         expectEqual, FlagResolver::getIntValue(dict, "A,C"), 5);
+	DRAIN_TEST("getIntValue: key and number", expectEqual, FlagResolver::getIntValue(dict, "A,8"), 9);
+	DRAIN_TEST("getIntValue: empty",        expectEqual, FlagResolver::getIntValue(dict, ""), 0);
+	DRAIN_TEST("getIntValue: unknown key is an error", expectTrue, raisesError([&](){ FlagResolver::getIntValue(dict, "X"); }));
+
+	DRAIN_TEST("getKeys: default separator", expectEqual, FlagResolver::getKeys(dict, 5), "A,C");
+	DRAIN_TEST("getKeys: custom separator",  expectEqual, FlagResolver::getKeys(dict, 5, '|'), "A|C");
+	DRAIN_TEST("getKeys: no bits",           expectEqual, FlagResolver::getKeys(dict, 0), "");
+
+	std::list<int> values;
+	FlagResolver::valuesToList(5, dict, values);
+	DRAIN_TEST("valuesToList: count", expectEqual, values.size(), 2);
+	DRAIN_TEST("valuesToList: first", expectEqual, values.front(), 1);
+	DRAIN_TEST("valuesToList: last",  expectEqual, values.back(), 4);
+}
+
+
 void run_tests(){
 
 	using namespace drain;
@@ -384,6 +713,21 @@ void run_tests(){
 	mout.note("Testing flagger (int, multiple): ", TypeName<MultiModeFlagger>::str());
 	MultiModeFlagger multiModeFlagger(modeDict);
 	test_flagger(multiModeFlagger);
+
+	mout.note("Testing assignment by strings");
+	test_string_assignment();
+
+	mout.note("Testing bits of multi-flaggers");
+	test_multiflagger_bits();
+
+	mout.note("Testing flaggers of integer type");
+	test_int_flaggers();
+
+	mout.note("Testing FlagResolver");
+	test_flag_resolver();
+
+	mout.note("Testing copying of flaggers");
+	test_copying();
 
 }
 

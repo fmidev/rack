@@ -239,11 +239,14 @@ typename FlagResolver::ivalue_t FlagResolver::getIntValue(const drain::Dictionar
 			v = (v | static_cast<FlagResolver::ivalue_t>(dit->second) );
 		}
 		else {
-			// Numeric value
+			// Numeric value: the whole key must be a number, not just its beginning like in "3abc"
 			FlagResolver::ivalue_t x = 0;
-			std::stringstream sstr(key);
-			sstr >> x; // FIX if empty
-			if (x == 0){
+			const bool isNumber = (key.find_first_not_of("0123456789") == std::string::npos);
+			if (isNumber){
+				std::stringstream sstr(key);
+				sstr >> x;
+			}
+			if (!isNumber || (x == 0)){
 				// String "0" handled already above
 				// Consider: could advice keys only: sprinter(dict.getKeys()
 				// Or key-value pairs: sprinter(dict)
@@ -447,11 +450,26 @@ protected:
 	FlaggerBase(storage_t & v, char separator=','): value(v), separator(separator){
 	}
 
+	/// Copy constructor.
+	/**
+	 *  A flagger using its own value is copied with a value of its own, not sharing (or dangling to) the source.
+	 *  A flagger linked to an external value stays linked to the same external value.
+	 */
+	inline
+	FlaggerBase(const FlaggerBase & flagger): value(flagger.hasOwnValue() ? ownValue : flagger.value), separator(flagger.separator), ownValue(flagger.ownValue) {
+	}
+
 	/*  Risky? (Ambiguous)
 	inline
 	FlaggerBase(const dict_value_t & v): value(ownValue), ownValue(v) {
 	}
 	*/
+
+	/// True, if the value is stored internally, ie. not linked to an external variable.
+	inline
+	bool hasOwnValue() const {
+		return (&value == &ownValue);
+	}
 
 	virtual inline
 	~FlaggerBase(){

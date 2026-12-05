@@ -174,10 +174,20 @@ public:
 };
 
 
+/// Prints a literal as such, and a variable as ${name} or, if it has a format, as ${name|format}.
+/**
+ *  The format is included so that a variable kept unexpanded (see StringMapper::KEEP_MISSING_VARIABLE)
+ *  can still be expanded and formatted correctly in a later pass.
+ */
 inline
 std::ostream & operator<<(std::ostream & ostr, const Stringlet & s) {
-	if (s.isVariable())
-		return ostr << "${" << (const std::string &) s << "}";
+	if (s.isVariable()){
+		ostr << "${" << (const std::string &) s;
+		if (!s.getFormat().empty()){
+			ostr << '|' << s.getFormat();
+		}
+		return ostr << '}';
+	}
 	else
 		return ostr << (const std::string &) s;
 }
@@ -191,8 +201,9 @@ std::ostream & operator<<(std::ostream & ostr, const Stringlet & s) {
 /**
  *  A tool for expanding variables embedded in a std::string to literals.
  *  The input variables are provided as a map, which is allowed to change dynamically.
- *  The input std::string, issued with parse(), contains the variables as "$key" or "${key}", a
- *  format familiar in Unix shell.
+ *  The input std::string, issued with parse(), contains the variables as "${key}", a
+ *  format familiar in Unix shell, or "${key|format}" if the value should be formatted, see VariableFormatter.
+ *  The shell shorthand "$key" (without braces) is not supported: it is taken as a literal.
  *
  *  StringMapper parses a given std::string, it splits the std::string into segments containing
  *  literals and variables in turn.

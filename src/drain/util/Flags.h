@@ -116,6 +116,9 @@ public:
 	// which is fine; only copy-assignment would be unable to rebind it (and stays deleted).
 	SingleFlagger(const SingleFlagger &) = default;
 
+	// Otherwise isSet(key) of the base class would be hidden by the override below.
+	using flagger_t::isSet;
+
 	/// Return true, if value is exactly \c x .
 	virtual
 	bool isSet(const storage_t & x) const override {
@@ -181,23 +184,36 @@ protected:
 		if ((key.find(',')!= std::string::npos)||(key.find('|')!= std::string::npos)){
 			Logger mout(__FILE__, __FUNCTION__);
 			mout.unimplemented<LOG_ERR>(__FILE__, ':', TypeName<E>::str(), ": multi-key arg: '"+ key, "', for single-flagger: ", sprinter(this->getDict().getKeys()));
+			return; // (if errors do not throw) leave the value unchanged
 		}
 
 		if (this->getDict().hasKey(key)){
 			this->value = static_cast<storage_t>(this->getDict().getValue(key)); // Cast needed (only) if MultiFlagger converts enum value_t -> storage_t
+			return;
 		}
-		else {
-			Logger mout(__FILE__, __FUNCTION__);
-			value_t v = static_cast<value_t>(atoi(key.c_str()));
-			if (!this->getDict().hasValue(v)){
-				mout.suspicious("value: ", v, " corresponds to no value in dict:",  this->getDict());
-				//mout.error(__FILE__, ':', TypeName<E>::str(), ": no such key: '"+ key, "', keys=", sprinter(this->getDict().getKeys()));
-				mout.error("Flagger@", TypeName<E>::str(), ": no such key: '"+ key, "', dict=", sprinter(this->getDict()));
-			}
-			// this->value = FlagResolver::getIntValue(this->getDict(), key);  // SingleFlagger does not like this.
-			// throw std::runtime_error(std::string("Dictionary[") + typeid(dict_value_t).name()+ "]: no such key: "+ key);
-			this->value = v;
+
+		Logger mout(__FILE__, __FUNCTION__);
+
+		// Numeric value: the whole string must be a number, "FOO" or "3abc" are not (atoi would give 0 and 3).
+		char *end = nullptr;
+		const long n = strtol(key.c_str(), &end, 10);
+		while (*end == ' '){
+			++end;
 		}
+
+		if ((end == key.c_str()) || (*end != '\0')){
+			mout.error("Flagger@", TypeName<E>::str(), ": no such key: '"+ key, "', dict=", sprinter(this->getDict()));
+			return; // (if errors do not throw) leave the value unchanged
+		}
+
+		const value_t v = static_cast<value_t>(n);
+		if (!this->getDict().hasValue(v)){
+			mout.suspicious("value: ", v, " corresponds to no value in dict:",  this->getDict());
+			mout.error("Flagger@", TypeName<E>::str(), ": no such key: '"+ key, "', dict=", sprinter(this->getDict()));
+			return; // (if errors do not throw) do not store a value that has no key
+		}
+
+		this->value = v;
 
 	};
 
@@ -266,6 +282,9 @@ public:
 	const dict_t & getDict() const override {
 		return dict;
 	};
+
+	// Otherwise isSet(key) of the base class would be hidden by the override below.
+	using flagger_t::isSet;
 
 	/// Return true, all the bits of argument \c x are set.
 	/**
@@ -340,8 +359,15 @@ public:
 	template <typename ... V>
 	inline
 	void set(const V &... args) {
+		const storage_t previous = this->value;
 		this->reset();
-		add(args...);
+		try {
+			add(args...);
+		}
+		catch (...) {
+			this->value = previous; // a failed assignment leaves the flagger unchanged
+			throw;
+		}
 	}
 
 
@@ -447,6 +473,12 @@ protected:
 		this->value |= FlagResolver::getIntValue(this->getDict(), key, this->separator);
 	}
 
+	/// String literals (const char[N]) would otherwise match the template below, which casts to value_t.
+	inline
+	void addOne(const char *key){
+		addOne(key_t(key));
+	}
+
 	// New
 	inline
 	void addOne(const storage_t & value){
@@ -488,7 +520,6 @@ DRAIN_TYPENAME_T(MultiFlagger,E);
  *
  *  \tparam F – SingleFlagger<T> or MultiFlagger<T>
  *
- */
 template <class F>
 class Flags2 : public F {
 
@@ -511,20 +542,20 @@ public:
 
 
 	///
-	/** If the dictionary is small, consider short init:
+	/ ** If the dictionary is small, consider short init:
 	 *  Flags2({"A",1}, {"B",2}}
 	 *
-	 */
+	 * /
 	inline
 	Flags2(){
 	};
 
 	/// Constructor for relatively short dictionaries
-	/**
+	/ **
 	 *  \code
 	 *  Flags2 flags({"A",1}, {"B",2}});
 	 *  \endcode
-	 */
+	 * /
 	inline
 	Flags2(const std::initializer_list<typename dict_t::entry_t> & list) : dict(list){
 	};
@@ -547,6 +578,7 @@ protected:
 
 
 };
+*/
 
 
 

@@ -58,13 +58,13 @@ namespace drain {
 //RegExp::RegExp(const char *toStr,int flags)
 RegExp::RegExp(const std::string &str, int flags) :  result(writableResult), flags(flags){
 	regcomp(&regExpBinary,"", flags);
-	setExpression(str);
+	setExpression(str, flags);
 }
 
 // Lack of this caused memory leakages.
 RegExp::RegExp(const RegExp &r) :  result(writableResult), flags(r.flags){
 	regcomp(&regExpBinary,"", flags);  // IMPORTANT, because setExpression calls regfree.
-	setExpression(r.regExpString);
+	setExpression(r.regExpString, r.flags);
 }
 
 RegExp::~RegExp(){
@@ -77,14 +77,14 @@ RegExp::~RegExp(){
 }
 
 RegExp &RegExp::operator=(const RegExp &r){
-	setExpression(r.regExpString);
+	setExpression(r.regExpString, r.flags);
 	return *this;
 }
 
 // TODO: skip this?
 //RegExp &RegExp::operator=(const char *toStr){
 RegExp &RegExp::operator=(const std::string &str){
-	setExpression(str);
+	setExpression(str, flags);
 	return *this;
 }
 

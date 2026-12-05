@@ -97,6 +97,187 @@ void run_tests(){
 	test_format(fmt, "Fill and truncate", sqrt2str, "%05.1f", "001.4");
 	test_format(fmt, "Round to integer and fill", sqrt2str, "%04d", "0001");
 
+	// More formatting, including numeric formats applied on a string valued variable
+	test_format(fmt, "Substring, pos and count", std::string("abcdef"), ":0:2", "ab");
+	test_format(fmt, "Substring until end",      std::string("abcdef"), ":2",   "cdef");
+	test_format(fmt, "Float, 2 decimals",        std::string("3.14159"), "%.2f", "3.14");
+	test_format(fmt, "Float, exponent",          std::string("3.14159"), "%e", "3.141590e+00");
+	test_format(fmt, "Hexadecimal",              std::string("255"), "%x", "ff");
+	test_format(fmt, "String, right aligned",    std::string("abc"), "%6s",  "   abc");
+	test_format(fmt, "String, left aligned",     std::string("abc"), "%-6s", "abc   ");
+
+	// Parsing: literals and variables
+	{
+		StringMapper p;
+		p.parse("");
+		DRAIN_TEST("Parse empty: no segments", expectEqual, p.size(), 0);
+		DRAIN_TEST("Parse empty: literal", expectTrue, p.isLiteral());
+
+		p.parse("Hello");
+		DRAIN_TEST("Parse literal: one segment", expectEqual, p.size(), 1);
+		DRAIN_TEST("Parse literal: literal", expectTrue, p.isLiteral());
+		DRAIN_TEST("Parse literal: not a variable", expectFalse, p.front().isVariable());
+
+		p.parse("Hello, ${e}!");
+		DRAIN_TEST("Parse mixed: three segments", expectEqual, p.size(), 3);
+		DRAIN_TEST("Parse mixed: not literal", expectFalse, p.isLiteral());
+		StringMapper::const_iterator it = p.begin();
+		DRAIN_TEST("Parse mixed: [0] is literal", expectFalse, it->isVariable());
+		DRAIN_CHECK(expectEqual, it->getStr(), "Hello, ");
+		++it;
+		DRAIN_TEST("Parse mixed: [1] is variable", expectTrue, it->isVariable());
+		DRAIN_CHECK(expectEqual, it->getStr(), "e");
+		DRAIN_CHECK(expectEqual, it->getFormat(), "");
+		++it;
+		DRAIN_CHECK(expectEqual, it->getStr(), "!");
+
+		p.parse("${a}${b}");
+		DRAIN_TEST("Parse adjacent variables", expectEqual, p.size(), 2);
+
+		// Parsing again replaces the earlier content
+		p.parse("x");
+		DRAIN_TEST("Parse again: old content cleared", expectEqual, p.size(), 1);
+
+		StringMapper constructed("Hello ${x}");
+		DRAIN_TEST("Constructor parses format", expectEqual, constructed.size(), 2);
+	}
+
+	// Parsing: variable formats
+	{
+		StringMapper p;
+		p.parse("${x|%4.2f}");
+		DRAIN_TEST("Format: variable", expectTrue, p.front().isVariable());
+		DRAIN_CHECK(expectEqual, p.front().getStr(), "x");
+		DRAIN_CHECK(expectEqual, p.front().getFormat(), "%4.2f");
+
+		p.parse("${x|}");
+		DRAIN_TEST("Empty format: still a variable", expectTrue, p.front().isVariable());
+		DRAIN_CHECK(expectEqual, p.front().getFormat(), "");
+
+		p.enableFormatting(false);
+		p.parse("${x|%4.2f}");
+		DRAIN_TEST("Formatting disabled: taken as literal", expectTrue, p.isLiteral());
+		DRAIN_CHECK(expectEqual, p.front().getStr(), "${x|%4.2f}");
+	}
+
+	// Parsing: valid characters of variable names
+	{
+		StringMapper p;
+		p.parse("${a-b}");
+		DRAIN_TEST("Default valid chars: hyphen rejected", expectTrue, p.isLiteral());
+
+		p.setValidChars("[a-z-]+");
+		p.parse("${a-b}");
+		DRAIN_TEST("Custom valid chars: hyphen accepted", expectFalse, p.isLiteral());
+		DRAIN_CHECK(expectEqual, p.front().getStr(), "a-b");
+	}
+
+	// Parsing: escaped characters
+	{
+		StringMapper p;
+		p.parse("a\\tb", false);
+		DRAIN_CHECK(expectEqual, p.front().getStr(), "a\\tb");
+		p.parse("a\\tb", true);
+		DRAIN_CHECK(expectEqual, p.front().getStr(), "a\tb");
+	}
+
+	// Output of the parsed mapper: variables are shown as ${name} or ${name|format}, so that it can be parsed again
+	{
+		StringMapper p;
+		p.parse("Hello, ${e} and ${pi|%.2f}!");
+		std::stringstream sstr;
+		sstr << p;
+		DRAIN_CHECK(expectEqual, sstr.str(), "Hello, ${e} and ${pi|%.2f}!");
+
+		StringMapper again;
+		again.parse(sstr.str());
+		std::stringstream sstr2;
+		sstr2 << again;
+		DRAIN_TEST("Output parses to the same", expectEqual, sstr2.str(), sstr.str());
+	}
+
+	// Shell shorthand $name (without braces) is not a variable
+	{
+		StringMapper p;
+		p.parse("$x and ${y}");
+		DRAIN_TEST("Dollar without braces: two segments", expectEqual, p.size(), 2);
+		DRAIN_CHECK(expectEqual, p.front().getStr(), "$x and ");
+		DRAIN_TEST("Dollar without braces: literal", expectFalse, p.front().isVariable());
+	}
+
+	// Expansion of variables: missing variables
+	{
+		StringMapper p;
+		p.parse("[${a}|${b}]");
+		str_map v;
+		v["a"] = "1";
+		DRAIN_CHECK(expectEqual, p.toStr(v, StringMapper::KEEP_MISSING_VARIABLE),   "[1|${b}]");
+		DRAIN_CHECK(expectEqual, p.toStr(v, StringMapper::REMOVE_MISSING_VARIABLE), "[1|]");
+		DRAIN_CHECK(expectEqual, p.toStr(v, 'X'), "[1|X]");
+
+		// A kept variable retains its format, so that it can be expanded later
+		StringMapper q;
+		q.parse("${a|%03d} ${b|%.1f}");
+		const std::string kept = q.toStr(v, StringMapper::KEEP_MISSING_VARIABLE);
+		DRAIN_TEST("Keep missing: format retained", expectEqual, kept, "001 ${b|%.1f}");
+
+		StringMapper later;
+		later.parse(kept);
+		v["b"] = "2.55";
+		DRAIN_TEST("Second pass formats the kept variable", expectEqual, later.toStr(v), "001 2.5");
+	}
+
+	// Expansion of variables: numeric values, with and without formatting
+	{
+		typedef std::map<std::string,double> num_map;
+		num_map v;
+		v["pi"] = 3.14159265358979;
+
+		StringMapper p;
+		p.parse("${pi} ${pi|%.3f} ${pi|%d} ${pi|:0:4}");
+		DRAIN_CHECK(expectEqual, p.toStr(v), "3.14159 3.142 3 3.14");
+	}
+
+	// Expansion in place: variables become literals, step by step
+	{
+		StringMapper p;
+		p.parse("A=${a}, B=${b}");
+		str_map v;
+
+		v["a"] = "1";
+		p.expand(v);
+		DRAIN_TEST("Expand partially: variables remain", expectFalse, p.isLiteral());
+		std::stringstream partial;
+		partial << p;
+		DRAIN_CHECK(expectEqual, partial.str(), "A=1, B=${b}");
+
+		v["b"] = "2";
+		p.expand(v);
+		DRAIN_TEST("Expand fully: literal", expectTrue, p.isLiteral());
+		std::stringstream full;
+		full << p;
+		DRAIN_CHECK(expectEqual, full.str(), "A=1, B=2");
+
+		StringMapper q;
+		q.parse("A=${a}, B=${zz}");
+		q.expand(v, VariableFormatter<std::string>(), StringMapper::REMOVE_MISSING_VARIABLE);
+		DRAIN_TEST("Expand removing missing: literal", expectTrue, q.isLiteral());
+		std::stringstream removed;
+		removed << q;
+		DRAIN_CHECK(expectEqual, removed.str(), "A=1, B=");
+	}
+
+	// Copying
+	{
+		StringMapper p;
+		p.parse("Hi ${name}!");
+		StringMapper c(p);
+		DRAIN_TEST("Copy: same segments", expectEqual, c.size(), p.size());
+		str_map v;
+		v["name"] = "you";
+		DRAIN_CHECK(expectEqual, c.toStr(v), "Hi you!");
+	}
+
 	// compare(mapper.toStr(m, StringMapper::KEEP_MISSING_VARIABLE), s);
 	// drain::VariableFormatter<float_map::mapped_type> formatter;
 	// m["sqrt2"]  = "1.41421356237309504880";

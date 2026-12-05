@@ -59,7 +59,7 @@ namespace drain {
  *  This base class supports following formatting:
  *
  *  # printf() style formatting, like "%08.2d"
- *  # bash substring style formatting, like ":2:3" (take 3 letters, starting from position 2)
+ *  # bash substring style formatting, like ":2:3" (take 3 letters, starting from position 2, counted from 0)
  *
  *  \tparam T - type of the variables.
  *
@@ -161,10 +161,12 @@ public:
 	/**
 	 *  Formatting options are defined by the first character
 	 *
-	 *  Colon ':' selects substring like in bash, with syntax :\c n[:\c startpos].
-	 *  Examples:
-	 *  - ':3' selects 3 first letters
-	 *  - ':4:2' selects 4 letters, starting from 2nd character
+	 *  Colon ':' selects substring like in bash, with syntax :\c startpos[:\c count] .
+	 *  Position is zero-based. Without count, the rest of the string is taken.
+	 *  Examples, given "abcdef":
+	 *  - ':2'   selects "cdef", ie. all the characters starting from the 3rd (position 2)
+	 *  - ':0:2' selects "ab", ie. 2 characters, starting from the 1st (position 0)
+	 *  - ':2:3' selects "cde", ie. 3 characters, starting from the 3rd (position 2)
 	 *
 	 *  Percentage '%' formats numbers as printf() function in C.
 	 *  Examples, given x = 1.4142135623
