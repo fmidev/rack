@@ -1,0 +1,113 @@
+/** 
+\page products-rainratepage Rain rate
+
+
+\tableofcontents
+
+\section rainrateproducts Rain rate
+
+\note The commands documented on this page are deprecated and should not be used at the moment. This page servers as a placeholder for future documentation.
+
+\subsection rainRate  Rainfall rate (mm/h)  (under construction)
+
+Currently, \b rack provides two operators for estimating instantaneous rainfall rate: an operator using single and another using 
+double polarization. The rate is estimated aloft, ie. on an elevation scan (by default the lowest one). 
+That is, there is currently no actual surface rainfall rate estimation. The computation uses the following formulae: 
+ 
+- \f$R(z) = \frac{1}{a}z^\frac{1}{b}\f$
+- \f$R(z_{h},z_{dr})  = 0.0122z_{h}^{0.820}z_{dr}^{-2.28}\f$
+- \f$R(K_{dp}) = 21.0K_{dp}^{0.720}\f$
+- \f$R(K_{dp},z_{dr}) = 29.7K_{dp}^{0.890}z_{dr}^{-0.927}\f$
+
+\~exec
+  make precip{ZZDR,KDP,KDPZDR,Zsnow,Zrain}.hlp
+  # ack --help formulae | fgrep Precip -i -A 1  > precip.inc 
+\~
+The parameters of these formulae can be changed with the respective commands: 
+\include precipZrain.hlp
+\include precipZsnow.hlp
+\include precipZZDR.hlp
+\include precipKDP.hlp
+\include precipKDPZDR.hlp
+
+These commands can be seen collectively also with \c --help \c formulae .
+
+The simpler command \c  --pRainRate uses \c --precipZrain and \c --precipZsnow .
+It assumes that a global freezing level is available in data as ODIM variable \c how:freeze [km].
+To override that, the user may apply \c --freezingLevel to set the height and thickness of the freezing level.    
+
+\~exec
+  INPUT=volume-wide-conv.h5 PROD=pRainRate QUANTITY=RATE ./make-image-product.sh #exec
+\~
+
+\include pRainRate.exm
+
+
+\image html  pRainRate-RATE-panel.png "Rain rate [mm/h] product and its quality field." 
+\image latex pRainRate-RATE-panel.png "Rain rate [mm/h] product and its quality field." width=0.5\textwidth
+
+\subsection RainRateDP Dual polarimetric rainfall rate (mm/h)
+
+Calculates the rain rate using four different functions that utilize dbz, zdr and kdp data. The optimal
+rain rate function is chosen for each radar data pixel using the given data threshold values. These thresholds are
+adjustable and their values can be given from the command line, for example:
+
+\code
+ rack volume.h5 --pRainRateDP '0.85:50.0:20.0:0.2:0.1' -o <rainRateDP.h5>
+\endcode
+where the values are:
+
+- 0.85 - rhohv meteorological target filter
+- 50.0 - dbz hail/ice
+- 20.0 - dbz heavy rain
+- 0.2 - kdp heavy rain
+- 0.1 - zdr threshold 
+
+The functions are:\n
+(1) \f$R={\frac{z}{a}}^\frac{1}{b}\f$\n
+(2) \f$R=0.0122z_{h}^{0.820}z_{dr}^{-2.28}\f$\n
+(3) \f$R=21.0K_{dp}^{0.720}\f$\n
+(4) \f$R=29.7K_{dp}^{0.890}z_{dr}^{-0.927}\f$\n
+
+The graph describes the rain rate calculation algorithm that mixes all the four methods. Dual pol. equations shouldn't be applied
+if the measurement is done closer than 10 km from the radar. In addition, the equations should only be used for liquid water. These
+factors have been taken into consideration in the implementation and Eq.1 is used when ever the other equations can't be applied.  
+\dot
+  digraph rainRateDP {
+
+	size="9,5";
+ 	rankdir=UD;
+ 	
+	node [shape=record, fontsize=10];
+    edge [color=black, fontsize=10];
+	
+	metfilter [label="rhohv greater than 0.85"];
+	nonmet [label="R=0"];
+	
+	hailice [label="dbz greater than 50"];
+	hailicezdr [label="zdr greater than 0.1"];
+	hailice3 [label="Eq. 3"];
+	hailice4 [label="Eq. 4"];
+	heavyrain [label="dbz greater than 20\nkdp greater than 0.2"];
+	heavyrainzdr [label="zdr 0.1"];
+	heavyrain2 [label="Eq. 2"];
+	heavyrain1 [label="Eq. 1"];
+	
+	metfilter -> nonmet [label="no"];
+	metfilter -> hailice [label="yes"];
+	hailice -> heavyrain [label="no"];
+	hailice -> hailicezdr [label="yes"];
+	hailicezdr -> hailice3 [label="no"];
+	hailicezdr -> hailice4 [label="yes"];
+	heavyrain -> heavyrainzdr [label="no"];
+	heavyrain -> hailicezdr [label="yes"];
+	heavyrainzdr -> heavyrain1 [label="no"];
+	heavyrainzdr -> heavyrain2 [label="yes"];
+}
+\enddot
+
+
+
+*/
+
+

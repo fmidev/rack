@@ -1,0 +1,196 @@
+/** 
+\page products-verticalpage Vertical products
+
+
+\tableofcontents
+
+Vertical products are \e intersections of a polar volume: they are computed along a vertical plane or as a profile through the sweeps.
+The product commands below are described in \ref productspage ; this page gives examples. 
+Python tools \c rack.vpr and \c rack.pseudorhi generate the command lines, run \b Rack and create illustrations 
+using \b gnuplot and SVG layout (\c --gLayout ). 
+
+\section verticalproducts Intersections
+
+
+\subsection verticalProfile  Vertical profile
+ 
+Vertical distribution of reflectivity can be computed with \c --pVerticalProfile . It takes several arguments:
+
+\include{doc} pVerticalProfile.hlp.md
+
+The default selector for this operator defines \c quantity=^DBZH$ but more quantities can be included with \c --select .
+The resulting product consists of one-dimensional arrays for height (\c HGHT ) and each input quantity stored in data groups, \c /dataset1/data\c N .
+In addition to the native output format (HDF5), the resulting product can be exported as an image (png) or text (mat format). The latter works only
+if \c azSlots=1 , for example: 
+
+\~conf{.sh}
+{
+  "workdir": "env/composite-fi",
+  "tests": {
+     "out/profile.mat": true
+  }
+}
+\~
+
+\code{.sh}
+rack data/202609261800_radar.polar.fikor.h5 \
+    --select quantity=DBZH,prf=SINGLE \
+    --pVerticalProfile range=15000:210000,height=0:11000,levels=110,azm=130:170 \
+    -o out/profile.mat
+\endcode
+
+The text file consists of a header line and the quantities in column layout. Height (\c HGHT ) is always the first quantity:
+
+\include profile-cut.mat
+
+The text format suits well to further illustrations with appropriate software. 
+The Python module \c rack.vpr generates the profile, calls \b gnuplot for the curve and combines it 
+with a radar image, in which the azimuthal sector of the profile is marked. 
+The following command computes the profile in the sector 130°–170°, the radar image being a Pseudo CAPPI at 500 m, 
+and aligns the plot on the right side of the radar image: 
+
+\~conf{.sh}
+{
+  "workdir": "env/composite-fi",
+  "tests": {
+     "out/my-vpr.svg": true,
+     "out/my-vpr.svg.png": true,
+     "out/my-vpr.mat": true
+  }
+}
+\~
+
+\code{.sh}
+python3 -m rack.vpr data/202609261800_radar.polar.fikor.h5 \
+    --svgAlign RIGHT \
+    --QUANTITY=DBZH --PRF=SINGLE \
+    --AZM 130,170 --RANGE=15000,210000 \
+    --PRODUCT pCappi,500 \
+    --OUTDIR $PWD/out --OUTFILE my-vpr.svg \
+    --exec
+\endcode
+
+\image html  my-vpr.svg.png "Vertical profile of reflectivity (right) in the sector marked in the radar image (left)." 
+\image latex my-vpr.svg.png "Vertical profile of reflectivity (right) in the sector marked in the radar image (left)." width=0.8\textwidth
+
+\note The output directory and input files are given as absolute paths (or relative to \c --OUTDIR ) because the 
+tool runs \b Rack in the output directory.
+
+Several quantities can be plotted in the same graph, with a desired axis range and image size. 
+Here, reflectivity (\c DBZH ) and total reflectivity (\c TH ) are shown with the correlation coefficient (\c RHOHV ) 
+as the background product. With \c --PRF=ANY both single and dual PRF sweeps are accepted. 
+
+\~conf{.sh}
+{
+  "workdir": "env/composite-fi",
+  "tests": {
+     "out/vpr-dualpol.svg": true,
+     "out/vpr-dualpol.svg.png": true
+  }
+}
+\~
+
+\code{.sh}
+python3 -m rack.vpr data/202609261800_radar.polar.fikor.h5 \
+    --svgAlign RIGHT \
+    --XRANGE=-5:15 --SIZE 600,800 \
+    --QUANTITY=DBZH:TH --PRF=ANY \
+    --AZM 130,170 --RANGE=15000,210000 \
+    --PRODUCT RHOHV \
+    --OUTDIR $PWD/out --OUTFILE vpr-dualpol.svg \
+    --exec
+\endcode
+
+\image html  vpr-dualpol.svg.png "Vertical profiles of DBZH and TH, with RHOHV in the radar image." 
+\image latex vpr-dualpol.svg.png "Vertical profiles of DBZH and TH, with RHOHV in the radar image." width=0.8\textwidth
+
+Option \c --svgAlign accepts values \c TOP , \c BOTTOM and \c RIGHT . Option \c --print displays the underlying \b Rack command line, and 
+\c --help lists all the options of the tool:
+
+\~conf{.sh}
+{
+  "tests": false
+}
+\~
+
+\code{.sh}
+python3 -m rack.vpr --help
+\endcode
+
+
+\subsection pseudoRhi Pseudo RHI 
+
+While a true Range-height indicator (RHI) is obtained by tilting 
+the radar antenna vertically, one may construct \e Pseudo RHI's
+by computing an intersection in a standard measurement volume consisting of 
+azimuthal sweeps. 
+
+\include{doc} pPseudoRhi.hlp.md
+
+Negative range values refer to the opposite direction (\c az_angle+180° ), so that the plane through the radar can be shown 
+on both sides of the radar site. Such a product is obtained and coloured as follows:
+
+\~conf{.sh}
+{
+  "workdir": "env/composite-fi",
+  "tests": {
+     "out/pseudo-rhi-direct.png": true
+  }
+}
+\~
+
+\code{.sh}
+rack data/202609261800_radar.polar.fikor.h5 \
+    --select quantity=DBZH,prf=SINGLE \
+    --pPseudoRhi az_angle=150,range=-150000:250000,height=0:12000,beamWidth=1 \
+    --paletteDefault \
+    -o out/pseudo-rhi-direct.png
+\endcode
+
+In the above, \c beamWidth is the virtual width of the radar beam, which determines how far from the beam centre the data is applied. 
+
+\b Experimental. Using Rack Python API, the respective command line can be generated with:
+
+\~conf{.py}
+{
+  "imports": ["rack.prog", "rack.core", "rack.cmdline"]
+}
+\~
+
+\code{.py}
+fmt = rack.cmdline.RackFormatter(params_format="'{params}'")
+rackProg = rack.prog.CommandSequence(programName='rack', quote="'")
+Rack = rack.core.Rack(rackProg)
+Rack.inputFile('volume.h5')
+Rack.pPseudoRhi(168, range=[-50000,250000], height=[0,15000])
+Rack.outputFile('pseudo-rhi.h5')
+print(rackProg.to_list(fmt))
+\endcode
+
+The Python module \c rack.pseudorhi generates the product, draws the grid and axes with \b gnuplot, and 
+combines the result with a radar image, where the azimuth of the intersection is marked with a line:
+
+\~conf{.sh}
+{
+  "workdir": "env/composite-fi",
+  "tests": {
+     "out/my-pseudo-rhi.svg": true,
+     "out/my-pseudo-rhi.svg.png": true
+  }
+}
+\~
+
+\code{.sh}
+python3 -m rack.pseudorhi data/202609261800_radar.polar.fikor.h5 \
+    --svgAlign LEFT \
+    --QUANTITY=DBZH --PRF=SINGLE \
+    --AZ_ANGLE 150 --RANGE=-150000,250000 --BEAM_WIDTH 1 \
+    --PRODUCT pCappi,500 \
+    --OUTDIR $PWD/out --OUTFILE my-pseudo-rhi.svg \
+    --exec
+\endcode
+
+\image html  my-pseudo-rhi.svg.png "A graphical interface using Rack for Pseudo-RHI computation: radar image (left) and the intersection (right)." 
+\image latex my-pseudo-rhi.svg.png "A graphical interface using Rack for Pseudo-RHI computation: radar image (left) and the intersection (right)." width=0.8\textwidth
+
+*/
