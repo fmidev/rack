@@ -833,9 +833,6 @@ def _validate_one(base: Path, rel_path: str, spec: Any) -> None:
         if on_fail == "error":
             raise AssertionError(message)
         elif on_fail == "warn":
-            logger.warning(f"Test failed (on_fail=warn): {message}")
-        else:
-            logger.info(f"Test failed (on_fail=ignore): {message}")
 
     produced = base / rel_path
     logger.info(f"{Emoji.MAGNIFIER.value} Testing {produced}"
