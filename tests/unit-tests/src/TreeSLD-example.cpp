@@ -121,7 +121,7 @@ void run_tests(){
 
 		// XML header of a document
 		const std::string doc = renderDoc(sld);
-		DRAIN_TEST("document: XML header", expectEqual, doc.substr(0, 6), "<?xml ");
+		DRAIN_TEST("document: XML header", expectEqual, doc.substr(0, 40), "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<");
 		DRAIN_TEST("document: XML version",  expectTrue, doc.find("version=\"1.0\"") != std::string::npos);
 		DRAIN_TEST("document: XML encoding", expectTrue, doc.find("encoding=\"UTF-8\"") != std::string::npos);
 		DRAIN_TEST("document: root after header", expectTrue, doc.find("?>\n<StyledLayerDescriptor") != std::string::npos);

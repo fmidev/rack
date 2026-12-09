@@ -356,7 +356,7 @@ public:
 	static // virtual
 	inline
 	std::ostream & docTypeToStream(std::ostream &ostr){
-		ostr << "<?xml ";
+		ostr << "<?xml"; // each attribute is written with a leading space
 		for (const auto & entry: xmldoc_attribs){
 			xmlAttribToStream(ostr, entry.first, entry.second);
 		}

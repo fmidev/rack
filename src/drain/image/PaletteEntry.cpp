@@ -301,7 +301,20 @@ std::ostream & drain::Sprinter::toStream(std::ostream & ostr, const drain::image
 		if (HIDDEN)
 			keys.push_back("hidden");
 
-		drain::Sprinter::mapToStream(ostr, entry.getParameters().getMap(), layout, keys);
+		// Print a copy with numeric values: colours read from a file are of type unsigned char,
+		// which would be written as characters.
+		drain::FlexVariableMap params;
+		params["label"] = entry.label;
+		std::vector<drain::image::PaletteEntry::value_t> color;
+		for (drain::image::PaletteEntry::value_t v: entry.color){
+			color.push_back(v);
+		}
+		params["color"]  = color;
+		params["code"]   = entry.code;
+		params["alpha"]  = entry.alpha;
+		params["hidden"] = entry.hidden;
+
+		drain::Sprinter::mapToStream(ostr, params.getMap(), layout, keys);
 	}
 	else {
 		// Plain (ordered) layout

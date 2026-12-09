@@ -102,7 +102,7 @@ NodeSLD::NodeSLD(const NodeSLD & node) : xml_node_t(){
 	XML::xmlAssignNode(*this, node); // good
 }
 
-/// Tell if this element should always have an explicit closing tag even when empty, like <STYLE></STYLE>
+/// Tell if this element is always written as a single (self-closing) tag, like <ColorMapEntry .../>
 
 bool NodeSLD::isSingular() const  {
 	// Consider "complement" approach, non-singular

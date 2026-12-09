@@ -135,7 +135,7 @@ protected:
 /// Container for color, transparency (alpha) and textual id and description. Does not contain intensity thresholds (intervals).
 /**
  *  The color is stored as 8 bit value [0.0 ,255.0].
- *  Alpha is stored (currenly) as a float: [0.0, 1.0].
+ *  Alpha is stored as a float in the same range [0.0, 255.0], with 255 (the default) meaning opaque.
  *
  *
  */

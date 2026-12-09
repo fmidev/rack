@@ -354,9 +354,11 @@ void run_tests_palette(){
 	{
 		Palette src = {
 			{"title", {{"Round trip"}} },
+			{"nodata", {"c-nodata", "nodata", {255.0, 255.0, 255.0}}},
 			{0.0,  {"c0", "zero",   {0.0, 0.0, 0.0}}},
 			{10.0, {"c1", "ten",    {100.0, 150.0, 200.0}, 0.75}},
 			{20.0, {"c2", "twenty", {255.0, 255.0, 255.0}, 255.0, true}},
+			{30.0, {"c3", "",       {1.0, 2.0, 3.0}}},
 		};
 
 		std::stringstream sstr;
@@ -366,7 +368,7 @@ void run_tests_palette(){
 		Palette dst;
 		dst.loadTXT(sstr);
 		DRAIN_TEST("TXT: title", expectEqual, dst.title, "Round trip");
-		DRAIN_TEST("TXT: size", expectEqual, (int)dst.size(), 3);
+		DRAIN_TEST("TXT: size", expectEqual, (int)dst.size(), 4);
 		DRAIN_TEST("TXT: code",  expectEqual, dst[10.0].code, "c1");
 		DRAIN_TEST("TXT: label", expectEqual, dst[10.0].label, "ten");
 		DRAIN_TEST("TXT: colour", expectEqual, (int)dst[10.0].color.get<double>(2), 200);
@@ -375,9 +377,17 @@ void run_tests_palette(){
 		DRAIN_TEST("TXT: hidden", expectTrue, dst[20.0].hidden);
 		DRAIN_TEST("TXT: hidden label has no extra space", expectEqual, dst[20.0].label, "twenty");
 		DRAIN_TEST("TXT: visible", expectFalse, dst[0.0].hidden);
+		// An empty label is written as "?" and read back as empty
+		DRAIN_TEST("TXT: empty label", expectEqual, dst[30.0].label, "");
+		DRAIN_TEST("TXT: empty label, code", expectEqual, dst[30.0].code, "c3");
+		// The code of a special entry is written, too. (The name of the entry is also its label in the file.)
+		DRAIN_TEST("TXT: special code", expectEqual, dst.specialCodes.at("nodata").code, "c-nodata");
+		DRAIN_TEST("TXT: special colour", expectEqual, (int)dst.specialCodes.at("nodata").color.get<double>(0), 255);
+		// Entries read from a file have unsigned char colours; they must be printed as numbers
+		DRAIN_TEST("TXT: C++ layout of a loaded entry", expectEqual, cpp(dst[10.0]),
+				"{{\"label\",\"ten\"},{\"color\",{100,150,200}},{\"code\",\"c1\"},{\"alpha\",0.75}}");
 
-		// Known limits of the format: an empty label is written as "?", and the codes of special entries are not written.
-		// (TODO?) - see the output of the included palette:
+		// The included palette has empty labels and special codes with codes:
 		std::stringstream sstr2;
 		palette.exportTXT(sstr2);
 		Palette dst2;
@@ -386,6 +396,8 @@ void run_tests_palette(){
 		DRAIN_TEST("TXT: included palette, special codes", expectEqual, (int)dst2.specialCodes.size(), 2);
 		DRAIN_TEST("TXT: included palette, code", expectEqual, dst2[16.0].code, "109,rain");
 		DRAIN_TEST("TXT: included palette, colour", expectEqual, (int)dst2[16.0].color.get<double>(1), 205);
+		DRAIN_TEST("TXT: included palette, empty label", expectEqual, dst2[-24.0].label, "");
+		DRAIN_TEST("TXT: included palette, special code", expectEqual, dst2.specialCodes.at("undetect").code, "101,undetect");
 	}
 
 	// JSON and format exports
@@ -443,7 +455,24 @@ void run_tests_palette(){
 		DRAIN_TEST("SLD: large threshold", expectTrue, s.find("label=\"big\" quantity=\"1000\"") != std::string::npos);
 		DRAIN_TEST("SLD: threshold beyond int range", expectTrue, s.find("label=\"huge\" quantity=\"3000000000\"") != std::string::npos);
 		DRAIN_TEST("SLD: hidden entry skipped", expectTrue, s.find("hidden") == std::string::npos);
-		DRAIN_TEST("SLD: special code first", expectEqual, s.substr(s.find('\n')+1, 20), "  <!-- /-->\n  <Color");
+		// A special code has no numeric quantity: its information is written as a comment, before the entries
+		const std::string special = "<!-- special code 'nodata': color=#ffffff, label='No data' /-->";
+		DRAIN_TEST("SLD: special code as a comment", expectTrue, s.find(special) != std::string::npos);
+		DRAIN_TEST("SLD: special code before the entries", expectTrue, s.find(special) < s.find("<ColorMapEntry"));
+
+		// XML special characters in the texts must be escaped; spaces are kept
+		Palette xmlPal = {
+			{"title",   {{"R&D <5 mm"}}},
+			{"comment", {{"A & B"}}},
+			{0.0,       {"c0", "zero", {0.0, 0.0, 0.0}}},
+		};
+		drain::image::TreeSLD xmlSld;
+		xmlPal.exportSLD(xmlSld);
+		const drain::image::TreeSLD & xmlStyle = xmlSld[SLD::NamedLayer][SLD::UserStyle];
+		DRAIN_TEST("SLD: layer name, escaped", expectEqual, xmlSld[SLD::NamedLayer][SLD::Name]->getText(), "R&#38;D &#60;5 mm");
+		DRAIN_TEST("SLD: style name, escaped", expectEqual, xmlStyle[SLD::Name]->getText(), "r&#38;d_&#60;5_mm");
+		DRAIN_TEST("SLD: title, escaped", expectEqual, xmlStyle[SLD::Title]->getText(), "R&#38;D &#60;5 mm");
+		DRAIN_TEST("SLD: abstract, escaped", expectEqual, xmlStyle[SLD::Abstract]->getText(), "A &#38; B");
 	}
 
 	// SVG legend: thresholds are written as text, next to the colour boxes

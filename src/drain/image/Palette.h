@@ -75,12 +75,15 @@ public:
 	 *
 	 *  Argument \c code is matched against palette entries with tests in the following order:
 	 *
-	 *  # exact string match (if \c lenient=true , testing stops here )
+	 *  # exact string match (if \c lenient=false , testing stops here )
 	 *  # \c palette.code starts   with \c code
 	 *  # \c palette.code end      with \c code
 	 *  # \c palette.code contains with \c code
 	 *
-	 *  If a matching code is not found, std::runtime_exeption is thrown.
+	 *  If a matching code is not found, std::runtime_exeption is thrown if \c lenient=false .
+	 *  If \c lenient=true , a reference to a dummy (empty) entry with key 0.0 is returned instead of throwing, as
+	 *  several applications handle optional codes this way; the caller cannot tell it from a true match
+	 *  other than by checking that the code of the returned entry is empty.
 	 *
 	 * \param code
 	 * \param lenient - if false, only exact string match tested, else substring match accepted

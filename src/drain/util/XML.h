@@ -166,6 +166,10 @@ public:
 	/// Characters to avoid in XML free text: <, >, {, },
 	static
 	const std::map<char,std::string> & getCTextConversionMap();
+
+	/// The characters that must be escaped in XML text: &, <, >
+	static
+	const std::map<char,std::string> & getXmlEscapeMap();
 	/// User may optionally filter attributes and CTEST with this using StringTools::replace(XML::encodingMap);
 
 
@@ -420,6 +424,17 @@ public:
 		StringTools::replace(StringBuilder<>(args...).str(), getCTextConversionMap(), dst); // str() to avoid infinite loop
 		setText(dst);
 		//setText(StringTools::replace(m, StringBuilder<>(args...).str(), ctext)); // str() to avoid infinite loop
+	}
+
+	/// Sets text, escaping only what XML requires: &, < and >. Unlike setTextSafe(), spaces are kept as they are.
+	/**
+	 *  The text must be given as plain text: entities already in it (like "&amp;") get encoded, too.
+	 */
+	template <class ...T>
+	void setTextEscaped(const T & ...args) {
+		std::string dst;
+		StringTools::replace(StringBuilder<>(args...).str(), getXmlEscapeMap(), dst);
+		setText(dst);
 	}
 
 	/// Sets text surrounded by C language comment marks.

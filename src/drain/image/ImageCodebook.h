@@ -224,7 +224,7 @@ typename ImageCodeMap<T>::lookup_t & ImageCodeMap<T>::createLookUp(const std::ty
 			if (indexLower < index){
 				mout.debug("adding index range [", indexLower, '-', index, "[ -> (", itLower->first, ") => {", itLower->second, '}');
 			}
-			else {
+			else if (it != this->begin()){ // the first entry maps to index 0, as expected
 				mout.note("accuracy loss: skipped entry [" , index , "] => ", it->first );
 			}
 

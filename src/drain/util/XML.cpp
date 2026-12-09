@@ -138,6 +138,18 @@ const std::map<char,std::string> & XML::getAttributeConversionMap(){
 
 }
 
+const std::map<char,std::string> & XML::getXmlEscapeMap(){
+
+	static
+	const std::map<char,std::string> m = {
+			{entity_t::AMPERSAND, "&#38;"},
+			{entity_t::LESS_THAN, "&#60;"},
+			{entity_t::GREATER_THAN, "&#62;"},
+	};
+	return m;
+
+}
+
 const std::map<char,std::string> & XML::getCTextConversionMap(){
 
 	static

@@ -158,7 +158,7 @@ public:
 	virtual
 	void setAttribute(const std::string & key, const char *value) override;
 
-	/// Tell if this element should always have an explicit closing tag even when empty, like `<STYLE></STYLE>`
+	/// Tell if this element is always written as a single (self-closing) tag, like <ColorMapEntry color="#ff0000" quantity="10"/>
 	virtual
 	bool isSingular() const override final;
 

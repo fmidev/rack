@@ -614,6 +614,9 @@ void Palette::loadTXT(std::istream & ifstr){
 				entry.label = label;
 			}
 			entry.code = labelPrev;
+			if (entry.label == "?"){
+				entry.label.clear(); // exportTXT marks an empty label with '?'
+			}
 
 			label.clear();
 			labelPrev.clear();
@@ -922,6 +925,9 @@ void Palette::exportTXT(std::ostream & ostr, char separator, char separator2) co
 			// ostr << it->second << '\n';
 
 			// ostr << '#' << entry.second.label << '\n';
+			if (!entry.second.code.empty()){
+				ostr << '#' << ' ' << entry.second.code << '\n';
+			}
 			ostr << '#' << entry.first << '\n';
 			ostr << "@ ";
 			entry.second.toStream(ostr, separator); // , separator2);
@@ -1333,7 +1339,7 @@ void Palette::exportSLD(TreeSLD & sld) const {
 	TreeSLD & namedLayer = sld[SLD::NamedLayer](SLD::NamedLayer);
 
 	TreeSLD & layerName = namedLayer[SLD::Name](SLD::Name);
-	layerName->setTextSafe(title);
+	layerName->setTextEscaped(title); // not setTextSafe(): spaces must not become non-breaking spaces
 	//layerName->ctext = title;
 
 	TreeSLD & comment = namedLayer[SLD::COMMENT](SLD::COMMENT);
@@ -1342,23 +1348,21 @@ void Palette::exportSLD(TreeSLD & sld) const {
 	TreeSLD & userStyle = namedLayer[SLD::UserStyle](SLD::UserStyle);
 
 	TreeSLD & name = userStyle[SLD::Name](SLD::Name);
-	name->ctext = title;
-	// StringTools::replace({{" ", "_"}, {"-", "_"}}, name->ctext);
-	// const std::map<char,std::string> conv = {{' ', "_"}, {'-', "_"}};
-	// StringTools::replace(name->ctext, {{" ", "_"}, {"-", "_"}}, name->ctext);
-	StringTools::replace(name->ctext, {{' ', '_'}, {'-', '_'}}, name->ctext);
-	StringTools::lowerCase(name->ctext);
+	std::string styleName(title);
+	StringTools::replace(styleName, {{' ', '_'}, {'-', '_'}}, styleName);
+	StringTools::lowerCase(styleName);
+	name->setTextEscaped(styleName);
 
 	TreeSLD & title = userStyle[SLD::Title](SLD::Title);
-	title = this->title;
+	title->setTextEscaped(this->title);
 
 	TreeSLD & abstract = userStyle[SLD::Abstract](SLD::Abstract);
 	if (!this->comment.empty()){
 		mout.special("Inserting comment: ", this->comment);
-		abstract = this->comment;
+		abstract->setTextEscaped(this->comment);
 	}
 	else {
-		abstract = this->title;
+		abstract->setTextEscaped(this->title);
 	}
 
 	TreeSLD & featureTypeStyle = userStyle[SLD::FeatureTypeStyle](SLD::FeatureTypeStyle);
@@ -1476,8 +1480,14 @@ void Palette::exportSLD(TreeSLD & sld) const {
 
 			}
 			else {
-				colorMapEntry->set("quantity", "??");
-				colorMapEntry->setType(XML::COMMENT);
+				// A special code has no numeric quantity: keep its information as a comment.
+				// (Copy first: setComment() clears the node, including the colour text.)
+				const std::string hex  = colorMapEntry->ctext;
+				std::string label = entry.label;
+				for (size_t i = label.find("--"); i != std::string::npos; i = label.find("--", i)){
+					label.replace(i, 2, "- -"); // "--" is not allowed inside XML comments
+				}
+				colorMapEntry->setComment("special code '", itSpecial->first, "': color=", hex, ", label='", label, "'");
 			}
 
 		}

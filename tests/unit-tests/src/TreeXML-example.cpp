@@ -154,6 +154,13 @@ void run_tests(){
 		DRAIN_TEST("setTextSafe: text is plain, entities in it are encoded", expectEqual, safe->ctext, "&#38;amp;");
 		safe->setTextSafe("plain", 12, 'x');
 		DRAIN_TEST("setTextSafe: variadic", expectEqual, safe->ctext, "plain12x");
+
+		// setTextEscaped encodes only what XML requires: '&', '<', '>' ; spaces are kept
+		drain::TreeXML escaped;
+		escaped->setTextEscaped("a<b>&c d");
+		DRAIN_TEST("setTextEscaped: entities, spaces kept", expectEqual, escaped->ctext, "a&#60;b&#62;&#38;c d");
+		escaped->setTextEscaped("plain", 12, 'x');
+		DRAIN_TEST("setTextEscaped: variadic", expectEqual, escaped->ctext, "plain12x");
 	}
 
 	// Identifiers
