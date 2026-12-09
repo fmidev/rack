@@ -148,12 +148,10 @@ FILE=volume.h5 PROD=pConv,25,3,2,20 QUANTITY=PROB ./make-image-product.sh #exec
 (Under constr.)
 
 
+\section otherproducts Other meteorological single-radar products
 
-
-\section otherproducts Other single-radar products
-
-* \ref products-verticalpage (under construction)
-* \ref products-rainratepage (under construction)
+- \subpage products-verticalpage (under construction)
+- \subpage products-rainratepage (under construction)
 
 \section nonmetproducts Other useful products
 
