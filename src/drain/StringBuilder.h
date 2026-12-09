@@ -82,9 +82,18 @@ public:
 		return *this;
 	}
 
+	/// Appends the arguments, separated by SEP. Also the first argument is separated from the existing content.
+	/**
+	 *  FIXED: Earlier, the separator was not inserted between the existing content and the first appended argument,
+	 *  because the internal stream is restarted at each call: create("p","q"), add("r") gave "p|qr", now "p|q|r".
+	 *  (Separator is still omitted if the existing content is empty or there is nothing to add.)
+	 */
 	template<typename ... TT>
 	StringBuilder & add(const TT &... args){
 		streamBuilder.create(args...);
+		if (SEP && !this->empty() && (streamBuilder.tellp() > 0)){
+			this->push_back(SEP);
+		}
 		//std::cerr << "Test " << streamBuilder.str() << '\n';
 		std::stringbuf *buf = streamBuilder.rdbuf();
 		if (buf->in_avail() > 0){ // IMPORTANT! Otherwise corrupts (swallows) output stream

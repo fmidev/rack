@@ -35,7 +35,11 @@ The compiled binaries are in directory `bin/`.
 | `JSONtree-example`     | `drain::JSONtree`        | JSON tree parsing and manipulation             |
 | `Proj6-example`        | `drain::Proj6`           | Map projections (PROJ library)                 |
 | `RegExp-example`       | `drain::RegExp`          | Regular expressions                            |
+| `Sprinter-example`     | `drain::Sprinter`        | Printing objects and containers with layouts   |
+| `StringBuilder-example` | `drain::StringBuilder`  | Concatenating arguments with a separator       |
 | `StringMapper-example` | `drain::StringMapper`    | String template / variable substitution        |
+| `StringTools-example`  | `drain::StringTools`     | Split, trim and replace                        |
+| `StringWrapper-example` | `drain::StringWrapper`  | Strings that accept enum values                |
 | `TextStyle-example`    | `drain::TextStyle`       | Text colours and styles (VT100)                |
 | `TreeHTML-example`     | `drain::TreeHTML`        | HTML element tree                              |
 | `TreeSLD-example`      | `drain::image::TreeSLD`  | Styled Layer Descriptor (GeoServer) tree       |
