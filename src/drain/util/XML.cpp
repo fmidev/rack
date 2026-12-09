@@ -142,10 +142,10 @@ const std::map<char,std::string> & XML::getCTextConversionMap(){
 
 	static
 	const std::map<char,std::string> m = {
+			{entity_t::AMPERSAND, "&#38;"}, // a bare '&' would make the XML invalid; converted in one pass, so no double encoding
 			{entity_t::LESS_THAN, "&#60;"},
 			{entity_t::GREATER_THAN, "&#62;"},
 			{entity_t::NONBREAKABLE_SPACE, "&#160;"}, // &nbsp;",
-			//entity_t::AMPERSAND, "&amp;",
 	};
 	return m;
 

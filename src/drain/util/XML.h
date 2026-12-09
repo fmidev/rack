@@ -405,9 +405,12 @@ public:
 	/**
 	 *  At least these characters become encoded:
 	 *
+	 *  - entity_t::AMPERSAND
 	 *  - entity_t::LESS_THAN
 	 *  - entity_t::GREATER_THAN
-	 *  - entity_t::NONBREAKABLE_SPACE
+	 *  - entity_t::NONBREAKABLE_SPACE (ie. every space ' ')
+	 *
+	 *  The text must be given as plain text: entities already in it (like "&amp;") get encoded, too.
 	 *
 	 *  Future implementation may add more.
 	 */

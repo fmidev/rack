@@ -143,6 +143,17 @@ void run_tests(){
 		drain::TreeXML multi;
 		multi->setText("a", 1, 'b');
 		DRAIN_TEST("variadic setText", expectEqual, multi->ctext, "a1b");
+
+		// setTextSafe encodes '&', '<', '>' and spaces; encoding is done in one pass (no double encoding)
+		drain::TreeXML safe;
+		safe->setTextSafe("a<b>&c d");
+		DRAIN_TEST("setTextSafe: entities", expectEqual, safe->ctext, "a&#60;b&#62;&#38;c&#160;d");
+		safe->setTextSafe("R&D");
+		DRAIN_TEST("setTextSafe: ampersand", expectEqual, safe->ctext, "R&#38;D");
+		safe->setTextSafe("&amp;");
+		DRAIN_TEST("setTextSafe: text is plain, entities in it are encoded", expectEqual, safe->ctext, "&#38;amp;");
+		safe->setTextSafe("plain", 12, 'x');
+		DRAIN_TEST("setTextSafe: variadic", expectEqual, safe->ctext, "plain12x");
 	}
 
 	// Identifiers

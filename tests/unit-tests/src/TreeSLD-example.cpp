@@ -134,10 +134,9 @@ void run_tests(){
 		DRAIN_TEST("text element", expectEqual, render(name), "<Name>my_style</Name>\n");
 
 		TreeSLD title(SLD::Title);
-		// setTextSafe() encodes '<', '>' and spaces (as non-breaking spaces).
-		// Note: '&' is not encoded (see XML::getCTextConversionMap()), so it must not appear in the text.
-		title->setTextSafe("Rain snow<5");
-		DRAIN_TEST("text element: setTextSafe", expectEqual, render(title), "<Title>Rain&#160;snow&#60;5</Title>\n");
+		// setTextSafe() encodes '&', '<', '>' and spaces (as non-breaking spaces).
+		title->setTextSafe("Rain & snow<5");
+		DRAIN_TEST("text element: setTextSafe", expectEqual, render(title), "<Title>Rain&#160;&#38;&#160;snow&#60;5</Title>\n");
 
 		TreeSLD comment(SLD::COMMENT);
 		comment = "Remark";
