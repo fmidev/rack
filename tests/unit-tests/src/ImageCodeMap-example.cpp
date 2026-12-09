@@ -414,6 +414,7 @@ void run_tests_palette(){
 			{12.5,      {"c2", "half",    {40.0, 50.0, 60.0}}},
 			{123.456,   {"c3", "hidden",  {70.0, 80.0, 90.0}, 255.0, true}},
 			{1000.0,    {"c4", "big",     {255.0, 0.0, 0.0}}},
+			{3e9,       {"c5", "huge",    {1.0, 2.0, 3.0}}},
 		};
 
 		drain::image::TreeSLD sld;
@@ -428,8 +429,8 @@ void run_tests_palette(){
 
 		const drain::image::TreeSLD & colorMap = style[SLD::FeatureTypeStyle][SLD::Rule][SLD::RasterSymbolizer][SLD::ColorMap];
 		DRAIN_TEST("SLD: color map type", expectEqual, colorMap->getAttribute("type", std::string()), "intervals");
-		// A special code (nodata) becomes a comment, a hidden entry is skipped: 1 + 4 elements
-		DRAIN_TEST("SLD: color map elements", expectEqual, (int)colorMap.getChildren().size(), 5);
+		// A special code (nodata) becomes a comment, a hidden entry is skipped: 1 + 5 elements
+		DRAIN_TEST("SLD: color map elements", expectEqual, (int)colorMap.getChildren().size(), 6);
 
 		std::stringstream sstr;
 		drain::image::NodeSLD::toStream(sstr, colorMap);
@@ -440,8 +441,40 @@ void run_tests_palette(){
 		// Regression: thresholds were written with two significant digits (12.5 -> "12")
 		DRAIN_TEST("SLD: fractional threshold", expectTrue, s.find("label=\"half\" quantity=\"12.5\"") != std::string::npos);
 		DRAIN_TEST("SLD: large threshold", expectTrue, s.find("label=\"big\" quantity=\"1000\"") != std::string::npos);
+		DRAIN_TEST("SLD: threshold beyond int range", expectTrue, s.find("label=\"huge\" quantity=\"3000000000\"") != std::string::npos);
 		DRAIN_TEST("SLD: hidden entry skipped", expectTrue, s.find("hidden") == std::string::npos);
 		DRAIN_TEST("SLD: special code first", expectEqual, s.substr(s.find('\n')+1, 20), "  <!-- /-->\n  <Color");
+	}
+
+	// SVG legend: thresholds are written as text, next to the colour boxes
+	{
+		Palette pal = {
+			{"title",   {{"Legend"}}},
+			{"nodata",  {"nodata", "No data", {255.0, 255.0, 255.0}}},
+			{0.0,       {"c0", "zero",    {0.0, 0.0, 0.0}}},
+			{0.25,      {"c1", "quarter", {10.0, 20.0, 30.0}}},
+			{12.5,      {"c2", "half",    {40.0, 50.0, 60.0}}},
+			{123.456,   {"c3", "hidden",  {70.0, 80.0, 90.0}, 255.0, true}},
+			{1234.5,    {"c4", "big",     {255.0, 0.0, 0.0}}},
+			{3e9,       {"c5", "huge",    {1.0, 2.0, 3.0}}},
+		};
+
+		drain::image::TreeSVG svg;
+		pal.exportSVGLegend(svg);
+		std::stringstream sstr;
+		drain::image::NodeSVG::toStream(sstr, svg);
+		const std::string s = sstr.str();
+
+		DRAIN_TEST("SVG legend: title", expectTrue, s.find(">Legend</text>") != std::string::npos);
+		DRAIN_TEST("SVG legend: label", expectTrue, s.find(">quarter</text>") != std::string::npos);
+		DRAIN_TEST("SVG legend: integer threshold", expectTrue, s.find(">0</text>") != std::string::npos);
+		DRAIN_TEST("SVG legend: fraction", expectTrue, s.find(">0.25</text>") != std::string::npos);
+		// Regression: two significant digits were used (12.5 -> "12", 1234.5 -> "1.2e+03")
+		DRAIN_TEST("SVG legend: fractional threshold", expectTrue, s.find(">12.5</text>") != std::string::npos);
+		DRAIN_TEST("SVG legend: large fractional threshold", expectTrue, s.find(">1234.5</text>") != std::string::npos);
+		// Regression: thresholds were cast to int (3e9 -> -2147483648)
+		DRAIN_TEST("SVG legend: threshold beyond int range", expectTrue, s.find(">3000000000</text>") != std::string::npos);
+		DRAIN_TEST("SVG legend: hidden entry skipped", expectTrue, s.find(">hidden</text>") == std::string::npos);
 	}
 
 	// Palettes by name, with aliases

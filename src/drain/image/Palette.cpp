@@ -30,6 +30,8 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 */
 
 #include <sstream>
+#include <iomanip>
+#include <cmath>
 #include <list>
 #include <map>
 
@@ -47,6 +49,23 @@ namespace image
 {
 
 const SprinterLayout Palette::cppLayout2("{,}", "{,}", "{,}", "\"\"", "");
+
+/// Writes a threshold as text: integers without decimals, other values with up to 8 significant digits.
+/**
+ *  (Formerly 2 significant digits were used, which wrote 12.5 as "12" and 1234.5 as "1.2e+03",
+ *  and large integers were cast to int.)
+ */
+static
+std::string thresholdToString(double value){
+	std::stringstream sstr;
+	if ((::round(value) == value) && (::fabs(value) < 1e15)){
+		sstr << static_cast<long long>(value);
+	}
+	else {
+		sstr << std::setprecision(8) << value;
+	}
+	return sstr.str();
+}
 
 /// Colorizes an image of 1 channel to an image of N channels by using a palette image as a lookup table. 
 /*! Treats an RGB truecolor image of N pixels as as a palette of N colors.
@@ -1149,8 +1168,6 @@ void Palette::exportSVGLegend(TreeSVG & svg, bool up) const {
 	int y;
 	std::stringstream name;
 	std::stringstream style;
-	std::stringstream threshold;
-	size_t precision = 2; // for threshold
 	// const auto default_precision{std::cout.precision()};
 
 	/*
@@ -1223,21 +1240,13 @@ void Palette::exportSVGLegend(TreeSVG & svg, bool up) const {
 			rect->setStyle(style.str());
 
 			if (!special){
-				threshold.str(" ");
-				// if (INTEGER)
-				if (::round(it->first) == it->first){
-					threshold << static_cast<int>(it->first);
-					// threshold << it->first;
-				}
-				else {
-					threshold << std::setprecision(precision) << it->first;
-				}
+				const std::string thresholdStr = thresholdToString(it->first);
 
-				// t->ctext += threshold.str();
-				t.addChild() = threshold.str()+'|';
-				// t->setText(threshold.str());
+				// t->ctext += thresholdStr;
+				t.addChild() = thresholdStr + '|';
+				// t->setText(thresholdStr);
 				TreeSVG & thr = child["th"](svg::TEXT);
-				thr = threshold.str();
+				thr = thresholdStr;
 				thr->set("text-anchor", "end");
 				thr->set("x", lineheight*1.5);
 				thr->set("y", y + lineheight-1);
@@ -1362,8 +1371,6 @@ void Palette::exportSLD(TreeSLD & sld) const {
 	// int y;
 	std::stringstream key;
 	std::stringstream style;
-	std::stringstream threshold;
-	size_t precision = 8; // significant digits of non-integer thresholds (2 would write 12.5 as "12")
 	// const auto default_precision{std::cout.precision()};
 
 	/// If the quantity is an integer, do not apply decimal notation.
@@ -1465,16 +1472,7 @@ void Palette::exportSLD(TreeSLD & sld) const {
 			 */
 
 			if (!special){
-				threshold.str(" ");
-				// TODO: integers
-				//if (INTEGER)
-				if (::round(it->first) == it->first){
-					threshold << static_cast<int>(it->first);
-				}
-				else {
-					threshold << std::setprecision(precision) << it->first;
-				}
-				colorMapEntry->set("quantity", threshold.str());
+				colorMapEntry->set("quantity", thresholdToString(it->first));
 
 			}
 			else {
