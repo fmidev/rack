@@ -63,9 +63,9 @@ VerticalProfileOp::VerticalProfileOp(double minRange, double range, double minHe
 	if (maxHeight < 300){
 		drain::Logger mout(__FILE__, __FUNCTION__);
 		mout.revised("Unit change: from km to m");
+		mout.suspicious("Multiplying by 1000:");
 		minHeight *= 1000.0;
 		maxHeight *= 1000.0;
-		mout.suspicious("Multiplying by 1000:");
 	}
 
 	odim.altitudeRange.set(minHeight, maxHeight);

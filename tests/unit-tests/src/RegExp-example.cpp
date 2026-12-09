@@ -216,18 +216,25 @@ int main(int argc, char **argv){
 	RegExp alphaCheck("[[:alpha:]]"); //  alphaCheck("[a-zA-Z]");
 	RegExp nonAlphaCheck("[^[:alnum:]]"); //
 
+	Logger mout(__FILE__);
+	drain::getLog().setVerbosity(LOG_INFO);
+
+
 	RegExp userExp;
 	try {
 		userExp.setExpression(argv[1]);
 	}
 	catch (const exception &e) {
-		std::cerr << e.what() << endl;
-		std::cerr << "Syntax error in RegExp:" << argv[1] << std::endl;
+		mout.warn(e.what());
+		// std::cerr << e.what() << endl;
+		// std::cerr << "Syntax error in RegExp:" << argv[1] << std::endl;
+		mout.error("Syntax error in RegExp:", argv[1]);
 		return 1;
 	}
 
 	if (argc == 2){
-		std::cout << "RegExp OK, '" << userExp << "'\n"; // requires TypeName<RegExp>
+		mout.accept(DRAIN_LOG(userExp));
+		// std::cout << "RegExp OK, '" << userExp << "'\n"; // requires TypeName<RegExp>
 		return 0;
 	}
 
@@ -236,21 +243,28 @@ int main(int argc, char **argv){
 
 
 	if (numberCheck.test(s)){
-		std::cout << "- contains digits\n";
+		mout.test("contains digits?");
+		// std::cout << "- contains digits\n";
 		numberCheck.replace(s, "*", result);
-		std::cout << "  --> replace digits:\n\t" << result << '\n';
+		mout.ok("replaced digits: ", result);
+		// std::cout << "  --> replace digits:\n\t" << result << '\n';
 	}
 
-	if (alphaCheck.test(s))
-		std::cout << "- contains alphabets\n";
+	if (alphaCheck.test(s)){
+		mout.ok("contains alphabets");
+	}
+	//	std::cout << "- contains alphabets\n";
 
-	if (nonAlphaCheck.test(s))
-		std::cout << "- contains non-alphanumeric chars\n";
+	if (nonAlphaCheck.test(s)){
+		mout.ok("contains non-alphanumeric chars");
+	}
 
-	std::cout << "Testing string '" << s << "' with RegExp='" << userExp << "'\n";
+	mout.note("Testing string '", s, "' with ", DRAIN_LOG(userExp),  "\n");
+	// std::cout << "Testing string '" << s << "' with RegExp='" << userExp << "'\n";
 	if (userExp.execute(s) != REG_NOMATCH){
 
-		std::cerr << "ACCEPTED\n";
+		mout.accept(s);
+		// std::cerr << "ACCEPTED\n";
 		cerr << '\t' << 0 << " ==\t " << userExp.result[0] << '\n';
 		for (std::size_t j = 1; j < userExp.result.size(); ++j) {
 			cerr << '\t' << j << "  = \t'" << userExp.result[j] << "'\n";
@@ -267,8 +281,9 @@ int main(int argc, char **argv){
 		}
 
 	}
-	else
-		std::cerr << "REJECTED\n";
+	else {
+		mout.reject(s);
+	}
 
 	std::cout << '\n';
 

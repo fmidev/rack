@@ -52,11 +52,11 @@ and aligns the plot on the right side of the radar image:
 \~conf{.sh}
 {
   "workdir": "env/composite-fi",
-  "append_args":"--SIZE 250,400",
+  "append_args":"--SIZE 350,500",
   "tests": {
-     "out/my-vpr.svg": true,
-     "out/my-vpr.svg.png": true,
-     "out/my-vpr.mat": true
+     "out/cappi-vpr.svg": true,
+     "out/cappi-vpr.svg.png": true,
+     "out/cappi-vpr.mat": true
   }
 }
 \~
@@ -67,12 +67,12 @@ python3 -m rack.vpr data/202609261800_radar.polar.fikor.h5 \
     --QUANTITY=DBZH --PRF=SINGLE \
     --AZM 130,170 --RANGE=15000,210000 \
     --PRODUCT pCappi,500 \
-    --OUTDIR $PWD/out --OUTFILE my-vpr.svg \
+    --OUTDIR $PWD/out --OUTFILE cappi-vpr.svg \
     --exec
 \endcode
 
-\image html  my-vpr.svg.png "Vertical profile of reflectivity (right) in the sector marked in the radar image (left)." 
-\image latex my-vpr.svg.png "Vertical profile of reflectivity (right) in the sector marked in the radar image (left)." width=0.8\textwidth
+\image html  cappi-vpr.svg.png "Vertical profile of reflectivity (right) in the sector marked in the radar image (left)." 
+\image latex cappi-vpr.svg.png "Vertical profile of reflectivity (right) in the sector marked in the radar image (left)." width=0.8\textwidth
 
 \note The output directory and input files are given as absolute paths (or relative to \c --OUTDIR ) because the 
 tool runs \b Rack in the output directory.
@@ -84,6 +84,7 @@ as the background product. With \c --PRF=ANY both single and dual PRF sweeps are
 \~conf{.sh}
 {
   "workdir": "env/composite-fi",
+  "append_args":"--SIZE 350,500",
   "tests": {
      "out/vpr-dualpol.svg": true,
      "out/vpr-dualpol.svg.png": true
@@ -174,10 +175,10 @@ combines the result with a radar image, where the azimuth of the intersection is
 \~conf{.sh}
 {
   "workdir": "env/composite-fi",
-  "append_args": "--SIZE 600,400",
+  "append_args": "--SIZE 640,400",
   "tests": {
-     "out/my-pseudo-rhi.svg": true,
-     "out/my-pseudo-rhi.svg.png": true
+     "out/cappi-pseudo-rhi.svg": true,
+     "out/cappi-pseudo-rhi.svg.png": true
   }
 }
 \~
@@ -188,11 +189,11 @@ python3 -m rack.pseudorhi data/202609261800_radar.polar.fikor.h5 \
     --QUANTITY=DBZH --PRF=SINGLE \
     --AZ_ANGLE 150 --RANGE=-150000,250000 --BEAM_WIDTH 1 \
     --PRODUCT pCappi,500 \
-    --OUTDIR $PWD/out --OUTFILE my-pseudo-rhi.svg \
+    --OUTDIR $PWD/out --OUTFILE cappi-pseudo-rhi.svg \
     --exec
 \endcode
 
-\image html  my-pseudo-rhi.svg.png "A graphical interface using Rack for Pseudo-RHI computation: radar image (left) and the intersection (right)." 
-\image latex my-pseudo-rhi.svg.png "A graphical interface using Rack for Pseudo-RHI computation: radar image (left) and the intersection (right)." width=0.8\textwidth
+\image html  cappi-pseudo-rhi.svg.png "A graphical interface using Rack for Pseudo-RHI computation: radar image (left) and the intersection (right)." 
+\image latex cappi-pseudo-rhi.svg.png "A graphical interface using Rack for Pseudo-RHI computation: radar image (left) and the intersection (right)." width=0.8\textwidth
 
 */

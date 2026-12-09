@@ -1810,6 +1810,8 @@ public:
 			mout.debug("Single command: iterate parameters");
 		}
 
+		// bool COMMAS_TO_SEMICOLON = false;
+
 
 		if (!ctx.formatStr.empty()){
 			rowFormatter.parse(ctx.formatStr, true);
@@ -1821,6 +1823,7 @@ public:
 			mout.debug("format: ", drain::sprinter(rowFormatter));
 		}
 		else {  // ${default} | \c removed from ${unit}
+
 			rowFormatter.parse("|\\c ${param} | ${value} | ${unit} |", true);
 			//mout.debug("format: ", drain::sprinter(rowFormatter));
 			mout.debug(DRAIN_LOG(rowFormatter));
@@ -1862,6 +1865,8 @@ public:
 			}
 			else {
 
+				const char SEPARATOR = entry.second["separator"].data;
+
 				for (const auto & param: entry.second["params"]){
 					env.clear();
 					env["param"] = param.first;
@@ -1870,11 +1875,18 @@ public:
 						if (entry.first != "type"){
 							std::string s; //  = param.second.data.toStr();
 							drain::StringTools::replace(entry.second.data.toStr(), '|', '/', s);
+							if (SEPARATOR == ','){
+								drain::StringTools::replace(s, ',', ':', s);
+							}
 							env[entry.first] = s;
 						}
 					}
 					// drain::Sprinter::toStream(ostr, env, drain::Sprinter::pythonLayout); // debug
 					rowFormatter.toStream(ostr, env, drain::StringMapper::REMOVE_MISSING_VARIABLE); // , '?'
+				}
+
+				if ((SEPARATOR) && (SEPARATOR!=',')){
+					ostr << "\\c separator='" << SEPARATOR << "'\n" ;
 				}
 			}
 		}

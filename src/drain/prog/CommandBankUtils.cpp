@@ -183,6 +183,9 @@ void CmdJSON::commandToJSON(const drain::Command & cmd, drain::JSONtree & dst){
 
 	dst["cls"]  = cmd.getName();
 	dst["desc"] = cmd.getDescription();
+	// what if null?
+	// what if default==',' ?
+	dst["separator"] = cmd.getParameters().separator;
 
 	const drain::ReferenceMap & params = cmd.getParameters();
 	const drain::ReferenceMap::unitmap_t & unitMap = params.getUnitMap();
