@@ -25,22 +25,24 @@ src/NAME-example.cpp  →  bin/NAME-example
 Current programs
 ----------------
 
-| Binary                     | Class                    | Topic                                          |
-| -------------------------- | ------------------------ | ---------------------------------------------- |
-| `bin/FilePath-example`     | `drain::FilePath`        | Splitting and composing file paths             |
-| `bin/Flags-example`        | `drain::Flags`           | Bit-flag enumerations                          |
-| `bin/ImageCodeMap-example` | `drain::ImageCodeMap`, `drain::Legend`, `drain::image::Palette`, `PaletteEntry` | Threshold-indexed code maps and palettes |
-| `bin/JSONtree-example`     | `drain::JSONtree`        | JSON tree parsing and manipulation             |
-| `bin/Proj6-example`        | `drain::Proj6`           | Map projections (PROJ library)                 |
-| `bin/RegExp-example`       | `drain::RegExp`          | Regular expressions                            |
-| `bin/StringMapper-example` | `drain::StringMapper`    | String template / variable substitution        |
-| `bin/TextStyle-example`    | `drain::TextStyle`       | Text colours and styles (VT100)                |
-| `bin/TreeHTML-example`     | `drain::TreeHTML`        | HTML element tree                              |
-| `bin/TreeSLD-example`      | `drain::image::TreeSLD`  | Styled Layer Descriptor (GeoServer) tree       |
-| `bin/TreeSVG-example`      | `drain::image::TreeSVG`  | SVG element tree                               |
-| `bin/TreeXML-example`      | `drain::TreeXML`         | Generic XML element tree                       |
-| `bin/TreeXML-GDAL-example` | `drain::image::TreeGDAL` | GDAL metadata XML tree                         |
-| `bin/XML-example`          | `drain::SelectXML`, `drain::ClassXML`, `drain::StringWrapper` | CSS selectors and enum-valued strings |
+The compiled binaries are in directory `bin/`.
+
+| Binary                 | Class                    | Topic                                          |
+| ---------------------- | ------------------------ | ---------------------------------------------- |
+| `FilePath-example`     | `drain::FilePath`        | Splitting and composing file paths             |
+| `Flags-example`        | `drain::Flags`           | Bit-flag enumerations                          |
+| `ImageCodeMap-example` | `drain::ImageCodeMap`, `drain::Legend`, `drain::image::Palette`, `PaletteEntry` | Threshold-indexed code maps and palettes |
+| `JSONtree-example`     | `drain::JSONtree`        | JSON tree parsing and manipulation             |
+| `Proj6-example`        | `drain::Proj6`           | Map projections (PROJ library)                 |
+| `RegExp-example`       | `drain::RegExp`          | Regular expressions                            |
+| `StringMapper-example` | `drain::StringMapper`    | String template / variable substitution        |
+| `TextStyle-example`    | `drain::TextStyle`       | Text colours and styles (VT100)                |
+| `TreeHTML-example`     | `drain::TreeHTML`        | HTML element tree                              |
+| `TreeSLD-example`      | `drain::image::TreeSLD`  | Styled Layer Descriptor (GeoServer) tree       |
+| `TreeSVG-example`      | `drain::image::TreeSVG`  | SVG element tree                               |
+| `TreeXML-example`      | `drain::TreeXML`         | Generic XML element tree                       |
+| `TreeXML-GDAL-example` | `drain::image::TreeGDAL` | GDAL metadata XML tree                         |
+| `XML-example`          | `drain::SelectXML`, `drain::ClassXML`, `drain::StringWrapper` | CSS selectors and enum-valued strings |
 
 Some examples include auxiliary files. For example, `src/ImageCodeMap-example.inc` is a palette
 definition written as a C++ brace-enclosed initializer list (like the built-in palettes of Rack);
