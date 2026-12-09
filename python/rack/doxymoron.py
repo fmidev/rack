@@ -41,7 +41,8 @@ logger.addHandler(handler)
 """
 
 # Extensions of \include targets that should be built via `make` (demo/Makefile)
-MAKE_EXTENSIONS = {"hlp", "hlp.md"}
+# ("cut": e.g. data.txt.cut, a clipped excerpt of data.txt - see the %.cut rule.)
+MAKE_EXTENSIONS = {"hlp", "hlp.md", "cut"}
 
 # Set from --on-mismatch in main(). Governs what happens when a content check (image
 # similarity or text diff) whose test-spec "on_fail" is "error" (the default) fails:
@@ -833,6 +834,7 @@ def _validate_one(base: Path, rel_path: str, spec: Any) -> None:
         if on_fail == "error":
             raise AssertionError(message)
         elif on_fail == "warn":
+            logger.warning(f"{Emoji.WARNING.value}  {message}")
 
     produced = base / rel_path
     logger.info(f"{Emoji.MAGNIFIER.value} Testing {produced}"
@@ -1181,11 +1183,15 @@ def main() -> int:
                 else:
                     logger.debug(f"Skipping include {p} at line {line_no} ({reason})")
                 cliconf.reset()
-            elif "".join(Path(p).suffixes).lstrip(".") in MAKE_EXTENSIONS:
-                # Delegate to demo/Makefile, e.g. "cExtract.hlp" or "cBBox.hlp.md" -> `make <file>`
+            elif ("".join(Path(p).suffixes).lstrip(".") in MAKE_EXTENSIONS
+                  or Path(p).suffix.lstrip(".") in MAKE_EXTENSIONS):
+                # Delegate to the Makefile, e.g. "cExtract.hlp", "cBBox.hlp.md" or "profile.txt.cut" -> `make <file>`
                 if in_scan_range(line_no):
-                    logger.info(f"{Emoji.RUN.value}  make {p}")
-                    rack.process.run(["make", p], description=f"make {p}", logger=logger)
+                    # *.cut excerpts are made from, and next to, an output file in out/
+                    # (where Doxygen's EXAMPLE_PATH finds them); .hlp targets handle out/ themselves.
+                    target = f"out/{p}" if p.endswith(".cut") else p
+                    logger.info(f"{Emoji.RUN.value}  make {target}")
+                    rack.process.run(["make", target], description=f"make {target}", logger=logger)
                 else:
                     logger.debug(f"Skipping make {p} at line {line_no} (outside --scan-start/--scan-end)")
             

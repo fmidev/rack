@@ -33,6 +33,17 @@ out:
 #rack --helpTable $* | awk 'NR==1{print; h=$$0; gsub(/[^|]/,"-",h); print h} NR>1{print}' > out/$@
 	rack --helpTable $*  > out/$@
 
+# The arg should be a text file, with extension .txt.cut or .dat.cut
+%.cut:
+# Pick header (practically all of it)
+	head -20 $* | fgrep '#' > $@ || true
+# Pick 5 first lines of data
+#       fgrep -v '#' $*.dat | head -5 >> $@
+	fgrep -v '#' $* | head -5 >> $@
+# Add "clip-clip marker"
+	echo '...\n\t...\n\t\t...' >> $@
+# Finally append 5 last lines of data
+	tail -5 $* >> $@
 
 
 

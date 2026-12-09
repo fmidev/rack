@@ -41,7 +41,7 @@ rack data/202609261800_radar.polar.fikor.h5 \
 
 The text file consists of a header line and the quantities in column layout. Height (\c HGHT ) is always the first quantity:
 
-\include profile-cut.mat
+\include profile.mat.cut
 
 The text format suits well to further illustrations with appropriate software. 
 The Python module \c rack.vpr generates the profile, calls \b gnuplot for the curve and combines it 
@@ -52,6 +52,7 @@ and aligns the plot on the right side of the radar image:
 \~conf{.sh}
 {
   "workdir": "env/composite-fi",
+  "append_args":"--SIZE 250,400",
   "tests": {
      "out/my-vpr.svg": true,
      "out/my-vpr.svg.png": true,
@@ -173,6 +174,7 @@ combines the result with a radar image, where the azimuth of the intersection is
 \~conf{.sh}
 {
   "workdir": "env/composite-fi",
+  "append_args": "--SIZE 600,400",
   "tests": {
      "out/my-pseudo-rhi.svg": true,
      "out/my-pseudo-rhi.svg.png": true
