@@ -34,6 +34,7 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 
 #include <drain/Log.h>
 #include <ostream>
+#include <list>
 #include <vector>
 #include <map>
 
@@ -76,7 +77,7 @@ public:
 
 	/// Copy constructor //
 	// ImageCodeMap(const cont_t & v): cont_t(v), separator(0) {
-	ImageCodeMap(const cont_t & map): separator(0) { // COPY?
+	ImageCodeMap(const cont_t & map): cont_t(map), separator(0) {
 	};
 
 

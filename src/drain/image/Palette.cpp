@@ -164,7 +164,7 @@ const Palette::value_type & Palette::getEntryByCode(const std::string & code, bo
 	for (auto & entry: *this){
 		size_t i = entry.second.code.rfind(code_lc);
 		mout.debug(entry.second.code, " <=> ", code_lc);
-		if ((i != std::string::npos) && (i != (entry.second.code.length()-length))){
+		if ((i != std::string::npos) && ((i + length) == entry.second.code.length())){ // found at the end
 			mout.debug("'", entry.second.code, "' ends with '", code_lc, "', i=", i);
 			return entry;
 		}
@@ -587,7 +587,8 @@ void Palette::loadTXT(std::istream & ifstr){
 		if (!label.empty()){
 			if (label.at(0) == '.'){
 				entry.hidden = true;
-				entry.label = label.substr(1);
+				const size_t k = label.find_first_not_of(" \t", 1); // exportTXT writes "#. label"
+				entry.label = (k == std::string::npos) ? "" : label.substr(k);
 			}
 			else {
 				entry.hidden = false;

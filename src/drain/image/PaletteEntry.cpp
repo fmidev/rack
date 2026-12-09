@@ -250,6 +250,10 @@ std::ostream & PaletteEntry::toStream(std::ostream &ostr, char separator) const{
 			ostr << static_cast<double>(*it); // prevent uchars appearing as characters
 		}
 
+		// Restore the original format: the fixed one-decimal precision is for colours only, alpha must not be rounded (0.75 -> 0.8).
+		ostr.flags(format);
+		ostr.precision(prec);
+
 		// alpha (optional)
 		if (alpha < 255.0){ // NOTE: can be 255 in alpha image also...
 			if (sep){

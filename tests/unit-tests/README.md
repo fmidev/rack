@@ -24,12 +24,24 @@ src/NAME-example.cpp  →  bin/NAME-example
 
 Current programs:
 
-| Binary                  | Class                  | Topic                              |
-| ----------------------- | ---------------------- | ---------------------------------- |
-| `bin/Flags-example`     | `drain::Flags`         | Bit-flag enumerations              |
-| `bin/JSONtree-example`  | `drain::JSONtree`      | JSON tree parsing and manipulation |
-| `bin/Proj6-example`     | `drain::Proj6`         | Map projections (PROJ library)     |
-| `bin/StringMapper-example` | `drain::StringMapper` | String template / variable substitution |
+| Binary                     | Class                 | Topic                                          |
+| -------------------------- | --------------------- | ---------------------------------------------- |
+| `bin/FilePath-example`     | `drain::FilePath`     | Splitting and composing file paths             |
+| `bin/Flags-example`        | `drain::Flags`        | Bit-flag enumerations                          |
+| `bin/ImageCodeMap-example` | `drain::ImageCodeMap`, `drain::Legend`, `drain::image::Palette`, `PaletteEntry` | Threshold-indexed code maps and palettes |
+| `bin/JSONtree-example`     | `drain::JSONtree`     | JSON tree parsing and manipulation             |
+| `bin/Proj6-example`        | `drain::Proj6`        | Map projections (PROJ library)                 |
+| `bin/RegExp-example`       | `drain::RegExp`       | Regular expressions                            |
+| `bin/StringMapper-example` | `drain::StringMapper` | String template / variable substitution        |
+| `bin/TextStyle-example`    | `drain::TextStyle`    | Text colours and styles (VT100)                |
+| `bin/TreeHTML-example`     | `drain::TreeHTML`     | HTML element tree                              |
+| `bin/TreeSVG-example`      | `drain::image::TreeSVG` | SVG element tree                             |
+| `bin/TreeXML-example`      | `drain::TreeXML`      | Generic XML element tree                       |
+| `bin/TreeXML-GDAL-example` | `drain::image::TreeGDAL` | GDAL metadata XML tree                      |
+
+Some examples include auxiliary files. For example, `src/ImageCodeMap-example.inc` is a palette
+definition written as a C++ brace-enclosed initializer list (like the built-in palettes of Rack);
+it is `#include`d into the code and tested as a part of `ImageCodeMap-example`.
 
 
 Usage
@@ -64,6 +76,25 @@ bin/JSONtree-example test
 The `test` argument triggers a set of basic checks specific to that class.
 Running a program without arguments (or with other arguments) activates its
 interactive/exploratory mode instead.
+
+
+Scope of XML-based tests
+------------------------
+
+The XML-based formats (HTML, SVG, GDAL metadata) are tested here at the level of the
+element trees: node types, tags, attributes, styles, text, children and the *exact
+string* produced for a small tree (compared with `DRAIN_TEST`).
+
+**Syntax checking ("linting") of complete XML files is not a unit-test task.**
+It belongs to [cli-tests](../cli-tests/README.md), where the full output files
+produced by `rack` (and the documentation examples) are validated with `xmllint`.
+So, when adding XML unit tests:
+
+* do compare short, hand-written expected strings, but do not try to validate whole documents,
+  schemas or well-formedness here;
+* do not write output files from the `test` mode; render to a `std::stringstream` instead;
+* if a bug is found in the output syntax (like a missing space between a tag and an attribute),
+  add a unit test for that small case *and* rely on cli-tests to catch the rest.
 
 
 Build details
