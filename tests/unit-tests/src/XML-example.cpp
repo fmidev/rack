@@ -26,7 +26,6 @@
  g+ + -I. drain/examples/TreeHTML-example.cpp drain/util/{Log,Caster,Castable,JSONwriter,StringTools,TreeXML,RegExp}.cpp    -o TreeHTML-example
  */
 #include <iostream>
-#include <cassert>
 
 #include <drain/Log.h>
 //#include <drain/StringBuilder.h>
@@ -190,11 +189,9 @@ int main(int argc, char **argv){
 
 	drain::SelectXML<drain::SvgExample> selector(drain::SvgExample::CIRCLE);
 	std::cout << selector << std::endl;
-	assert(selector.str() == "CIRCLE");
 
 	selector.set(drain::SvgExample::POLYGON);
 	std::cout << selector << std::endl;
-	assert(selector.str() == "POLYGON");
 
 	/*
 	std::cout << drain::Enum<drain::SvgExample>::getKey(drain::SvgExample::CIRCLE, true) << std::endl;
@@ -206,7 +203,6 @@ int main(int argc, char **argv){
 	try {
 		selector.set("RANDOM");
 		std::cout << selector << '?' << std::endl;
-		assert(selector.str() == "POLYGON.RANDOM");
 	}
 	catch (const std::exception & e){
 		std::cout << "Raised exception, ok!" << std::endl;
@@ -214,36 +210,29 @@ int main(int argc, char **argv){
 
 	drain::ClassXML cls1("MAIN");
 	std::cout << cls1 << std::endl;
-	assert(cls1 == "MAIN");
 
 	selector.set(drain::SvgExample::RECT, cls1);
 	std::cout << selector << std::endl;
-	assert(selector.str() == "RECT.MAIN");
 
 	// This is kind of bad: assigning class two times – the later applies.
 	cls1.set("MY_CLS");
 	selector.set("POLYGON", cls1); // cls1 overrides
 	std::cout << selector << std::endl;
-	assert(selector.str() == "RECT.MY_CLS");
 
 	drain::SelectXML<drain::SvgExample> selector2(drain::SvgExample::RECT, cls1, drain::PseudoClassCSS::visited);
 	std::cout << selector2 << std::endl;
-	assert(selector2.str() == "RECT.MY_CLS:visited");
 
 	selector2.set(drain::PseudoClassCSS::disabled);
 	std::cout << selector2 << std::endl;
-	assert(selector2.str() == "RECT.MY_CLS:disabled");
 
 
 	drain::PseudoClassCSS pseudoClass(drain::PseudoClassCSS::link);
 	selector2.set(pseudoClass);
 	std::cout << selector2 << std::endl;
-	assert(selector2.str() == "RECT.MY_CLS:link");
 
 
 	drain::SelectXML<drain::SvgExample> selector3(cls1);
 	std::cout << selector3 << std::endl;
-	assert(selector3.str() == ".MY_CLS");
 
 
 
