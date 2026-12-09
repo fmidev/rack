@@ -191,9 +191,13 @@ void NodeHTML::handleType(){ // const tag_t &t
 /// These elements MUST appear empty, ie. without child elements.
 bool NodeHTML::isSingular() const {
 
+	// Void elements of HTML5 (among those supported): <br/>, <hr/>, <meta/>, <img/>, <link/>, <base/>
 	return typeIs(
+			Html::BASE,
 			Html::BR,
 			Html::HR,
+			Html::IMG,
+			Html::LINK,
 			Html::META
 	);
 

@@ -88,6 +88,10 @@ What and how the file is validated depends on the file type.
 | XML (HTML, SVG)        | original           | `xmllint` (or Python native?)                 |
 | SVG                    | original           | like PNG, after conversion                    |
 
+A remark on XML: syntax checking ("linting") of complete XML-based output files – SVG, HTML, GDAL metadata –
+is done here with `xmllint` rather than in [unit-tests](../unit-tests/README.md), which cover only
+the element trees and short output strings of the underlying `drain::Tree*` classes.
+
 A remark on GeoTIFF: geographic metadata only (projection, extent); kept separate from `rack.imagecheck`
 to avoid a GDAL dependency there, and not yet implemented (plain text diff is too strict for `gdalinfo`'s
 numeric rounding - needs a tolerance-aware comparison, parked for later

@@ -48,6 +48,9 @@ Builds and runs small example programs from `unit-tests/src/` against a local
 drain library.  Each `src/*.cpp` compiles to a binary in `bin/` and is executed
 as a sanity check.  See [unit-tests/README.md](./unit-tests/README.md).
 
+XML-based classes (HTML, SVG, GDAL metadata) are unit-tested only as element trees and short
+output strings; syntax checking (`xmllint`) of complete output files is done in cli-tests.
+
 
 ### image-tests
 

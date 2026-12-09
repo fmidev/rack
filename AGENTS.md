@@ -78,7 +78,15 @@ src/rack --version
   `python/`). Single module: `cd python && python3 -m unittest -v rack.tests.test_typical`.
   These tests cover the Python helpers only: none of them run the `rack` executable
   (`test_doxymoron` mocks `rack.process.run`), so they pass without a built binary.
-- C++: there is no unit-test suite. End-to-end checks need radar data, which is not stored in
+- C++ unit tests for the `drain` library: `cd tests/unit-tests && make tests` (see
+  [tests/unit-tests/README.md](tests/unit-tests/README.md)). Each `src/NAME-example.cpp` runs
+  checks (`DRAIN_TEST`/`DRAIN_CHECK` from `src/drain/util/Test.h`) when called as
+  `bin/NAME-example test`, and stops at the first failure. The Makefile does not track header
+  changes: after editing a header, run `make clean` first (a clean build takes over 10 minutes;
+  a warm run takes under a second). `make -C tests tests` also runs static-tests (cppcheck).
+  For XML-based formats (HTML, SVG, GDAL metadata), unit tests cover element trees and short
+  output strings only; syntax checking (`xmllint`) of complete files belongs to cli-tests.
+- C++ end-to-end: no unit tests for the `rack` executable itself. End-to-end checks need radar data, which is not stored in
   the repo but can mostly be fetched from public sources:
   - Doc-example tests run the examples in the `*.dox` pages, in working directories under
     [tests/env](tests/env), and compare outputs with `reference/` files (see
@@ -122,7 +130,7 @@ worse. Aim for code that fails loudly and clearly on bad input instead of guessi
   behavior. Say when a fix changes CLI behavior, output values, or metadata, and keep each fix in
   its own commit, separate from refactoring. Fixes in radar algorithms, image operators, and
   projections need agreement first.
-- **Regression checks**: there is no C++ unit-test suite in this repository. Show that a fix
+- **Regression checks**: for `drain` classes, add a unit test (`tests/unit-tests`); otherwise show that a fix
   works with a reproducing command line before and after the change, and state what you could not
   verify.
 

@@ -694,6 +694,10 @@ public:
 	  \endcode
 	 *
 	 */
+	// FIX: list values are written with the declaration separator ';' (see StyleXML::styleLineLayout),
+	// so the CSS is wrong: setStyle("dash-array", {2,5,3}) gives  style="dash-array:2;5;3" ,
+	// where the browser reads "5" and "3" as broken declarations. Values of a single property should be
+	// separated by ',' or ' ' , like  style="dash-array:2,5,3" .
 	template <class V>
 	inline
 	void setStyle(const std::string & key, const std::initializer_list<V> &l){

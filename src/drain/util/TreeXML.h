@@ -479,8 +479,6 @@ std::ostream & NodeXML<N>::nodeToStream(std::ostream &ostr, tag_display_mode mod
 
 			specificAttributesToStream(ostr);
 
-			char sep=0;
-
 			// Iterate attributes - note: also for comment
 			/*
 			for (const auto & key: getAttributes().getKeyList()){
@@ -498,14 +496,13 @@ std::ostream & NodeXML<N>::nodeToStream(std::ostream &ostr, tag_display_mode mod
 				// Skip empties (so Sprinter::toStream not applicable)
 				if (!v.empty()){
 					xmlAttribToStream(ostr, entry.first, v);
-					sep=' ';
 				}
 			}
 
 			// Handle CSS style separately
 			if (!style.empty()){
-				if (sep)
-					ostr << sep;
+				// Always separate from the tag name or the previous attribute (sep is set only if attributes exist).
+				ostr << ' ';
 				ostr << "style=\"";
 				Sprinter::sequenceToStream(ostr, style, StyleXML::styleLineLayout);
 				ostr << '"'; // << ' ';
