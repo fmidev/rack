@@ -429,14 +429,14 @@ Protected Attributes</h2></td></tr>
 <p>Given code (class index or similar marker), returns the (threshold) value, ie. index of the palette entry.</p>
 <p>Argument <code>code</code> is matched against palette entries with tests in the following order:</p>
 <h1><a class="anchor" id="autotoc_md10"></a>
-exact string match (if \c lenient=true , testing stops here )</h1>
+exact string match (if \c lenient=false , testing stops here )</h1>
 <h1><a class="anchor" id="autotoc_md11"></a>
 \c palette.code starts   with \c code</h1>
 <h1><a class="anchor" id="autotoc_md12"></a>
 \c palette.code end      with \c code</h1>
 <h1><a class="anchor" id="autotoc_md13"></a>
 \c palette.code contains with \c code</h1>
-<p>If a matching code is not found, std::runtime_exeption is thrown.</p>
+<p>If a matching code is not found, std::runtime_exeption is thrown if <code>lenient=false</code> . If <code>lenient=true</code> , a reference to a dummy (empty) entry with key 0.0 is returned instead of throwing, as several applications handle optional codes this way; the caller cannot tell it from a true match other than by checking that the code of the returned entry is empty.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">code</td><td></td></tr>

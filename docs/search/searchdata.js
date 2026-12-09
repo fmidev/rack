@@ -10,7 +10,7 @@ var indexSectionsWithContent =
   7: "adefgmopstv",
   8: "delors",
   9: "e",
-  10: "acdefilmopqrstuw"
+  10: "acdefilmopqrstuvw"
 };
 
 var indexSectionNames =

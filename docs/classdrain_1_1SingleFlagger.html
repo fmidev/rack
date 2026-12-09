@@ -185,9 +185,21 @@ template&lt;class T &gt; </td></tr>
 <tr class="memitem:aabbe0dc47148be01a6fd7e4fd8c526c7"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classdrain_1_1SingleFlagger.html">SingleFlagger</a>&lt; E &gt; &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><b>operator=</b> (const T &amp;v)</td></tr>
 <tr class="separator:aabbe0dc47148be01a6fd7e4fd8c526c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac59483074deab5000554581d7968339d" id="r_ac59483074deab5000554581d7968339d"><td class="memItemLeft" align="right" valign="top">virtual const key_t &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1SingleFlagger.html#ac59483074deab5000554581d7968339d">str</a> () const override</td></tr>
-<tr class="memdesc:ac59483074deab5000554581d7968339d"><td class="mdescLeft">&#160;</td><td class="mdescRight">String corresponding the current value. Returns empty, if not found.  <br /></td></tr>
+<tr class="memdesc:ac59483074deab5000554581d7968339d"><td class="mdescLeft">&#160;</td><td class="mdescRight">String corresponding the current value. Returns empty on null element or if key not found.  <br /></td></tr>
 <tr class="separator:ac59483074deab5000554581d7968339d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classdrain_1_1FlaggerBase"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classdrain_1_1FlaggerBase')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classdrain_1_1FlaggerBase.html">FlaggerBase&lt; E, E &gt;</a></td></tr>
+<tr class="memitem:abd2dd184b9fa47988bde1a55ba152727 inherit pub_methods_classdrain_1_1FlaggerBase" id="r_abd2dd184b9fa47988bde1a55ba152727"><td class="memItemLeft" align="right" valign="top">
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (const T2 &amp;x)</td></tr>
+<tr class="separator:abd2dd184b9fa47988bde1a55ba152727 inherit pub_methods_classdrain_1_1FlaggerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f2037518093a5c46c2e0f53e13098d0 inherit pub_methods_classdrain_1_1FlaggerBase" id="r_a2f2037518093a5c46c2e0f53e13098d0"><td class="memItemLeft" align="right" valign="top">
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (const <a class="el" href="classdrain_1_1FlaggerBase.html">FlaggerBase</a> &amp;x)</td></tr>
+<tr class="separator:a2f2037518093a5c46c2e0f53e13098d0 inherit pub_methods_classdrain_1_1FlaggerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8701a3e5c583974118d1b17cde439ee5 inherit pub_methods_classdrain_1_1FlaggerBase" id="r_a8701a3e5c583974118d1b17cde439ee5"><td class="memItemLeft" align="right" valign="top">
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>operator==</b> (const E &amp;x) const</td></tr>
+<tr class="separator:a8701a3e5c583974118d1b17cde439ee5 inherit pub_methods_classdrain_1_1FlaggerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a643bee4a11293fc47a15cf3529b5072a inherit pub_methods_classdrain_1_1FlaggerBase" id="r_a643bee4a11293fc47a15cf3529b5072a"><td class="memItemLeft" align="right" valign="top">
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>operator!=</b> (const E &amp;x) const</td></tr>
+<tr class="separator:a643bee4a11293fc47a15cf3529b5072a inherit pub_methods_classdrain_1_1FlaggerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7b0e029102ad38f4b814c6523aedb53d inherit pub_methods_classdrain_1_1FlaggerBase" id="r_a7b0e029102ad38f4b814c6523aedb53d"><td class="memItemLeft" align="right" valign="top">
 virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>reset</b> ()</td></tr>
 <tr class="separator:a7b0e029102ad38f4b814c6523aedb53d inherit pub_methods_classdrain_1_1FlaggerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -225,6 +237,13 @@ Protected Member Functions</h2></td></tr>
 <tr class="memitem:acd44e9a44c3d3e937bce6f23e96cbb88 inherit pro_methods_classdrain_1_1FlaggerBase" id="r_acd44e9a44c3d3e937bce6f23e96cbb88"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1FlaggerBase.html#acd44e9a44c3d3e937bce6f23e96cbb88">FlaggerBase</a> (storage_t &amp;v, char separator=',')</td></tr>
 <tr class="memdesc:acd44e9a44c3d3e937bce6f23e96cbb88 inherit pro_methods_classdrain_1_1FlaggerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Value-referencing constructor.  <br /></td></tr>
 <tr class="separator:acd44e9a44c3d3e937bce6f23e96cbb88 inherit pro_methods_classdrain_1_1FlaggerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f5bb526a07f5e6258b7b14d09884c0d inherit pro_methods_classdrain_1_1FlaggerBase" id="r_a2f5bb526a07f5e6258b7b14d09884c0d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1FlaggerBase.html#a2f5bb526a07f5e6258b7b14d09884c0d">FlaggerBase</a> (const <a class="el" href="classdrain_1_1FlaggerBase.html">FlaggerBase</a> &amp;flagger)</td></tr>
+<tr class="memdesc:a2f5bb526a07f5e6258b7b14d09884c0d inherit pro_methods_classdrain_1_1FlaggerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy constructor.  <br /></td></tr>
+<tr class="separator:a2f5bb526a07f5e6258b7b14d09884c0d inherit pro_methods_classdrain_1_1FlaggerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9f5018b693b213625bbc5bd8bee8222e inherit pro_methods_classdrain_1_1FlaggerBase" id="r_a9f5018b693b213625bbc5bd8bee8222e"><td class="memItemLeft" align="right" valign="top">
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>hasOwnValue</b> () const</td></tr>
+<tr class="memdesc:a9f5018b693b213625bbc5bd8bee8222e inherit pro_methods_classdrain_1_1FlaggerBase"><td class="mdescLeft">&#160;</td><td class="mdescRight">True, if the value is stored internally, ie. not linked to an external variable. <br /></td></tr>
+<tr class="separator:a9f5018b693b213625bbc5bd8bee8222e inherit pro_methods_classdrain_1_1FlaggerBase"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
@@ -369,7 +388,7 @@ template&lt;typename E &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>String corresponding the current value. Returns empty, if not found. </p>
+<p>String corresponding the current value. Returns empty on null element or if key not found. </p>
 
 <p>Implements <a class="el" href="classdrain_1_1FlaggerBase.html#a099041f0beea6a55778b8126bf211956">FlaggerBase&lt; E, E &gt;</a>.</p>
 

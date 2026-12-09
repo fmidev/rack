@@ -317,9 +317,6 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1FlagResolver.html">FlagResolver</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Referencing a dictionary of binary values: {"A",1: "B":2, "C": 4, "D": 8, ...} resolves two-way mappings "A,C" &lt;=&gt; 5 .  <a href="classdrain_1_1FlagResolver.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1Flags2.html">Flags2</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flagger with own dictionary, and accepting values of (integer) type T.  <a href="classdrain_1_1Flags2.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1FlexVariableMap.html">FlexVariableMap</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A map of FlexVariable:s.  <a href="classdrain_1_1FlexVariableMap.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -587,6 +584,9 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds class-specific convenience functions.  <a href="classdrain_1_1SuperContextual.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1Test.html">Test</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdrain_1_1TestLogStyle.html">TestLogStyle</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets coloured (VT100) log output as the default in programs that include this header.  <a href="structdrain_1_1TestLogStyle.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1TextDecorator.html">TextDecorator</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Utility for ...  <a href="classdrain_1_1TextDecorator.html#details">More...</a><br /></td></tr>
@@ -1392,8 +1392,8 @@ template&lt;class T &gt; </td></tr>
 <tr class="memitem:ad4616c3ce816829b617a1b9407991523" id="r_ad4616c3ce816829b617a1b9407991523"><td class="memItemLeft" align="right" valign="top"><a id="ad4616c3ce816829b617a1b9407991523" name="ad4616c3ce816829b617a1b9407991523"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>DRAIN_ENUM_DICT</b> (StringMapper::handleMissing)</td></tr>
 <tr class="separator:ad4616c3ce816829b617a1b9407991523"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6c2804b8d62b1feb3c91a4296251907c" id="r_a6c2804b8d62b1feb3c91a4296251907c"><td class="memItemLeft" align="right" valign="top"><a id="a6c2804b8d62b1feb3c91a4296251907c" name="a6c2804b8d62b1feb3c91a4296251907c"></a>
-std::ostream &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator&lt;&lt;</b> (std::ostream &amp;ostr, const <a class="el" href="classdrain_1_1Stringlet.html">Stringlet</a> &amp;s)</td></tr>
+<tr class="memitem:a6c2804b8d62b1feb3c91a4296251907c" id="r_a6c2804b8d62b1feb3c91a4296251907c"><td class="memItemLeft" align="right" valign="top">std::ostream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacedrain.html#a6c2804b8d62b1feb3c91a4296251907c">operator&lt;&lt;</a> (std::ostream &amp;ostr, const <a class="el" href="classdrain_1_1Stringlet.html">Stringlet</a> &amp;s)</td></tr>
+<tr class="memdesc:a6c2804b8d62b1feb3c91a4296251907c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prints a literal as such, and a variable as ${name} or, if it has a format, as ${name|format}.  <br /></td></tr>
 <tr class="separator:a6c2804b8d62b1feb3c91a4296251907c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8e521b4b72de8d5889f180803f695367" id="r_a8e521b4b72de8d5889f180803f695367"><td class="memItemLeft" align="right" valign="top"><a id="a8e521b4b72de8d5889f180803f695367" name="a8e521b4b72de8d5889f180803f695367"></a>
 std::ostream &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator&lt;&lt;</b> (std::ostream &amp;ostr, const <a class="el" href="classdrain_1_1StringMapper.html">StringMapper</a> &amp;strmap)</td></tr>
@@ -1537,6 +1537,9 @@ template&lt;typename V &gt; </td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
+<tr class="memitem:a6bacaf560161bccf661a1bd15c64c722" id="r_a6bacaf560161bccf661a1bd15c64c722"><td class="memItemLeft" align="right" valign="top"><a id="a6bacaf560161bccf661a1bd15c64c722" name="a6bacaf560161bccf661a1bd15c64c722"></a>
+const <a class="el" href="structdrain_1_1TestLogStyle.html">TestLogStyle</a>&#160;</td><td class="memItemRight" valign="bottom"><b>testLogStyle</b></td></tr>
+<tr class="separator:a6bacaf560161bccf661a1bd15c64c722"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3990c92eaf1a7084542e083950900d47" id="r_a3990c92eaf1a7084542e083950900d47"><td class="memItemLeft" align="right" valign="top"><a id="a3990c92eaf1a7084542e083950900d47" name="a3990c92eaf1a7084542e083950900d47"></a>
 const double&#160;</td><td class="memItemRight" valign="bottom"><b>DEG2RAD</b></td></tr>
 <tr class="separator:a3990c92eaf1a7084542e083950900d47"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -4797,7 +4800,7 @@ Variable assignments</h1>
 </div>
 </div>
 <a id="a48e62a54eb9bf4da1068ca228e0b3c35" name="a48e62a54eb9bf4da1068ca228e0b3c35"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a48e62a54eb9bf4da1068ca228e0b3c35">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a48e62a54eb9bf4da1068ca228e0b3c35">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -4836,7 +4839,7 @@ template&lt;class T &gt; </div>
 </div>
 </div>
 <a id="a31c578e9eeaba135bfb324c279e8694a" name="a31c578e9eeaba135bfb324c279e8694a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a31c578e9eeaba135bfb324c279e8694a">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a31c578e9eeaba135bfb324c279e8694a">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -4873,6 +4876,45 @@ template&lt;class T &gt; </div>
 <p>This function does not write the <a class="el" href="classdrain_1_1XML.html" title="Base class for XML &quot;nodes&quot;, to be data elements T for drain::Tree&lt;T&gt;">XML</a> header containing document type info. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="classdrain_1_1XML.html#a8c7d4651be5b5d99d7e1f0c70ab69255">NodeXML::toStream()</a> </dd>
 <dd>
 NodeXML::docToStream() </dd></dl>
+
+</div>
+</div>
+<a id="a6c2804b8d62b1feb3c91a4296251907c" name="a6c2804b8d62b1feb3c91a4296251907c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c2804b8d62b1feb3c91a4296251907c">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ostream &amp; operator&lt;&lt; </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&#160;</td>
+          <td class="paramname"><em>ostr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classdrain_1_1Stringlet.html">Stringlet</a> &amp;&#160;</td>
+          <td class="paramname"><em>s</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prints a literal as such, and a variable as ${name} or, if it has a format, as ${name|format}. </p>
+<p>The format is included so that a variable kept unexpanded (see StringMapper::KEEP_MISSING_VARIABLE) can still be expanded and formatted correctly in a later pass. </p>
 
 </div>
 </div>

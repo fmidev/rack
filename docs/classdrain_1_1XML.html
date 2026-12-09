@@ -300,6 +300,10 @@ template&lt;class ... T&gt; </td></tr>
 <tr class="memitem:a77586778e8a325b38425320a283a7b72"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdrain_1_1XML.html#a77586778e8a325b38425320a283a7b72">setTextSafe</a> (const T &amp;...args)</td></tr>
 <tr class="memdesc:a77586778e8a325b38425320a283a7b72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets slightly converted text, ensuring some <a class="el" href="classdrain_1_1XML.html" title="Base class for XML &quot;nodes&quot;, to be data elements T for drain::Tree&lt;T&gt;">XML</a> entities.  <br /></td></tr>
 <tr class="separator:a77586778e8a325b38425320a283a7b72"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c2d0e29f42aa75d484dc3fa7d21f322" id="r_a1c2d0e29f42aa75d484dc3fa7d21f322"><td class="memTemplParams" colspan="2">template&lt;class ... T&gt; </td></tr>
+<tr class="memitem:a1c2d0e29f42aa75d484dc3fa7d21f322"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdrain_1_1XML.html#a1c2d0e29f42aa75d484dc3fa7d21f322">setTextEscaped</a> (const T &amp;...args)</td></tr>
+<tr class="memdesc:a1c2d0e29f42aa75d484dc3fa7d21f322"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets text, escaping only what <a class="el" href="classdrain_1_1XML.html" title="Base class for XML &quot;nodes&quot;, to be data elements T for drain::Tree&lt;T&gt;">XML</a> requires: &amp;, &lt; and &gt;. Unlike <a class="el" href="classdrain_1_1XML.html#a77586778e8a325b38425320a283a7b72" title="Sets slightly converted text, ensuring some XML entities.">setTextSafe()</a>, spaces are kept as they are.  <br /></td></tr>
+<tr class="separator:a1c2d0e29f42aa75d484dc3fa7d21f322"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a46e68bea80afe5b1b0af973a3adf166d" id="r_a46e68bea80afe5b1b0af973a3adf166d"><td class="memTemplParams" colspan="2">template&lt;class ... T&gt; </td></tr>
 <tr class="memitem:a46e68bea80afe5b1b0af973a3adf166d"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdrain_1_1XML.html#a46e68bea80afe5b1b0af973a3adf166d">setProgramComment</a> (const T &amp;...args)</td></tr>
 <tr class="memdesc:a46e68bea80afe5b1b0af973a3adf166d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets text surrounded by C language comment marks.  <br /></td></tr>
@@ -454,6 +458,10 @@ static const std::map&lt; char, std::string &gt; &amp;&#160;</td><td class="memI
 static const std::map&lt; char, std::string &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>getCTextConversionMap</b> ()</td></tr>
 <tr class="memdesc:a761a96055200b75d7d1e5d668ff73131"><td class="mdescLeft">&#160;</td><td class="mdescRight">Characters to avoid in <a class="el" href="classdrain_1_1XML.html" title="Base class for XML &quot;nodes&quot;, to be data elements T for drain::Tree&lt;T&gt;">XML</a> free text: &lt;, &gt;, {, },. <br /></td></tr>
 <tr class="separator:a761a96055200b75d7d1e5d668ff73131"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a284df6ac85c25a998eb06a0d61a832c3" id="r_a284df6ac85c25a998eb06a0d61a832c3"><td class="memItemLeft" align="right" valign="top"><a id="a284df6ac85c25a998eb06a0d61a832c3" name="a284df6ac85c25a998eb06a0d61a832c3"></a>
+static const std::map&lt; char, std::string &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>getXmlEscapeMap</b> ()</td></tr>
+<tr class="memdesc:a284df6ac85c25a998eb06a0d61a832c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The characters that must be escaped in <a class="el" href="classdrain_1_1XML.html" title="Base class for XML &quot;nodes&quot;, to be data elements T for drain::Tree&lt;T&gt;">XML</a> text: &amp;, &lt;, &gt; <br /></td></tr>
+<tr class="separator:a284df6ac85c25a998eb06a0d61a832c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad792d5a496138177e5d9d923149844d5" id="r_ad792d5a496138177e5d9d923149844d5"><td class="memItemLeft" align="right" valign="top"><a id="ad792d5a496138177e5d9d923149844d5" name="ad792d5a496138177e5d9d923149844d5"></a>
 static int&#160;</td><td class="memItemRight" valign="bottom"><b>getCount</b> ()</td></tr>
 <tr class="separator:ad792d5a496138177e5d9d923149844d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -1049,6 +1057,37 @@ template&lt;class ... TT&gt; </div>
 
 </div>
 </div>
+<a id="a1c2d0e29f42aa75d484dc3fa7d21f322" name="a1c2d0e29f42aa75d484dc3fa7d21f322"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c2d0e29f42aa75d484dc3fa7d21f322">&#9670;&#160;</a></span>setTextEscaped()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class ... T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setTextEscaped </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;...&#160;</td>
+          <td class="paramname"><em>args</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets text, escaping only what <a class="el" href="classdrain_1_1XML.html" title="Base class for XML &quot;nodes&quot;, to be data elements T for drain::Tree&lt;T&gt;">XML</a> requires: &amp;, &lt; and &gt;. Unlike <a class="el" href="classdrain_1_1XML.html#a77586778e8a325b38425320a283a7b72" title="Sets slightly converted text, ensuring some XML entities.">setTextSafe()</a>, spaces are kept as they are. </p>
+<p>The text must be given as plain text: entities already in it (like "&amp;amp;") get encoded, too. </p>
+
+</div>
+</div>
 <a id="a77586778e8a325b38425320a283a7b72" name="a77586778e8a325b38425320a283a7b72"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a77586778e8a325b38425320a283a7b72">&#9670;&#160;</a></span>setTextSafe()</h2>
 
@@ -1078,10 +1117,12 @@ template&lt;class ... T&gt; </div>
 <p>Sets slightly converted text, ensuring some <a class="el" href="classdrain_1_1XML.html" title="Base class for XML &quot;nodes&quot;, to be data elements T for drain::Tree&lt;T&gt;">XML</a> entities. </p>
 <p>At least these characters become encoded:</p>
 <ul>
+<li>entity_t::AMPERSAND</li>
 <li>entity_t::LESS_THAN</li>
 <li>entity_t::GREATER_THAN</li>
-<li>entity_t::NONBREAKABLE_SPACE</li>
+<li>entity_t::NONBREAKABLE_SPACE (ie. every space ' ')</li>
 </ul>
+<p>The text must be given as plain text: entities already in it (like "&amp;amp;") get encoded, too.</p>
 <p>Future implementation may add more. </p>
 
 </div>

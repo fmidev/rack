@@ -9,3 +9,4 @@
 *.d
 *.o
 .vscode/
+memo*.txt

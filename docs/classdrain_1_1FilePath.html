@@ -155,6 +155,11 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>append</b> (const <a 
 void&#160;</td><td class="memItemRight" valign="bottom"><b>append</b> (const std::string &amp;s)</td></tr>
 <tr class="memdesc:a92efe8f216f542e174158bccc7a74725"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extracts at least filename. If the string contains leading dir elements, <em>append</em> them to <code>this-&gt;dir</code> . <br /></td></tr>
 <tr class="separator:a92efe8f216f542e174158bccc7a74725"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab60ddcbc482e8267d6ed11fb6d54ea58" id="r_ab60ddcbc482e8267d6ed11fb6d54ea58"><td class="memTemplParams" colspan="2"><a id="ab60ddcbc482e8267d6ed11fb6d54ea58" name="ab60ddcbc482e8267d6ed11fb6d54ea58"></a>
+template&lt;typename ... TT&gt; </td></tr>
+<tr class="memitem:ab60ddcbc482e8267d6ed11fb6d54ea58"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><b>append</b> (const std::string &amp;s, const TT &amp;... args)</td></tr>
+<tr class="memdesc:ab60ddcbc482e8267d6ed11fb6d54ea58"><td class="mdescLeft">&#160;</td><td class="mdescRight">A string followed by more arguments is a directory part; hence the "no extension" warning is not issued. <br /></td></tr>
+<tr class="separator:ab60ddcbc482e8267d6ed11fb6d54ea58"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5aef2117c36825289c1c266061336d06" id="r_a5aef2117c36825289c1c266061336d06"><td class="memItemLeft" align="right" valign="top"><a id="a5aef2117c36825289c1c266061336d06" name="a5aef2117c36825289c1c266061336d06"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>append</b> (const char *s)</td></tr>
 <tr class="separator:a5aef2117c36825289c1c266061336d06"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -204,9 +209,13 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>extension</b><
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
-<tr class="memitem:a9edc4085814f3d17933718d842704dab" id="r_a9edc4085814f3d17933718d842704dab"><td class="memItemLeft" align="right" valign="top"><a id="a9edc4085814f3d17933718d842704dab" name="a9edc4085814f3d17933718d842704dab"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>handleBasename</b> (const std::string &amp;basename)</td></tr>
-<tr class="separator:a9edc4085814f3d17933718d842704dab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2c5cc9c06a0816393c1ac2d1f56ced17" id="r_a2c5cc9c06a0816393c1ac2d1f56ced17"><td class="memItemLeft" align="right" valign="top"><a id="a2c5cc9c06a0816393c1ac2d1f56ced17" name="a2c5cc9c06a0816393c1ac2d1f56ced17"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>appendString</b> (const std::string &amp;s, bool warnAmbiguous)</td></tr>
+<tr class="memdesc:a2c5cc9c06a0816393c1ac2d1f56ced17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses the string. If <code>warnAmbiguous</code> , warn if the last element has no extension and could be a dir or a file. <br /></td></tr>
+<tr class="separator:a2c5cc9c06a0816393c1ac2d1f56ced17"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1efd88ed5c4d135cfd45a609e3fcf10c" id="r_a1efd88ed5c4d135cfd45a609e3fcf10c"><td class="memItemLeft" align="right" valign="top"><a id="a1efd88ed5c4d135cfd45a609e3fcf10c" name="a1efd88ed5c4d135cfd45a609e3fcf10c"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>handleBasename</b> (const std::string &amp;basename, bool warnAmbiguous)</td></tr>
+<tr class="separator:a1efd88ed5c4d135cfd45a609e3fcf10c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Extracts and stores directory path, base filename and extension. </p>
