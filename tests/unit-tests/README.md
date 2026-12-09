@@ -37,6 +37,7 @@ Current programs:
 | `bin/TreeHTML-example`     | `drain::TreeHTML`     | HTML element tree                              |
 | `bin/TreeSVG-example`      | `drain::image::TreeSVG` | SVG element tree                             |
 | `bin/TreeXML-example`      | `drain::TreeXML`      | Generic XML element tree                       |
+| `bin/TreeSLD-example`      | `drain::image::TreeSLD` | Styled Layer Descriptor (GeoServer) tree     |
 | `bin/TreeXML-GDAL-example` | `drain::image::TreeGDAL` | GDAL metadata XML tree                      |
 
 Some examples include auxiliary files. For example, `src/ImageCodeMap-example.inc` is a palette
@@ -81,7 +82,7 @@ interactive/exploratory mode instead.
 Scope of XML-based tests
 ------------------------
 
-The XML-based formats (HTML, SVG, GDAL metadata) are tested here at the level of the
+The XML-based formats (HTML, SVG, GDAL metadata, SLD) are tested here at the level of the
 element trees: node types, tags, attributes, styles, text, children and the *exact
 string* produced for a small tree (compared with `DRAIN_TEST`).
 
@@ -93,6 +94,9 @@ So, when adding XML unit tests:
 * do compare short, hand-written expected strings, but do not try to validate whole documents,
   schemas or well-formedness here;
 * do not write output files from the `test` mode; render to a `std::stringstream` instead;
+* schema validation of SLD (`xsi:schemaLocation`) and loading it in GeoServer are also outside the unit tests;
+  `Palette::exportSLD` (the mapping of palette entries to `ColorMapEntry` elements) is tested in
+  `ImageCodeMap-example`, and the SLD tree itself in `TreeSLD-example`;
 * if a bug is found in the output syntax (like a missing space between a tag and an attribute),
   add a unit test for that small case *and* rely on cli-tests to catch the rest.
 

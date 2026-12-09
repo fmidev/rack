@@ -84,7 +84,7 @@ src/rack --version
   `bin/NAME-example test`, and stops at the first failure. The Makefile does not track header
   changes: after editing a header, run `make clean` first (a clean build takes over 10 minutes;
   a warm run takes under a second). `make -C tests tests` also runs static-tests (cppcheck).
-  For XML-based formats (HTML, SVG, GDAL metadata), unit tests cover element trees and short
+  For XML-based formats (HTML, SVG, GDAL metadata, SLD), unit tests cover element trees and short
   output strings only; syntax checking (`xmllint`) of complete files belongs to cli-tests.
 - C++ end-to-end: no unit tests for the `rack` executable itself. End-to-end checks need radar data, which is not stored in
   the repo but can mostly be fetched from public sources:

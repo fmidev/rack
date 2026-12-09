@@ -276,6 +276,11 @@ template <> // for K (path elem arg)
 bool image::TreeSLD::hasChild(const image::svg::tag_t & type) const;
 */
 
+/// Defined in TreeSLD.cpp. Must be declared here, otherwise the generic template is instantiated (and fails to link).
+template <> // for T (Tree class)
+template <> // for K (path elem arg)
+bool image::TreeSLD::hasChild(const image::SLD::tag_t & type) const;
+
 template <> // for T (Tree class)
 template <> // for K (path elem arg)
 image::TreeSLD & image::TreeSLD::operator[](const image::SLD::tag_t & type);

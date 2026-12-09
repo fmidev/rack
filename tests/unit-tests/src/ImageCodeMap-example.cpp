@@ -402,6 +402,48 @@ void run_tests_palette(){
 		DRAIN_TEST("FMT: first lines", expectEqual, fmt.str().substr(0, 40), "103,noise=noise\n104,=\n105,=\n106,insects=");
 	}
 
+	// SLD export (GeoServer): the mapping of palette entries to ColorMapEntry elements.
+	// The SLD element tree itself is tested in TreeSLD-example.
+	{
+		Palette pal = {
+			{"title",   {{"Test Palette-1"}}},
+			{"comment", {{"Some comment"}}},
+			{"nodata",  {"nodata", "No data", {255.0, 255.0, 255.0}}},
+			{0.0,       {"c0", "zero",    {0.0, 0.0, 0.0}}},
+			{0.25,      {"c1", "quarter", {10.0, 20.0, 30.0}, 128.0}},
+			{12.5,      {"c2", "half",    {40.0, 50.0, 60.0}}},
+			{123.456,   {"c3", "hidden",  {70.0, 80.0, 90.0}, 255.0, true}},
+			{1000.0,    {"c4", "big",     {255.0, 0.0, 0.0}}},
+		};
+
+		drain::image::TreeSLD sld;
+		pal.exportSLD(sld);
+		typedef drain::image::SLD SLD;
+
+		DRAIN_TEST("SLD: root", expectTrue, sld->typeIs(SLD::StyledLayerDescriptor));
+		const drain::image::TreeSLD & style = sld[SLD::NamedLayer][SLD::UserStyle];
+		DRAIN_TEST("SLD: style name from title", expectEqual, style[SLD::Name]->getText(), "test_palette_1");
+		DRAIN_TEST("SLD: style title", expectEqual, style[SLD::Title]->getText(), "Test Palette-1");
+		DRAIN_TEST("SLD: abstract from comment", expectEqual, style[SLD::Abstract]->getText(), "Some comment");
+
+		const drain::image::TreeSLD & colorMap = style[SLD::FeatureTypeStyle][SLD::Rule][SLD::RasterSymbolizer][SLD::ColorMap];
+		DRAIN_TEST("SLD: color map type", expectEqual, colorMap->getAttribute("type", std::string()), "intervals");
+		// A special code (nodata) becomes a comment, a hidden entry is skipped: 1 + 4 elements
+		DRAIN_TEST("SLD: color map elements", expectEqual, (int)colorMap.getChildren().size(), 5);
+
+		std::stringstream sstr;
+		drain::image::NodeSLD::toStream(sstr, colorMap);
+		const std::string s = sstr.str();
+		DRAIN_TEST("SLD: integer threshold", expectTrue, s.find("<ColorMapEntry color=\"#000000\" label=\"zero\" quantity=\"0\"/>") != std::string::npos);
+		// Alpha 128 of 255 becomes opacity
+		DRAIN_TEST("SLD: alpha as opacity", expectTrue, s.find("<ColorMapEntry color=\"#0a141e\" label=\"quarter\" opacity=\"0.501961\" quantity=\"0.25\"/>") != std::string::npos);
+		// Regression: thresholds were written with two significant digits (12.5 -> "12")
+		DRAIN_TEST("SLD: fractional threshold", expectTrue, s.find("label=\"half\" quantity=\"12.5\"") != std::string::npos);
+		DRAIN_TEST("SLD: large threshold", expectTrue, s.find("label=\"big\" quantity=\"1000\"") != std::string::npos);
+		DRAIN_TEST("SLD: hidden entry skipped", expectTrue, s.find("hidden") == std::string::npos);
+		DRAIN_TEST("SLD: special code first", expectEqual, s.substr(s.find('\n')+1, 20), "  <!-- /-->\n  <Color");
+	}
+
 	// Palettes by name, with aliases
 	{
 		drain::image::PaletteMap palettes;

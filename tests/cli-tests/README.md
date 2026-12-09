@@ -88,7 +88,7 @@ What and how the file is validated depends on the file type.
 | XML (HTML, SVG)        | original           | `xmllint` (or Python native?)                 |
 | SVG                    | original           | like PNG, after conversion                    |
 
-A remark on XML: syntax checking ("linting") of complete XML-based output files – SVG, HTML, GDAL metadata –
+A remark on XML: syntax checking ("linting") of complete XML-based output files – SVG, HTML, GDAL metadata, SLD –
 is done here with `xmllint` rather than in [unit-tests](../unit-tests/README.md), which cover only
 the element trees and short output strings of the underlying `drain::Tree*` classes.
 

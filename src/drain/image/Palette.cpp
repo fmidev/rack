@@ -1363,7 +1363,7 @@ void Palette::exportSLD(TreeSLD & sld) const {
 	std::stringstream key;
 	std::stringstream style;
 	std::stringstream threshold;
-	size_t precision = 2; // for threshold
+	size_t precision = 8; // significant digits of non-integer thresholds (2 would write 12.5 as "12")
 	// const auto default_precision{std::cout.precision()};
 
 	/// If the quantity is an integer, do not apply decimal notation.
