@@ -291,7 +291,6 @@ int main(int argc, char **argv){
 
 	//drain::getLog().setVerbosity(LOG_DEBUG);
 	drain::getLog().setVerbosity(LOG_INFO);
-	drain::getLog().USE_VT100 = true;
 	Logger mout(__FILE__, __FUNCTION__);
 
 

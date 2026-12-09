@@ -57,12 +57,37 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 
 #include <sstream>
 #include <string>
+#include <cstdlib>
+#include <unistd.h> // isatty
 
 #include "drain/Log.h"
 
 #define PASSED "PASSED"
 
 namespace drain {
+
+/// Sets coloured (VT100) log output as the default in programs that include this header.
+/**
+ *  Only declarations and initializers are allowed outside functions, hence the effect is produced by the constructor
+ *  of an inline (C++17) variable, run at program start-up. It sets only the flag \c Log::USE_VT100 , which is
+ *  a constant-initialized static member, so the order of static initialization does not matter.
+ *
+ *  Colours are used only if the log (std::cerr) is a terminal, so that logs redirected to files or pipes
+ *  stay plain text (easy to grep). Colours are also left out if the environment variable NO_COLOR is set.
+ *  A program can still override the setting, for example: \code drain::Log::USE_VT100 = true; \endcode
+ */
+struct TestLogStyle {
+
+	inline
+	TestLogStyle(){
+		if (isatty(STDERR_FILENO) && (std::getenv("NO_COLOR") == nullptr)){
+			Log::USE_VT100 = true;
+		}
+	}
+
+};
+
+inline const TestLogStyle testLogStyle;
 
 class Test {
 public:

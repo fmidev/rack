@@ -348,7 +348,6 @@ int main(int argc, char **argv){
 
 	drain::Logger mout(__FILE__, __FUNCTION__);
 	drain::getLog().setVerbosity(LOG_INFO);
-	drain::getLog().USE_VT100 = true;
 
 	if (argc == 1){
 
