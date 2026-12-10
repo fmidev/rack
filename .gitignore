@@ -10,3 +10,10 @@
 *.o
 .vscode/
 memo*.txt
+
+# Personal history dumps and notes: never to be published
+hist
+hist[0-9X]*
+hist-*
+memo*
+*.bak*
