@@ -245,6 +245,25 @@ struct TypeUtils {
 	static
 	const drain::RegExp numeralRegExp;
 
+	/// Hexadecimal integer literal, like "0x1F" or "-0X1f" (surrounding spaces allowed).
+	static
+	const drain::RegExp hexRegExp;
+
+	/// Returns true, if the string is a hexadecimal integer literal. See guessType().
+	static
+	bool isHexadecimal(const std::string & value);
+
+	/// Converts a hexadecimal literal to a number.
+	/**
+	 *  NOTE: drain::Castable (and drain::Variable) cannot convert strings like "0x1F" to numbers
+	 *  (the result is 0), because their conversions use plain stream extraction. Hence, hexadecimal strings
+	 *  are converted explicitly with this function, for example in JSON::readValue().
+	 *
+	 *  \return - false, if the string is not a hexadecimal literal; \c result is not modified.
+	 */
+	static
+	bool parseHexadecimal(const std::string & value, long long int & result);
+
 };
 
 

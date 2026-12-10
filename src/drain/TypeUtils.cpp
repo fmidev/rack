@@ -30,7 +30,10 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 */
 
 #include <cmath>
+#include <limits>
+#include <stdexcept>
 
+#include <drain/Log.h>
 #include <drain/TypeUtils.h>
 
 namespace drain {
@@ -47,7 +50,56 @@ const drain::RegExp TypeUtils::falseRegExp("^[ ]*false[ ]*$", REG_EXTENDED | REG
 const drain::RegExp TypeUtils::numeralRegExp("^[ ]*([-+]?[0-9]*)(\\.[0-9]+)?([eE][-+]?[0-9]+)?[ ]*$");
 
 
+// static
+const drain::RegExp TypeUtils::hexRegExp("^[ ]*[-+]?0[xX][0-9a-fA-F]+[ ]*$");
+
+bool TypeUtils::isHexadecimal(const std::string & value){
+	return hexRegExp.test(value);
+}
+
+bool TypeUtils::parseHexadecimal(const std::string & value, long long int & result){
+	if (!isHexadecimal(value)){
+		return false;
+	}
+	try {
+		result = std::stoll(value, nullptr, 16); // accepts leading spaces, sign and prefix 0x
+	}
+	catch (const std::exception & e){ // out of range
+		return false;
+	}
+	return true;
+}
+
+
+/// Guess the type of a string value.
+/**
+ *  - integer, like "-12" => int
+ *  - decimal number or exponent, like "1.5" or "1e3" => double
+ *  - "true" or "false", in any case => bool
+ *  - hexadecimal integer, like "0x1F" => int, or long int, if the value exceeds the range of int.
+ *    REVISED (2026): earlier, hexadecimal strings were handled as text (std::string).
+ *    Note that drain::Castable cannot convert them to numbers; see parseHexadecimal().
+ *  - empty or blank string => std::string, with a warning. REVISED (2026): earlier, "" was reported as int.
+ *    An empty value is not a number, and would be silently converted to 0.
+ *  - anything else => std::string
+ */
 const std::type_info & TypeUtils::guessType(const std::string & value){
+
+	if (value.find_first_not_of(" \t\n\r") == std::string::npos){
+		drain::Logger mout(__FILE__, __FUNCTION__);
+		mout.warn("empty value '", value, "' kept as a string, not converted to a number");
+		return typeid(std::string);
+	}
+
+	long long int hex = 0;
+	if (parseHexadecimal(value, hex)){
+		if ((hex >= std::numeric_limits<int>::min()) && (hex <= std::numeric_limits<int>::max())){
+			return typeid(int);
+		}
+		else {
+			return typeid(long int);
+		}
+	}
 
 
 	/**

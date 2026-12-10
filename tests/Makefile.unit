@@ -1,0 +1,70 @@
+# Shared rules for the unit-test directories: unit-tests/, unit-tests-rack/ and unit-tests-extra/
+# Markus Peura fmi.fi
+#
+# Each directory has a Makefile that sets the variables below and then includes this file:
+#
+#   DRAIN_LIBRARY  static libdrain.a (built in unit-tests/bin, shared by the others)
+#   RACK_LIBRARY   (optional) static library of Rack-specific sources
+#   EXTRA_CCFLAGS  (optional) additional compiler flags, e.g. HDF5 include path
+#   EXTRA_LDFLAGS  (optional) additional linker flags, e.g. HDF5 libraries
+#   TESTED         (optional) programs (NAME-example) run by "make tests"; default (undefined): all of them,
+#                  defined but empty: none
+#   RUN_DIR        (optional) directory where programs are run, for files they may write (default: out)
+#                  The directory is local, git-ignored and removed by "make clean". It could also be a link
+#                  to a shared cache directory.
+#   SKIPPED        (optional) programs (NAME-example) excluded from "make build" and "make tests"
+#
+# Convention: src/NAME-example.cpp is compiled to bin/NAME-example, and "bin/NAME-example test"
+# runs the checks (exit code 0 = passed). See unit-tests/README.md.
+
+CC       := g++
+CXXFLAGS := -std=gnu++17 -O3 -Wall -fmessage-length=0 -fopenmp
+CCFLAGS  := -Isrc -I/usr/include/geotiff $(EXTRA_CCFLAGS)
+LDFLAGS  := $(EXTRA_LDFLAGS) -lproj -lpng -ltiff -lgeotiff
+
+# Shared test data (also used by the cli-tests): tests/data/static
+TEST_DATA := $(abspath ../data/static)
+
+RUN_DIR ?= out
+
+CLASSES :=
+TEST_SOURCES  := $(wildcard src/${CLASSES}*-example.cpp)
+TEST_BINARIES := $(filter-out $(addprefix bin/,$(SKIPPED)),$(patsubst src/%.cpp, bin/%, $(TEST_SOURCES)))
+ifeq ($(origin TESTED),undefined)
+RUN_TESTS     := $(patsubst bin/%, run-%, $(TEST_BINARIES))
+else
+RUN_TESTS     := $(addprefix run-,$(TESTED))
+endif
+# Note: run-* targets are intentionally NOT declared .PHONY — GNU Make skips
+# pattern rule search for phony targets. Since no run-* files ever exist on
+# disk, Make always treats them as out-of-date and runs the recipe.
+
+.PHONY: tests build clean list help
+
+help:
+	@echo "Targets:"
+	@ cat Makefile ../Makefile.unit | grep '^[a-z][a-z\-]*:' | cut -d ':' -f1 | sort -u
+
+# Run the unit tests (stops on first failure)
+tests: $(RUN_TESTS)
+
+# Each run-NAME target builds bin/NAME (if needed) then runs it
+run-%: bin/%
+	@echo $<
+	@ mkdir -p $(RUN_DIR)
+	cd $(RUN_DIR) && TEST_DATA=$(TEST_DATA) $(CURDIR)/$< test
+	@echo
+
+# Build all the example programs
+build: $(TEST_BINARIES)
+
+# Build a single program
+bin/%: src/%.cpp $(DRAIN_LIBRARY) $(RACK_LIBRARY)
+	@ mkdir -p $(dir $@)
+	$(CC) $(CXXFLAGS) $(CCFLAGS) -o $@ $< $(RACK_LIBRARY) $(DRAIN_LIBRARY) $(LDFLAGS)
+
+# Show available programs
+list:
+	@echo "Programs:  $(notdir $(TEST_BINARIES))"
+	@echo "Run tests: $(patsubst run-%,%,$(RUN_TESTS))"
+	@echo "Usage:     bin/NAME-example test"

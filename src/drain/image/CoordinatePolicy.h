@@ -137,6 +137,19 @@ public:
 		return *this;
 	}
 
+	/// Sets the same policy for all the four edges (x and y, underflow and overflow).
+	/**
+	 *  REVISED (2026): earlier, a single policy given to ImageConf::setCoordinatePolicy() was assigned only to the
+	 *  first element (x underflow), leaving the others unchanged; now \c LIMIT , \c WRAP and \c MIRROR fill all
+	 *  the four elements. A notification (Logger::revised) is issued about the change.
+	 *
+	 *  The exception is EdgePolicy::POLAR, which is meaningful only as the x underflow policy (negative range
+	 *  is mapped over the origin to the opposite azimuth) and has no sense for a rectangular image
+	 *  in other edges. Hence, POLAR is assigned to the first element only, as before, like in
+	 *  \c setCoordinatePolicy(POLAR, WRAP, LIMIT, WRAP).
+	 */
+	CoordinatePolicy & setAll(EdgePolicy::index_t policy);
+
 	inline
 	bool isSet(){
 		for (EdgePolicy::index_t p: tuple()){

@@ -30,7 +30,12 @@ The compiled binaries are in directory `bin/`.
 | Binary                 | Class                    | Topic                                          |
 | ---------------------- | ------------------------ | ---------------------------------------------- |
 | `FilePath-example`     | `drain::FilePath`        | Splitting and composing file paths             |
+| `Bank-example`         | `drain::Bank`            | Registry of cloneable classes (basis of commands) |
+| `Cloner-example`       | `drain::Cloner`          | Cloning of objects of unknown derived classes  |
+| `Command-example`      | `drain::Command`, `SimpleCommand`, `BasicCommand` | Command parameters, assignment and copying |
+| `CommandBank-example`  | `drain::CommandBank`, `Script`, `Program` | Command registry: keys, scripts, running, help |
 | `Flags-example`        | `drain::Flags`           | Bit-flag enumerations                          |
+| `Image-example`        | `drain::image::Image`, `Channel`, `ImageTray` | Geometry, types, channels, scaling, copying, overlap |
 | `ImageCodeMap-example` | `drain::ImageCodeMap`, `drain::Legend`, `drain::image::Palette`, `PaletteEntry` | Threshold-indexed code maps and palettes |
 | `JSONtree-example`     | `drain::JSONtree`        | JSON tree parsing and manipulation             |
 | `Proj6-example`        | `drain::Proj6`           | Map projections (PROJ library)                 |
@@ -41,11 +46,15 @@ The compiled binaries are in directory `bin/`.
 | `StringTools-example`  | `drain::StringTools`     | Split, trim and replace                        |
 | `StringWrapper-example` | `drain::StringWrapper`  | Strings that accept enum values                |
 | `TextStyle-example`    | `drain::TextStyle`       | Text colours and styles (VT100)                |
+| `Time-example`         | `drain::Time`            | Parsing and formatting of time                 |
 | `TreeHTML-example`     | `drain::TreeHTML`        | HTML element tree                              |
 | `TreeSLD-example`      | `drain::image::TreeSLD`  | Styled Layer Descriptor (GeoServer) tree       |
 | `TreeSVG-example`      | `drain::image::TreeSVG`  | SVG element tree                               |
 | `TreeXML-example`      | `drain::TreeXML`         | Generic XML element tree                       |
 | `TreeXML-GDAL-example` | `drain::image::TreeGDAL` | GDAL metadata XML tree                         |
+| `Type-example`         | `drain::Type`            | Type codes, conversions, limits, guessing from strings |
+| `VariableFormatter-example` | `drain::VariableFormatter` | Substring and printf-style value formatting |
+| `Variables-example`    | `drain::Variable`, `FlexibleVariable`, `Reference` | Fundamentals, and the HTML tables of the Doxygen documentation |
 | `XML-example`          | `drain::SelectXML`, `drain::ClassXML`, `drain::StringWrapper` | CSS selectors and enum-valued strings |
 
 Some examples include auxiliary files. For example, `src/ImageCodeMap-example.inc` is a palette
@@ -74,7 +83,7 @@ make clean
 ```
 
 Running `make tests` builds all programs and then calls each one with the
-argument `test`:
+argument `test`, in directory `out/`:
 
 ```bash
 bin/Flags-example test
@@ -85,6 +94,39 @@ bin/JSONtree-example test
 The `test` argument triggers a set of basic checks specific to that class.
 Running a program without arguments (or with other arguments) activates its
 interactive/exploratory mode instead.
+
+
+Output and documentation files
+------------------------------
+
+All the example and test programs of the three `unit-tests*` directories are run in directory `out/`
+(as are the programs of [cli-tests](../cli-tests/README.md) in their `env` directories): it is local, git-ignored and
+removed by `make clean`. Tests should not need to write files; if they do, they write to the current directory only,
+and remove the files when possible. (The directory could also be replaced by a link to a shared cache directory.)
+
+Some programs generate files *for the documentation*, for example the HTML tables included by Doxygen in the
+documentation of `Variable` (`\htmlinclude VariableT-ctors-Variable.html`). The convention follows cli-tests:
+
+| Directory    | Contents                                                                        |
+| ------------ | ------------------------------------------------------------------------------- |
+| `out/`       | what the programs generate (local, git-ignored)                                   |
+| `reference/` | certified correct outputs, in version control (like `env/*/reference/` in cli-tests) |
+| `doc/`       | a link to the Doxygen input directory (`../../doxygen`); the published files      |
+
+The tests never write to `reference/` or `doc/`. `Variables-example` generates the HTML tables to `out/` and
+compares the constructor tables byte by byte with `reference/` (and the reference with `doc/`, if it exists), so an
+unintended change in the HTML output, or in the behaviour of the Variable classes, is detected.
+When the change is intentional: review `out/`, then
+
+```bash
+make certify-html   # out/ -> reference/
+make doc-files      # reference/ -> doc/ (overwrites the published files; keep a copy)
+```
+
+The assignment tables (`VariableT-assign-*.html`) are not certified yet: the committed documentation differs from the
+current output (see the comment in `Variables-example.cpp`); only their generation is checked.
+Handle these files with care: they appear in the published documentation. NOTE: the directory `doxygen/` is
+currently not under version control, so `reference/` is the tracked copy; without `doc/` the comparison to it is skipped.
 
 
 Scope of XML-based tests
@@ -117,15 +159,33 @@ Sources in `src/*.cpp` are compiled against a drain static library built from
 the main project: `g++ -std=c++17 -O3 -Wall -fopenmp`.
 
 
-Future source directories
--------------------------
+Related test directories
+------------------------
 
-Additional source directories are planned:
+The programs of this directory are the *essential* ones: general, critical `drain` classes with nothing
+specific to weather radar. They are run on every release check, so they must be fast, deterministic, and
+need no data files or external services. Other kinds of unit tests are in sibling directories that share
+the conventions and the build rules ([../Makefile.unit](../Makefile.unit)):
 
-- **rack examples** — programs exercising Rack-specific classes (HDF5, ODIM,
-  products, …)
-- **extended tests** — more involved test programs that do not fit cleanly as
-  documentation examples
+| Directory                                       | Contents                                             | In routine `make tests`? |
+| ----------------------------------------------- | ---------------------------------------------------- | ------------------------ |
+| [unit-tests](.)                                 | general (`drain`) classes: essential, critical       | yes                      |
+| [unit-tests-rack](../unit-tests-rack/README.md)   | Rack-specific classes: ODIM, HDF5, quantities        | yes                      |
+| [unit-tests-extra](../unit-tests-extra/README.md) | general but experimental / not yet streamlined       | no (`make unit-tests-extra`) |
 
-These will sit alongside `src/` as sibling directories.  The Makefile will
-compile them the same way, picking up sources by wildcard.
+Rule of thumb: a class of namespace `drain` that Rack depends on goes here; a class of namespace `rack`
+(or anything that needs radar data) goes to `unit-tests-rack`; exploratory programs go to `unit-tests-extra`
+until they have been streamlined. The libdrain.a library used by the others is built here (`bin/libdrain.a`).
+
+
+Moving programs between the directories
+---------------------------------------
+
+A program is promoted from [unit-tests-extra](../unit-tests-extra/README.md) by moving its file
+(`git mv ../unit-tests-extra/src/NAME-example.cpp src/`) and removing `NAME-example` from `TESTED`
+in the extra Makefile. Nothing else is needed: the Makefile picks the sources by wildcard.
+Before moving, check that the program
+
+* supports `bin/NAME-example test` and exits with 0 when the checks pass;
+* writes no files (here programs are run in this directory, not in `out/`);
+* needs no input data (use [unit-tests-rack](../unit-tests-rack/README.md) for programs that read test data).

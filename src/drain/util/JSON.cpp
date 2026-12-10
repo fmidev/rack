@@ -98,7 +98,13 @@ void JSON::readValue(std::istream & istr, Castable & v, bool keepType){
 			const std::type_info & type = TypeUtils::guessType(value);
 			v.requestType(type);
 		}
-		v = value;
+		long long int hex = 0;
+		if (TypeUtils::parseHexadecimal(value, hex)){
+			v = hex; // Castable converts "0x1F" to 0, so convert explicitly
+		}
+		else {
+			v = value;
+		}
 		// mout.warn("Converted to numeric: str '", value, "' => ", v);
 		/*
 		mout.warn() << "Numeric: str '" << value <<"' => ";

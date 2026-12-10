@@ -6,15 +6,18 @@ help:
 
 #TESTS := static-tests unit-tests cli-tests python-tests
 # Static test currently excluded. Also, image-tests unimplemented.
-TESTS := unit-tests cli-tests python-tests
+TESTS := unit-tests unit-tests-rack cli-tests python-tests
 
-.PHONY: tests ${TESTS}
+# Not part of the routine run: experimental and not yet streamlined programs (run explicitly: make unit-tests-extra)
+EXTRA_TESTS := unit-tests-extra
+
+.PHONY: tests ${TESTS} ${EXTRA_TESTS}
 
 # Run all the tests
 tests: ${TESTS}
 
 # Handler
-${TESTS}:
+${TESTS} ${EXTRA_TESTS}:
 	@echo "=== $@ ==="
 	$(MAKE) -C $@ tests
 	@echo

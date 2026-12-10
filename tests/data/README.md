@@ -27,6 +27,15 @@ For more information:
 make help
 ```
 
+Small static data for unit tests
+--------------------------------
+
+Directory [static](./static/) contains a few small files that are stored in the repository
+(currently `volume-small.h5`, a three-sweep volume from Utajärvi, 2014-08-27 09:00 UTC).
+They are shared: the Rack-specific [unit tests](../unit-tests-rack/README.md) read them
+(path in environment variable `TEST_DATA`), and the cli-tests link them to their environments.
+Keep these files small and never modify them in tests.
+
 How the tests use the data
 --------------------------
 

@@ -179,6 +179,23 @@ void run_tests(){
 	std::cerr <<  '\n'; // TODO: remove
 
 
+	// Hexadecimal numbers are accepted as values (REVISED 2026); Castable cannot convert them, JSON::readValue does.
+	{
+		drain::Variable v;
+		drain::JSON::readValue("0x1F", v);
+		DRAIN_TEST("Hexadecimal value", expectEqual, (int)v, 31);
+		DRAIN_TEST("Hexadecimal value, type", expectTrue, v.getType() == typeid(int));
+		drain::JSON::readValue("-0x10", v);
+		DRAIN_TEST("Negative hexadecimal value", expectEqual, (int)v, -16);
+		drain::Variable w;
+		drain::JSON::readValue("0xFFFFFFFF", w);
+		DRAIN_TEST("Large hexadecimal value, long int", expectTrue, w.getType() == typeid(long int));
+		DRAIN_TEST("Large hexadecimal value", expectEqual, (long int)w, 4294967295L);
+		drain::Variable d;
+		drain::JSON::readValue("017", d);
+		DRAIN_TEST("Leading zero is not octal", expectEqual, (int)d, 17);
+	}
+
 	// Elementary tests - outputting data only.
 	DRAIN_TEST_SSTR("Empty structure", JSONtree(), "{}");
 	DRAIN_TEST_SSTR("Empty structure", JSONtree(), "{}");

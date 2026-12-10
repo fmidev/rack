@@ -369,6 +369,12 @@ public:
 		coordinatePolicy.set(policy);
 	}
 
+	/// Sets the same policy for all the four edges, see CoordinatePolicy::setAll(). (Except POLAR: x underflow only.)
+	inline
+	void setCoordinatePolicy(EdgePolicy::index_t policy){
+		coordinatePolicy.setAll(policy);
+	}
+
 	inline
 	void setCoordinatePolicy(EdgePolicy::index_t xUnderFlowPolicy, EdgePolicy::index_t yUnderFlowPolicy, EdgePolicy::index_t xOverFlowPolicy, EdgePolicy::index_t yOverFlowPolicy){
 		coordinatePolicy.set(xUnderFlowPolicy, yUnderFlowPolicy, xOverFlowPolicy, yOverFlowPolicy);

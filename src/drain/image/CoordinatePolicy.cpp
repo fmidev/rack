@@ -29,6 +29,7 @@ by the European Union (European Regional Development Fund and European
 Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 */
 
+#include <drain/Log.h>
 #include <drain/image/CoordinatePolicy.h>
 
 
@@ -50,6 +51,22 @@ const EdgePolicy::dict_t EdgePolicy::dict =  {  //drain::Static::get<coord_polic
 		{"MIRROR",    MIRROR},
 		{"POLAR",     POLAR},
 };
+
+CoordinatePolicy & CoordinatePolicy::setAll(EdgePolicy::index_t policy){
+
+	drain::Logger mout(getImgLog(), __FILE__, __FUNCTION__);
+
+	if (policy == EdgePolicy::POLAR){
+		// POLAR makes sense only for the x underflow; other edges are not touched.
+		xUnderFlowPolicy = policy;
+		mout.revised("single POLAR assigned to x underflow only; use setCoordinatePolicy(POLAR, y, xOver, yOver) to set the others");
+	}
+	else {
+		fill(policy);
+		mout.revised("single policy ", EdgePolicy::dict.getKey(policy), " assigned to all the four edges (earlier: x underflow only)");
+	}
+	return *this;
+}
 
 std::ostream & operator<<(std::ostream & ostr, const CoordinatePolicy & policy){
 

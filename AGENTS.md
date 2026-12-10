@@ -86,6 +86,13 @@ src/rack --version
   a warm run takes under a second). `make -C tests tests` also runs static-tests (cppcheck).
   For XML-based formats (HTML, SVG, GDAL metadata, SLD), unit tests cover element trees and short
   output strings only; syntax checking (`xmllint`) of complete files belongs to cli-tests.
+- C++ unit tests are in three directories with the same `NAME-example test` convention and shared rules
+  (`tests/Makefile.unit`): `tests/unit-tests` (general `drain` classes, essential), `tests/unit-tests-rack`
+  (Rack-specific classes: ODIM, HDF5, quantities; test data from `tests/data/static`, passed in `TEST_DATA`) and
+  `tests/unit-tests-extra` (experimental or not yet streamlined; not in the routine `make tests`; run with
+  `make -C tests unit-tests-extra`). Put a new test where the class belongs: namespace `drain` →
+  `unit-tests`, namespace `rack` or needs radar data → `unit-tests-rack`, exploratory → `unit-tests-extra`.
+  See the README of each directory.
 - C++ end-to-end: no unit tests for the `rack` executable itself. End-to-end checks need radar data, which is not stored in
   the repo but can mostly be fetched from public sources:
   - Doc-example tests run the examples in the `*.dox` pages, in working directories under
@@ -130,7 +137,7 @@ worse. Aim for code that fails loudly and clearly on bad input instead of guessi
   behavior. Say when a fix changes CLI behavior, output values, or metadata, and keep each fix in
   its own commit, separate from refactoring. Fixes in radar algorithms, image operators, and
   projections need agreement first.
-- **Regression checks**: for `drain` classes, add a unit test (`tests/unit-tests`); otherwise show that a fix
+- **Regression checks**: for `drain` classes, add a unit test (`tests/unit-tests`; for `rack` classes `tests/unit-tests-rack`); otherwise show that a fix
   works with a reproducing command line before and after the change, and state what you could not
   verify.
 

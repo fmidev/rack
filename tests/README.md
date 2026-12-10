@@ -12,7 +12,7 @@ make tests
 This runs all test suites in sequence via their standard `make tests` entry point:
 
 ```
-static-tests → unit-tests → cli-tests → python-tests
+static-tests → unit-tests → unit-tests-rack → cli-tests → python-tests
 ```
 
 Test data must be available first — see [Data](#data) below.
@@ -27,7 +27,9 @@ can be run standalone or through this top-level Makefile.
 | Directory                          | What it tests                              |
 | ---------------------------------- | ------------------------------------------ |
 | [static-tests](./static-tests/)    | C++ source analysis (no compilation)       |
-| [unit-tests](./unit-tests/)        | C++ library example programs               |
+| [unit-tests](./unit-tests/)        | C++ `drain` library: essential, general classes |
+| [unit-tests-rack](./unit-tests-rack/) | C++ Rack-specific classes (ODIM, HDF5, quantities) |
+| [unit-tests-extra](./unit-tests-extra/) | C++ experimental / not yet streamlined programs (not in the routine run) |
 | [image-tests](./image-tests/)      | Image operator output (pending)            |
 | [cli-tests](./cli-tests/)          | Command-line examples from the manual      |
 | [python-tests](./python-tests/)    | Python3 `rack` package                     |
@@ -50,6 +52,27 @@ as a sanity check.  See [unit-tests/README.md](./unit-tests/README.md).
 
 XML-based classes (HTML, SVG, GDAL metadata, SLD) are unit-tested only as element trees and short
 output strings; syntax checking (`xmllint`) of complete output files is done in cli-tests.
+
+
+### unit-tests-rack
+
+The same convention for the classes that are specific to weather radar data: ODIM paths and metadata,
+quantities and encodings, HDF5 reading and writing. Links the `drain` library of `unit-tests` and
+a Rack core library built from `src/data`, `src/hi5` and `src/radar`.
+Test data comes from `data/static` (variable `TEST_DATA`), the same files that cli-tests use.
+See [unit-tests-rack/README.md](./unit-tests-rack/README.md).
+
+
+### unit-tests-extra
+
+General (`drain`) programs that are experimental or not yet streamlined. Not run by the top-level `make tests`;
+run them with `make unit-tests-extra`. See [unit-tests-extra/README.md](./unit-tests-extra/README.md).
+
+
+The three `unit-tests*` directories share their build rules in [Makefile.unit](./Makefile.unit). All of them run their
+programs in a local, git-ignored directory `out/` (removed by `make clean`), like cli-tests do in their environments;
+files for the documentation are written only on purpose, see
+[unit-tests/README.md](./unit-tests/README.md#output-and-documentation-files).
 
 
 ### image-tests
