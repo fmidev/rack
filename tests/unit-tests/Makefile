@@ -27,7 +27,7 @@ $(OBJ_DIR)/%.o: src/%.cpp
 # After an intentional change: review the new tables in out/, then
 #   make certify-html   copy the new constructor tables from out/ to reference/ (certify them)
 #   make doc-files      publish the certified tables to doc/ (a link to the Doxygen input directory ../../doxygen);
-#                       OVERWRITES the files there (keep a copy: doxygen/ is not under version control)
+#                       OVERWRITES the files there (doxygen/ contents are git-ignored, generated)
 .PHONY: certify-html doc-files
 certify-html: run-Variables-example
 	cp -v out/VariableT-ctors-*.html reference/

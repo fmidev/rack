@@ -1,0 +1,4 @@
+# Generated documentation input (images, HTML tables) produced by the tests; may be emptied before a test run.
+# Only this file is version controlled, so that the directory exists.
+*
+!.gitignore

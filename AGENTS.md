@@ -34,7 +34,8 @@ visible to users need a deliberate decision.
 | [python/rack](python/rack) | Python package: subprocess-based wrapper and helper tools (statistics, composites, maps, gnuplot) |
 | [python/rack/core.py](python/rack/core.py) | **Generated** Python API for all Rack commands (see below) |
 | [python/rack/tests](python/rack/tests) | Python unit tests (`unittest`) |
-| [demo](demo) | Example shell scripts and `.cnf` files. These double as Doxygen example sources (`EXAMPLE_PATH`) |
+| [demo](demo) | OLD test and documentation generator: example shell scripts and `.cnf` files, also Doxygen example sources (`EXAMPLE_PATH`). To be fully replaced by [tests](tests) (cli-tests already partly do); until then a source of hairy example code to be streamlined into the new scheme |
+| [doxygen](doxygen) | Generated Doxygen input (images, HTML tables); produced by the tests, may be emptied before them. Contents are git-ignored |
 | [scripts](scripts) | Operational shell/Python helper scripts |
 | [palette](palette) | Color palettes (`palette-<QUANTITY>.txt`) |
 | [docs](docs) | **Generated** Doxygen HTML published as GitHub Pages. Do not edit by hand |

@@ -125,8 +125,9 @@ make doc-files      # reference/ -> doc/ (overwrites the published files; keep a
 
 The assignment tables (`VariableT-assign-*.html`) are not certified yet: the committed documentation differs from the
 current output (see the comment in `Variables-example.cpp`); only their generation is checked.
-Handle these files with care: they appear in the published documentation. NOTE: the directory `doxygen/` is
-currently not under version control, so `reference/` is the tracked copy; without `doc/` the comparison to it is skipped.
+Handle these files with care: they appear in the published documentation. The directory `doxygen/` (repository root)
+is tracked only as an empty directory (a `.gitignore`); its contents are generated and may be emptied before the tests,
+so `reference/` is the tracked, certified copy. Without `doc/` the comparison to the documentation is skipped.
 
 
 Scope of XML-based tests
