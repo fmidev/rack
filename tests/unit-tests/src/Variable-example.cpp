@@ -75,9 +75,8 @@ void run_tests(){
 		DRAIN_TEST("map: int array", expectEqual, m["third"].toStr(), "3,33");
 		DRAIN_TEST("map: array size", expectEqual, m["third"].getElementCount(), 2);
 		DRAIN_TEST("map: char array", expectEqual, m["fourth"].toStr(), "e,t,c");
-		// KNOWN ISSUE: a char array of a Variable is not quoted in the JSON layout ([e,t,c]), unlike std::vector<char>
-		// of Sprinter ([\"e\",\"t\",\"c\"]); the output is not valid JSON. Update the reference when fixed.
-		DRAIN_TEST_SSTR("map: json layout", m, "{\"first\":0.666667,\"fourth\":[e,t,c],\"second\":\"Kako\",\"third\":[3,33]}");
+		// REVISED: elements of a char array are quoted (earlier [e,t,c], not valid JSON), like std::vector<char> of Sprinter
+		DRAIN_TEST_SSTR("map: json layout", m, "{\"first\":0.666667,\"fourth\":[\"e\",\"t\",\"c\"],\"second\":\"Kako\",\"third\":[3,33]}");
 
 		drain::VariableMap m2;
 		drain::SmartMapTools::setValue(m2, "first", 1.2345);

@@ -568,6 +568,18 @@ std::ostream & operator<<(std::ostream & ostr, const ReferenceMap & rmap){
 	return ostr;
 }
 
+/// ADDED: Honours the layout requested, like drain::sprinter(rmap, Sprinter::jsonLayout). Earlier the generic version
+/// was used, which called the operator above, hence ignored the layout (JavaScript layout: keys not quoted, not valid JSON).
+/// The operator<< itself still uses jsLayout, ie. object literals of JavaScript, intentionally.
+template <>
+inline
+std::ostream & Sprinter::toStream(std::ostream & ostr, const ReferenceMap & rmap, const SprinterLayout & layout){
+	if (&layout == &UNSET_LAYOUT){
+		return Sprinter::mapToStream(ostr, rmap, jsLayout, rmap.getKeyList());
+	}
+	return Sprinter::mapToStream(ostr, rmap, layout, rmap.getKeyList());
+}
+
 /*
 template <class T>
 size_t ReferenceMap::serialize(const SmartMap<T> & smap, std::vector<char> & memory){

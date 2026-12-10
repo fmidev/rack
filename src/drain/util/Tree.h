@@ -569,7 +569,10 @@ public:
 			#else
 
 			//drain::Logger(__FILE__, __LINE__, __FUNCTION__).error("unimplemented code");
-			for (iterator it = children.begin(); it != children.end(); ++it){
+			// REVISED: the children of the parent (the owner of the leaf) are searched. Earlier, 'children' of this node
+			// were searched: erasing deeper than the first level did nothing, and, if the leaf key happened to match
+			// a first-level key, an iterator of the wrong container was passed to parent.children.erase() (undefined behaviour).
+			for (auto it = parent.children.begin(); it != parent.children.end(); ++it){
 				if (it->first == *pit){
 					// drain::Logger(__FILE__, __LINE__, __FUNCTION__).attention("deleting child: ", *pit);
 					parent.children.erase(it);

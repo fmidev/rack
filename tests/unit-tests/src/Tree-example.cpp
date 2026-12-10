@@ -175,13 +175,13 @@ void run_tests(){
 		DRAIN_TEST("getPaths", expectEqual, sstr.str(), "arto;arto/laponen;arto/mäki;arto/lava;");
 	}
 
-	// BUG (known, not fixed): Tree::erase() of the unordered tree searches the key from children of *this* instead of
-	// those of the parent node (see Tree.h, the loop 'for (iterator it = children.begin(); ...)'), hence erasing
-	// a descendant deeper than the first level does nothing; if the leaf key happens to equal a first-level key,
-	// an iterator of the wrong container is used (undefined behaviour). Update when fixed (expected: removed).
+	// REVISED: Tree::erase() of the unordered tree used to search the key from the children of *this* instead of
+	// those of the parent node, hence erasing a descendant deeper than the first level did nothing (and, if the leaf key
+	// equalled a first-level key, an iterator of the wrong container was used: undefined behaviour).
 	t.erase(path_t("arto/lava"));
-	DRAIN_TEST("erase deep path: not removed (!)", expectTrue, t.hasPath(path_t("arto/lava")));
+	DRAIN_TEST("erase deep path: removed", expectFalse, t.hasPath(path_t("arto/lava")));
 	DRAIN_TEST("erase deep path: sibling kept", expectTrue, t.hasPath(path_t("arto/laponen")));
+	DRAIN_TEST("erase deep path: parent kept", expectTrue, t.hasPath(path_t("arto")));
 
 	t.erase(path_t("arto"));
 	DRAIN_TEST("erase first level: removed", expectFalse, t.hasChild("arto"));

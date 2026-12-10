@@ -120,8 +120,12 @@ void run_tests(){
 	// Parameters
 	{
 		FuzzyStep<double> a(1.0, -1.0, 1.0, 0.0);
-		// NOTE: the keys are not quoted in the "json" layout of the parameter map (not valid JSON); update when fixed.
-		DRAIN_TEST("getParameters", expectEqual, drain::sprinter(a.getParameters(), drain::Sprinter::jsonLayout).str(), "{position:[1,-1],scale:1,bias:0}");
+		// REVISED: the requested layout is honoured (earlier the keys were not quoted in the json layout, because the
+		// ReferenceMap output operator, using the JavaScript layout, was called). The operator<< itself still gives JS: {position:...}
+		DRAIN_TEST("getParameters (json)", expectEqual, drain::sprinter(a.getParameters(), drain::Sprinter::jsonLayout).str(), "{\"position\":[1,-1],\"scale\":1,\"bias\":0}");
+		std::stringstream sstr;
+		sstr << a.getParameters();
+		DRAIN_TEST("getParameters (operator<<: JS layout)", expectEqual, sstr.str(), "{position:[1,-1],scale:1,bias:0}");
 	}
 }
 

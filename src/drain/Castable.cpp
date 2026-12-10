@@ -411,6 +411,20 @@ std::ostream & Sprinter::toStream(std::ostream & ostr, const drain::Castable & v
 		v.toStream(ostr, layout.stringChars.separator);
 		Sprinter::suffixToStream(ostr, layout.stringChars);
 	}
+	else if ((v.getElementCount() > 1) && (v.getType() == typeid(char))) {
+		// REVISED: elements of a char array (not a string) are quoted like single chars (and as in std::vector<char>),
+		// like ["e","t","c"]. Earlier they were not: [e,t,c], which is not valid JSON.
+		Sprinter::prefixToStream(ostr, layout.arrayChars);
+		for (size_t i = 0; i < v.getElementCount(); ++i){
+			if (i > 0){
+				Sprinter::separatorToStream(ostr, layout.arrayChars);
+			}
+			Sprinter::prefixToStream(ostr, layout.stringChars);
+			ostr << v.get<char>(i);
+			Sprinter::suffixToStream(ostr, layout.stringChars);
+		}
+		Sprinter::suffixToStream(ostr, layout.arrayChars);
+	}
 	else if (v.getElementCount() > 1) {
 		//const TypeLayout & l = layout.arrayChars;
 		Sprinter::prefixToStream(ostr, layout.arrayChars);
