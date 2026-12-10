@@ -25,7 +25,7 @@ if \c azSlots=1 , for example:
 
 \~conf{.sh}
 {
-  "workdir": "env/composite-fi",
+  "workdir": "env/overhanging",
   "tests": {
      "out/profile.mat": true
   }
@@ -33,7 +33,8 @@ if \c azSlots=1 , for example:
 \~
 
 \code{.sh}
-rack data/202609261800_radar.polar.fikor.h5 \
+# data/202609261800_radar.polar.fikor.h5 \
+rack volume-overhanging.h5 \
     --select quantity=DBZH,prf=SINGLE \
     --pVerticalProfile range=15000:210000,height=0:11000,levels=110,azm=130:170 \
     -o out/profile.mat
@@ -51,7 +52,7 @@ and aligns the plot on the right side of the radar image:
 
 \~conf{.sh}
 {
-  "workdir": "env/composite-fi",
+  "workdir": "env/overhanging",
   "append_args":"--SIZE 350,500",
   "tests": {
      "out/cappi-vpr.svg": true,
@@ -62,7 +63,7 @@ and aligns the plot on the right side of the radar image:
 \~
 
 \code{.sh}
-python3 -m rack.vpr data/202609261800_radar.polar.fikor.h5 \
+python3 -m rack.vpr volume-overhanging.h5 \
     --svgAlign RIGHT \
     --QUANTITY=DBZH --PRF=SINGLE \
     --AZM 130,170 --RANGE=15000,210000 \
@@ -83,7 +84,7 @@ as the background product. With \c --PRF=ANY both single and dual PRF sweeps are
 
 \~conf{.sh}
 {
-  "workdir": "env/composite-fi",
+  "workdir": "env/overhanging",
   "append_args":"--SIZE 350,500",
   "tests": {
      "out/vpr-dualpol.svg": true,
@@ -93,7 +94,7 @@ as the background product. With \c --PRF=ANY both single and dual PRF sweeps are
 \~
 
 \code{.sh}
-python3 -m rack.vpr data/202609261800_radar.polar.fikor.h5 \
+python3 -m rack.vpr volume-overhanging.h5 \
     --svgAlign RIGHT \
     --XRANGE=-5:15 --SIZE 600,800 \
     --QUANTITY=DBZH:TH --PRF=ANY \
@@ -134,7 +135,7 @@ on both sides of the radar site. Such a product is obtained and coloured as foll
 
 \~conf{.sh}
 {
-  "workdir": "env/composite-fi",
+  "workdir": "env/overhanging",
   "tests": {
      "out/pseudo-rhi-direct.png": true
   }
@@ -142,7 +143,8 @@ on both sides of the radar site. Such a product is obtained and coloured as foll
 \~
 
 \code{.sh}
-rack data/202609261800_radar.polar.fikor.h5 \
+# data/202609261800_radar.polar.fikor.h5
+rack volume-overhanging.h5 \
     --select quantity=DBZH,prf=SINGLE \
     --pPseudoRhi az_angle=150,range=-150000:250000,height=0:12000,beamWidth=1 \
     --paletteDefault \
@@ -150,6 +152,10 @@ rack data/202609261800_radar.polar.fikor.h5 \
 \endcode
 
 In the above, \c beamWidth is the virtual width of the radar beam, which determines how far from the beam centre the data is applied. 
+
+\image html  pseudo-rhi-direct.png "Simple raster image output of computed Pseudo-RHI." 
+\image latex pseudo-rhi-direct.png "Simple raster image output of computed Pseudo-RHI." width=0.8\textwidth
+
 
 \b Experimental. Using Rack Python API, the respective command line can be generated with:
 
@@ -174,7 +180,7 @@ combines the result with a radar image, where the azimuth of the intersection is
 
 \~conf{.sh}
 {
-  "workdir": "env/composite-fi",
+  "workdir": "env/overhanging",
   "append_args": "--SIZE 640,400",
   "tests": {
      "out/cappi-pseudo-rhi.svg": true,
@@ -184,7 +190,7 @@ combines the result with a radar image, where the azimuth of the intersection is
 \~
 
 \code{.sh}
-python3 -m rack.pseudorhi data/202609261800_radar.polar.fikor.h5 \
+python3 -m rack.pseudorhi volume-overhanging.h5 \
     --svgAlign LEFT \
     --QUANTITY=DBZH --PRF=SINGLE \
     --AZ_ANGLE 150 --RANGE=-150000,250000 --BEAM_WIDTH 1 \

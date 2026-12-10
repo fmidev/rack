@@ -36,8 +36,6 @@ reg = rack.prog.Register
 default_tiledir  = 'tiles/'
 default_tilename = '${what:date}${what:time}-GEOCONF={GEOCONF}_${NOD}-${what:product}-${what:prodpar}-${what:quantity}.h5'
 
-useGlobbing = True
-
 class scheme:
     TILE  = "TILE"
     TILED = "TILED"
@@ -95,6 +93,12 @@ def add_arguments(parser: argparse.ArgumentParser) -> argparse.ArgumentParser:
         "--OUTFILE",
         default="",
         help="Output file or basename. See --FORMATS")
+
+    parser.add_argument(
+        "--useGlobbing",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Expand glob patterns in input file arguments (default)")
     
 
     parser.add_argument(
@@ -561,7 +565,7 @@ def handle_infile(args, progBuilder: rack.core.Rack):
         logger.warning("No input files?")
         return
 
-    if useGlobbing:
+    if args.useGlobbing:
         globbed = apply_globbing(args.INFILE, args.INDIR)
         if globbed:
             logger.debug(f"Globbing expanded {len(args.INFILE)} pattern(s) to {len(globbed)} file(s)")

@@ -21,6 +21,17 @@ class TestComposer(unittest.TestCase):
 
     fmtCLI = rack.cmdline.RackFormatter(params_format="'{params}'", cmd_separator=" \\\n\t")
 
+    def test_use_globbing_option(self):
+        parser = rack.composite.build_parser()
+
+        default_args = parser.parse_args([])
+        enabled_args = parser.parse_args(["--useGlobbing"])
+        disabled_args = parser.parse_args(["--no-useGlobbing"])
+
+        self.assertTrue(default_args.useGlobbing)
+        self.assertTrue(enabled_args.useGlobbing)
+        self.assertFalse(disabled_args.useGlobbing)
+
     def test_basic(self):
         logger.warning("How!")
         parser:argparse.ArgumentParser = rack.composite.build_parser()
