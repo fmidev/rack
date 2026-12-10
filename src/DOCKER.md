@@ -97,7 +97,7 @@ Currently, this part is FMI specific and used only by the developers.
 make docker-image-push
 ```
 invoking:
-``
+```
 docker tag "rack_$(BASE_IMAGE):$(VERSION)" "quay.io/fmi/rack:$(VERSION)"
 docker login quay.io
 docker push "quay.io/fmi/rack:$(VERSION)"`
