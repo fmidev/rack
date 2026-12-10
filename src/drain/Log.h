@@ -952,6 +952,7 @@ protected:
 
 	template <level_t L>
 	Logger & initMessage(const Notification & notif){
+		this->flushPending(); // ADDED: a pending, never flushed message is reported, not wiped
 		this->notif_ptr = & notif;
 		this->level = L;
 		this->message.str("");
@@ -975,6 +976,9 @@ protected:
 
 	/// Picks message label from a dictionary.
 	Logger & initMessage(level_t level);
+
+	/// Reports a message that has been composed but not flushed (missing "mout.endl"), and clears it. Called by the destructor and initMessage().
+	void flushPending();
 
 	/*
 	inline

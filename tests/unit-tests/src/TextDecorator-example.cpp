@@ -32,7 +32,10 @@ pikamake.sh drain/examples/TextDecorator-example.cpp
 //#include <iostream>
 #include <sstream>
 
+#include <cstring>
+#include <drain/Log.h>
 #include <drain/util/TextDecorator.h>
+#include <drain/util/Test.h>
 
 template <typename T>
 void appendArg(std::stringstream & sstr, const T & arg){
@@ -51,7 +54,71 @@ void addText(std::stringstream & sstr, const T & arg, const TT &... args){
 
 
 
+void run_tests(){
+
+	drain::TextDecoratorVt100 d;
+	{
+		std::stringstream sstr;
+		d.begin(sstr);
+		DRAIN_TEST("empty decorator: no begin code", expectEqual, sstr.str(), "");
+		d.end(sstr);
+		DRAIN_TEST("end: reset code", expectEqual, sstr.str(), "\033[0m");
+	}
+	{
+		std::stringstream sstr;
+		d.set(drain::TextStyle::GREEN);
+		d.begin(sstr);
+		DRAIN_TEST("green: code", expectEqual, sstr.str(), "\033[32m");
+	}
+	{
+		std::stringstream sstr;
+		d.set(drain::TextStyle::BOLD, drain::TextStyle::GREEN);
+		d.begin(sstr);
+		DRAIN_TEST("bold+green: codes (style, colour)", expectEqual, sstr.str(), "\033[1;32m");
+	}
+	{
+		std::stringstream sstr;
+		d.set("UNDERLINE,GREEN");
+		d.begin(sstr);
+		DRAIN_TEST("set by string", expectEqual, sstr.str(), "\033[32;4m");
+	}
+	{
+		std::stringstream sstr;
+		d.begin(sstr, "CYAN");
+		DRAIN_TEST("begin(string): replaces the settings", expectEqual, sstr.str(), "\033[36m");
+	}
+	{
+		// KNOWN BUG: the colour is a single value, but appendCodes() splits it to bit flags (valuesToList).
+		// Colours with a value that is not a power of two (RED=3, YELLOW=5, BLUE=6, PURPLE=7, WHITE=9) give extra codes:
+		// RED = BLACK(30) + GRAY(37) + RED(31). Update when fixed (expected: 31).
+		std::stringstream sstr;
+		d.set(drain::TextStyle::RED);
+		d.begin(sstr);
+		DRAIN_TEST("red: extra codes (known bug)", expectEqual, sstr.str(), "\033[30;37;31m");
+	}
+	{
+		d.reset();
+		std::stringstream sstr;
+		d.begin(sstr);
+		DRAIN_TEST("reset: no code", expectEqual, sstr.str(), "");
+	}
+	{
+		d.reset();
+		d.add(drain::TextStyle::ITALIC);
+		d.add(drain::TextStyle::GREEN);
+		std::stringstream sstr;
+		d.begin(sstr);
+		DRAIN_TEST("add: accumulates", expectEqual, sstr.str(), "\033[3;32m");
+	}
+}
+
 int main(int argc, char **argv){
+
+	if ((argc == 2) && (strcmp(argv[1], "test") == 0)){
+		drain::getLog().setVerbosity(LOG_INFO);
+		run_tests();
+		return 0;
+	}
 
 	drain::TextStyleVT100 vt100; //(drain::TextStyle::BLUE, drain::TextStyle::UNDERLINE);
 

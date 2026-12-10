@@ -40,6 +40,8 @@
 
 #include <drain/util/Serializer.h>
 #include <drain/util/PythonSerializer.h>
+#include <drain/util/Test.h>
+#include <cstring>
 //#include "Serializer.h"
 
 
@@ -55,7 +57,45 @@ void test(const drain::Serializer & serializer, const T & value, const std::stri
 	// assert( s == expectedResult );
 }
 
+/// Serializes the value and compares to the expected result
+template <class T>
+void check(const std::string & title, const drain::Serializer & serializer, const T & value, const std::string & expected){
+	std::string s;
+	serializer.toStr(s, value);
+	DRAIN_TEST(title, expectEqual, s, expected);
+}
+
+void run_tests(){
+	drain::PythonSerializer pyser;
+
+	check("bool true", pyser, true, "True");
+	check("bool false", pyser, false, "False");
+	check("nullptr", pyser, nullptr, "None");
+	check("int", pyser, 0, "0");
+	check("double", pyser, 123.456, "123.456");
+	check("char", pyser, 'a', "'a'");
+	check("char array", pyser, "word", "'word'");
+	pyser.stringQuote = '"';
+	check("char array, double quotes", pyser, "word", "\"word\"");
+	pyser.stringQuote = '\'';
+	check("char array, single quotes", pyser, "word", "'word'");
+
+	check("list<const char *>", pyser, std::list<const char *>({"a", "bb", "123.45"}), "['a','bb','123.45']");
+	check("set<string>", pyser, std::set<std::string>({"a", "bb", "123.45"}), "{'123.45','a','bb'}"); // ordered by the set
+	check("pair", pyser, std::pair<char,std::string>('X', "pair.second"), "('X','pair.second')");
+	check("map<int,string>", pyser, std::map<int,std::string>({{67, "files"}, {26, "files"}}), "{26:'files',67:'files'}");
+	check("map<string,string>", pyser, std::map<std::string,std::string>({{"first", "name"}, {"second", "address"}}), "{'first':'name','second':'address'}");
+	pyser.stringQuote = '"';
+	check("map<string,string>, double quotes", pyser, std::map<std::string,std::string>({{"first", "name"}, {"second", "address"}}), "{\"first\":\"name\",\"second\":\"address\"}");
+}
+
 int main(int argc, char **argv){
+
+	if ((argc == 2) && (strcmp(argv[1], "test") == 0)){
+		drain::getLog().setVerbosity(LOG_INFO);
+		run_tests();
+		return 0;
+	}
 
 	/// Initialize with current time.
 

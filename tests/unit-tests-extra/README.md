@@ -51,8 +51,6 @@ Findings recorded while streamlining
   `VariableFormatter`, `Cloner`, `Bank`, `Command`, `CommandBank` (was `CommandBank2`) and `Variables`. Findings: `drain::Time` starts from the current time: a field missing from the input format (like seconds in `%Y%m%d%H%M`)
   keeps the current value, so `Time("201811162258", "%Y%m%d%H%M")` gives different seconds on each run.
   The test uses formats with `%S`.
-* Programs that abort in demo mode (checked with the argument `test`, which is not a valid input for them):
-  `Histogram-example`, `TextDecorator-example`. They are candidates for streamlining.
 * Candidates for promotion to `unit-tests`: see the list in the section below.
 * `test.h` is a small header of macros used by some of the programs (`TEST_EQUALITY`, ...), older than
   `drain/util/Test.h`.
@@ -69,8 +67,7 @@ Ordered by importance for Rack (the numbers are the lines in the original progra
    and `Variable-ctors-example` (412), an earlier generator of the HTML constructor tables, now superseded by
    `Variables-example` of `unit-tests` (which also compares the tables with `reference/`); candidate for removal.
 3. ~~Conversions and containers~~ (done: Castable, Caster, Convert, Dictionary, Path, Tree, UniTuple, PseudoTuple are in `unit-tests`).
-4. **Images and geometry:** `GeoFrame-example`, `Histogram-example`, `ImageConf-example`, `Distance-example`, `Fuzzy-example`.
-5. **Others:** `JSONreader-example`, `Serializer-example`, `StringMatcher-example`, `TextReader-example`, `TextDecorator-example`,
-   `Log-example`, `Zarr-example`.
+4. ~~Images and geometry~~ and 5. ~~others~~ (done: GeoFrame, Histogram, ImageConf, Distance, Fuzzy, JSONreader, Serializer, StringMatcher,
+   TextReader, TextDecorator and Log are in `unit-tests`). Left here: `Zarr-example` (experimental, kept on purpose).
 6. **Probably staying here:** `Som-example`, `Som-weighted-image-example`, `Neural-example`, `EM-example`
    (experimental algorithms; valuable but not critical).

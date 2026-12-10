@@ -68,6 +68,17 @@ The compiled binaries are in directory `bin/`.
 | `Tree-example`         | `drain::Tree`            | Tree types (ordered, multi), paths, erase |
 | `UniTuple-example`     | `drain::UniTuple`        | Tuple-like classes: geometry, range, point, rectangle |
 | `PseudoTuple-example`  | `drain::PseudoTuple`     | Struct members as tuple elements |
+| `GeoFrame-example`     | `drain::image::GeoFrame` | Projection, bounding boxes, pixel lookup |
+| `ImageConf-example`    | `drain::image::ImageConf` | Geometry, scaling, coordinate policy linked to maps |
+| `Distance-example`     | `drain::image::DistanceModel` | Distance transform chains for 4/8/16-connected topologies |
+| `Histogram-example`    | `drain::Histogram`       | Bins, container and image statistics |
+| `Fuzzy-example`        | `drain::FuzzyStep`, `Triangle`, `Bell`, ... | Fuzzy functions at characteristic points |
+| `Log-example`          | `drain::Log`, `Logger`   | Verbosity filtering, formats, exceptions |
+| `JSONreader-example`   | `drain::JSONreader`      | Reading values and arrays from JSON text |
+| `Serializer-example`   | `drain::PythonSerializer` | Python-syntax output of containers |
+| `StringMatcher-example` | `drain::StringMatcher`, `StringMatcherList` | Literal and regExp matching |
+| `TextReader-example`   | `drain::TextReader`      | Scanning segments and values from streams |
+| `TextDecorator-example` | `drain::TextDecorator`  | VT100 codes of text styles |
 | `Variables-example`    | `drain::Variable`, `FlexibleVariable`, `Reference` | Fundamentals, and the HTML tables of the Doxygen documentation |
 | `XML-example`          | `drain::SelectXML`, `drain::ClassXML`, `drain::StringWrapper` | CSS selectors and enum-valued strings |
 

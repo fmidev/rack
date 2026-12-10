@@ -41,10 +41,54 @@ REQUIRE: drain/image/{Geometry,CoordinatePolicy}.cpp
 #include <drain/image/ImageLike.h>
 #include <drain/util/VariableMap.h>
 #include <drain/util/ValueScaling.h>
+#include <drain/util/Test.h>
+#include <cstring>
 
 
+
+/// Image configuration members linked to a variable map (the way Rack exposes image properties).
+void run_tests(){
+
+	drain::image::ImageConf conf;
+	conf.setGeometry(100,200,3);
+	DRAIN_TEST("geometry: width", expectEqual, conf.area.width, 100);
+	DRAIN_TEST("geometry: height", expectEqual, conf.area.height, 200);
+	DRAIN_TEST("geometry: channels", expectEqual, conf.getChannelCount(), 3);
+
+	drain::FlexVariableMap map;
+	map["width"].link(conf.area.width);
+	map["scale"].link(conf.scale);
+	map["policy"].link(conf.coordinatePolicy.tuple());
+	map["type"] = std::string("test");
+	map["coeff"] = 123.456;
+	map["new"];
+
+	DRAIN_TEST("map: size", expectEqual, map.size(), 6);
+	DRAIN_TEST("linked width", expectEqual, (int)map["width"], 100);
+	DRAIN_TEST("linked policy: 4 elements", expectEqual, map["policy"].getElementCount(), 4);
+	DRAIN_TEST("linked policy: default", expectEqual, map["policy"].toStr(), "1,1,1,1");
+	DRAIN_TEST("internal string", expectEqual, map["type"].toStr(), "test");
+	DRAIN_TEST("internal double", expectEqual, (double)map["coeff"], 123.456);
+	DRAIN_TEST("entry without value: no elements", expectEqual, map["new"].getElementCount(), 0);
+	DRAIN_TEST_SSTR("map as JSON", map, "{\"coeff\":123.456,\"new\":null,\"policy\":[1,1,1,1],\"scale\":1,\"type\":\"test\",\"width\":100}");
+
+	// Assignment through the map changes the configuration, and vice versa
+	map["width"] = 321;
+	DRAIN_TEST("assign to link: configuration modified", expectEqual, conf.area.width, 321);
+	conf.setGeometry(10,20,1);
+	DRAIN_TEST("configuration modified: link follows", expectEqual, (int)map["width"], 10);
+	map["scale"] = 0.5;
+	DRAIN_TEST("assign scale", expectEqual, conf.scale, 0.5);
+	DRAIN_TEST("map follows scale", expectEqual, (double)map["scale"], 0.5);
+}
 
 int main(int argc, char **argv){
+
+	if ((argc == 2) && (strcmp(argv[1], "test") == 0)){
+		drain::getLog().setVerbosity(LOG_INFO);
+		run_tests();
+		return 0;
+	}
 
 	if (argc < 2){
 		std::cout << "Image test.";

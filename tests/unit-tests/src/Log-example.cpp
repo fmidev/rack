@@ -31,6 +31,8 @@
 #include <string.h>
 
 #include <drain/Log.h>
+#include <drain/util/Test.h>
+#include <sstream>
 
 
 void fnc1(drain::Log & log, int n = 1000){
@@ -53,7 +55,124 @@ void fnc1(drain::Log & log, int n = 1000){
 
 
 
+/// Messages written to a stringstream: filtering by verbosity, the format, exceptions.
+void run_tests(){
+
+	{
+		std::stringstream sstr;
+		drain::Log log(sstr, LOG_NOTICE);
+		DRAIN_TEST("verbosity", expectEqual, log.getVerbosity(), LOG_NOTICE);
+		{
+			drain::Logger mout(log, "File.cpp", "func");
+			mout.warn("Direct warning ", 5);
+			mout.note("note ", 1);
+			mout.info("hidden info");
+			mout.debug("hidden debug");
+			mout.ok("hidden ok");
+			mout.success("hidden success");
+			mout.special("special");
+			mout.attention("att");
+		}
+		// NOTE: the prefix "File:func:" appears only if the level of the message is more severe than the verbosity
+		// (not for the messages of the very level of verbosity: note, special)
+		DRAIN_TEST("verbosity NOTICE: filtering and format", expectEqual, sstr.str(),
+				"[    warn] File:func: Direct warning 5\n"
+				"[    note] note 1\n"
+				"[ special] special\n"
+				"[attention] File:func: att\n");
+
+		log.setVerbosity(LOG_ERR);
+		sstr.str("");
+		{
+			drain::Logger mout(log, "File.cpp", "func");
+			mout.warn("hidden");
+		}
+		DRAIN_TEST("verbosity ERR: warnings hidden", expectEqual, sstr.str(), "");
+	}
+
+	{
+		std::stringstream sstr;
+		drain::Log log(sstr, LOG_DEBUG);
+		{
+			drain::Logger mout(log, "File.cpp", "func");
+			mout.ok("ok");
+			mout.info("info");
+			mout.debug("dbg");
+			mout.debug2("hidden dbg2");
+			mout.reject("rej");
+			mout.accept("acc");
+			mout.pending("pend");
+			mout.fail("fail");
+			mout.advice("adv");
+			mout.revised("rev");
+			mout.experimental("exp");
+			mout.deprecating("dep");
+		}
+		DRAIN_TEST("verbosity DEBUG: all up to debug", expectEqual, sstr.str(),
+				"[      ok] File:func: ok\n"
+				"[    info] File:func: info\n"
+				"[   debug] dbg\n"
+				"[  reject] File:func: rej\n"
+				"[  accept] File:func: acc\n"
+				"[ pending] File:func: pend\n"
+				"[    fail] File:func: fail\n"
+				"[  advice] File:func: adv\n"
+				"[ revised] File:func: rev\n"
+				"[experimental] File:func: exp\n"
+				"[deprecating] File:func: dep\n");
+
+		// Stream style: ends with mout.endl. REVISED: without it the message is no more lost silently, but reported
+		// as INCOMPLETE (when the next message starts, or the Logger is destroyed), with the prefix of the Logger.
+		sstr.str("");
+		{
+			drain::Logger mout(log, "File.cpp", "func");
+			mout.note() << "lost" << 3;
+			mout.warn() << "w" << 1 << mout.endl;
+		}
+		DRAIN_TEST("stream style: unflushed message reported", expectEqual, sstr.str(),
+				"[INCOMPLETE] Unflushed message of [File:func], level NOTE (missing 'mout.endl'?): lost3\n"
+				"[    warn] File:func: w1\n");
+		sstr.str("");
+		{
+			drain::Logger mout(log, "File.cpp", "func");
+			mout.info() << "dropped"; // below verbosity: still reported, because it is a bug in the code
+		}
+		DRAIN_TEST("stream style: unflushed message reported at destruction", expectEqual, sstr.str(),
+				"[INCOMPLETE] Unflushed message of [File:func], level INFO (missing 'mout.endl'?): dropped\n");
+	}
+
+	// Errors throw an exception (if verbosity is above LOG_ERR); REVISED: the message no more ends with a VT100 reset
+	{
+		std::stringstream sstr;
+		drain::Log log(sstr, LOG_NOTICE);
+		std::string what;
+		try {
+			drain::Logger mout(log, "File.cpp", "func");
+			mout.error("boom");
+		}
+		catch (const std::exception & e){
+			what = e.what();
+		}
+		DRAIN_TEST("error: exception raised", expectEqual, what, "File:func: boom");
+	}
+
+	// Status dictionary
+	DRAIN_TEST("statusDict: error", expectEqual, drain::Log::statusDict.at(LOG_ERR), "ERROR");
+	DRAIN_TEST("statusDict: warning", expectEqual, drain::Log::statusDict.at(LOG_WARNING), "WARNING");
+	DRAIN_TEST("statusDict: note", expectEqual, drain::Log::statusDict.at(LOG_NOTICE), "NOTE");
+	DRAIN_TEST("statusDict: info", expectEqual, drain::Log::statusDict.at(LOG_INFO), "INFO");
+	DRAIN_TEST("statusDict: debug", expectEqual, drain::Log::statusDict.at(LOG_DEBUG), "DEBUG");
+	// REVISED: the key of level 0 was misspelled "EMERGENGY"
+	DRAIN_TEST("statusDict: emergency", expectEqual, drain::Log::statusDict.at(LOG_EMERG), "EMERGENCY");
+}
+
 int main(int argc, const char **argv){
+
+	if ((argc == 2) && (strcmp(argv[1], "test") == 0)){
+		drain::getLog().setVerbosity(LOG_INFO); // the global log, used by the test macros; the checks use their own Log objects
+		run_tests();
+		return 0;
+	}
 
 	//drain::getLog().setVerbosity(5);
 

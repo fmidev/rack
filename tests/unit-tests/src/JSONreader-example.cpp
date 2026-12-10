@@ -39,6 +39,8 @@ g + + -I. drain/examples/JSON-example.cpp drain/util/{JSON,JSONwriter,Caster,Cas
 #include <drain/TypeUtils.h>
 
 #include <drain/util/JSON.h>
+#include <drain/util/Test.h>
+#include <cstring>
 
 
 void demo(const std::string & arg){
@@ -50,7 +52,52 @@ void demo(const std::string & arg){
 }
 
 // CHECKED 2023/01
+/// Reads a JSON value to a Variable, and checks the type, element count and string form.
+void check(const std::string & title, const std::string & arg, const std::type_info & type, size_t count, const std::string & str){
+	drain::Variable v;
+	drain::JSON::readValue(arg, v);
+	DRAIN_TEST(title + ": type", expectTrue, v.getType() == type);
+	DRAIN_TEST(title + ": element count", expectEqual, v.getElementCount(), count);
+	DRAIN_TEST(title + ": value", expectEqual, v.toStr(), str);
+}
+
+/// Strings are stored as char arrays; the element count includes the terminating zero.
+void checkString(const std::string & title, const std::string & arg, const std::string & str){
+	drain::Variable v;
+	drain::JSON::readValue(arg, v);
+	DRAIN_TEST(title + ": is string", expectTrue, v.isString());
+	DRAIN_TEST(title + ": value", expectEqual, v.toStr(), str);
+}
+
+void run_tests(){
+	check("int", "123", typeid(int), 1, "123");
+	check("double", "12.345", typeid(double), 1, "12.345");
+	check("exponent", "1.23e+3", typeid(double), 1, "1230");
+	check("true", "true", typeid(bool), 1, "true");
+	check("false", "false", typeid(bool), 1, "false");
+	check("int array", "[12, 345]", typeid(int), 2, "12,345");
+	check("double array", "[0.7, 1.2, 3.45]", typeid(double), 3, "0.7,1.2,3.45");
+	check("bool array", "[true,false , true]", typeid(bool), 3, "true,false,true");
+	checkString("quoted number is a string", "\"123.45\"", "123.45");
+	checkString("string", "\"test string\"", "test string");
+	checkString("unquoted text", "abc", "abc");
+	checkString("number followed by text", "123.0abc", "123.0abc");
+
+	// Limitations (see the usage text): arrays of strings are not supported, and boolean arrays must be strictly 'true' / 'false'.
+	// KNOWN QUIRKS, pinned: in a mixed array, 'true' becomes 0, not 1; and in a pure bool array, 'truE' is read as false.
+	checkString("array of numbers and string: whole as string", "[1.23, \"456\"]", "1.23,\"456\"");
+	check("mixed bool and numbers", "[true, 123, 456.789]", typeid(double), 3, "0,123,456.789");
+	check("mixed number and bool", "[0, true, 456]", typeid(int), 3, "0,0,456");
+	check("bool array, not strict case", "[true,False,truE]", typeid(bool), 3, "true,false,false");
+}
+
 int main(int argc, char **argv){
+
+	if ((argc == 2) && (strcmp(argv[1], "test") == 0)){
+		drain::getLog().setVerbosity(LOG_INFO);
+		run_tests();
+		return 0;
+	}
 
 	if (argc <= 1){
 		std::cout << "JSON value reading demo (ie. not the whole tree). Use quotes for strings containing spaces.\n";

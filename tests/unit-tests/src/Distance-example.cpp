@@ -32,6 +32,9 @@
 //#include <drain/image/CoordinateHandler.h> // Coordinate(Overflow)Policy
 #include <drain/image/DistanceModelLinear.h>
 #include <drain/image/DistanceModelExponential.h>
+#include <drain/util/Test.h>
+#include <cmath>
+#include <cstring>
 
 /*
 void demo(drain::image::DistanceModel & model){
@@ -64,7 +67,93 @@ void demo2(const M & model){ // , drain::image::DistanceModel::topol_t t
 
 };
 
+template <class M>
+drain::image::DistanceNeighbourhood chain(M & model, const std::string & topology){
+	model.setTopology(topology);
+	drain::image::DistanceNeighbourhood nb;
+	model.createChain(nb, true);
+	return nb;
+}
+
+bool near(float a, float b, float tolerance = 1e-4){
+	return std::fabs(a - b) <= tolerance;
+}
+
+/// Distance models: neighbourhood chains of 4, 8 and 16-connected topologies.
+void run_tests(){
+
+	drain::image::DistanceModelLinear model;
+	model.setMax(255);
+	model.setRadius(3.0);
+
+	drain::image::DistanceModelExponential modelExp;
+	modelExp.setMax(255);
+	modelExp.setRadius(3.0);
+
+	DRAIN_TEST("radius (horizontal, forward)", expectEqual, model.getRadiusHorz().forward, 3.0f);
+	DRAIN_TEST("radius (vertical, backward)", expectEqual, model.getRadiusVert().backward, 3.0f);
+
+	// Linear: coefficient = max / radius * distance, here 255/3 = 85 for a unit step
+	{
+		drain::image::DistanceNeighbourhood nb = chain(model, "4-CONNECTED");
+		DRAIN_TEST("linear 4-conn: elements (half of the neighbours)", expectEqual, nb.size(), 2);
+		DRAIN_TEST("linear 4-conn: step (-1,0)", expectEqual, drain::sprinter(nb[0].diff).str(), "-1,0");
+		DRAIN_TEST("linear 4-conn: coeff", expectTrue, near(nb[0].coeff, 85.0f));
+	}
+	{
+		drain::image::DistanceNeighbourhood nb = chain(model, "8-CONNECTED");
+		DRAIN_TEST("linear 8-conn: elements", expectEqual, nb.size(), 4);
+		DRAIN_TEST("linear 8-conn: diagonal coeff", expectTrue, near(nb[0].coeff, 85.0f*std::sqrt(2.0f), 1e-3f));
+		DRAIN_TEST("linear 8-conn: straight coeff", expectTrue, near(nb[2].coeff, 85.0f));
+	}
+	{
+		drain::image::DistanceNeighbourhood nb = chain(model, "16-CONNECTED");
+		DRAIN_TEST("linear 16-conn: elements", expectEqual, nb.size(), 8);
+		DRAIN_TEST("linear 16-conn: knight move (-1,-2) coeff", expectTrue, near(nb[0].coeff, 190.066f, 1e-2f));
+	}
+
+	// Exponential: observed coefficient = 2^(-2*distance/radius), that is, the half-life is half of the radius
+	// (to be checked against the documentation of DistanceModelExponential)
+	{
+		drain::image::DistanceNeighbourhood nb = chain(modelExp, "4-CONNECTED");
+		DRAIN_TEST("exponential 4-conn: elements", expectEqual, nb.size(), 2);
+		DRAIN_TEST("exponential 4-conn: coeff", expectTrue, near(nb[0].coeff, std::pow(2.0f, -2.0f/3.0f), 1e-4f));
+	}
+	{
+		drain::image::DistanceNeighbourhood nb = chain(modelExp, "8-CONNECTED");
+		DRAIN_TEST("exponential 8-conn: elements", expectEqual, nb.size(), 4);
+		DRAIN_TEST("exponential 8-conn: diagonal coeff", expectTrue, near(nb[0].coeff, 0.520219f));
+	}
+	{
+		drain::image::DistanceNeighbourhood nb = chain(modelExp, "16-CONNECTED");
+		DRAIN_TEST("exponential 16-conn: elements", expectEqual, nb.size(), 8);
+		DRAIN_TEST("exponential 16-conn: knight move coeff", expectTrue, near(nb[0].coeff, 0.355837f));
+	}
+
+	// Printed form
+	{
+		drain::image::DistanceNeighbourhood nb = chain(model, "4-CONNECTED");
+		std::stringstream sstr;
+		for (const auto & e: nb){
+			sstr << e << ';';
+		}
+		DRAIN_TEST("printed chain", expectEqual, sstr.str(), "-1,+0: 85;+0,-1: 85;");
+	}
+
+	// NOTE: topology CONN_UNSET gives a warning ("illegal topology value") and an empty chain.
+	{
+		drain::image::DistanceNeighbourhood nb = chain(model, "CONN_UNSET");
+		DRAIN_TEST("unset topology: empty chain", expectEqual, nb.size(), 0);
+	}
+}
+
 int main(int argc, char **argv){
+
+	if ((argc == 2) && (strcmp(argv[1], "test") == 0)){
+		drain::getLog().setVerbosity(LOG_INFO);
+		run_tests();
+		return 0;
+	}
 
 	float radius = 10.0;
 

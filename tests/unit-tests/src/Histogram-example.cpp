@@ -39,6 +39,8 @@
 #include <drain/util/Histogram.h>
 #include <drain/image/Image.h>
 #include <drain/image/ImageFile.h>
+#include <drain/util/Test.h>
+#include <cstring>
 
 
 /*
@@ -67,7 +69,71 @@ void gnuplotDump(const drain::Histogram &h, std::ostream & ostr = std::cout){
 }
 
 
+/// Histogram of a few values: bins, statistics, scaling.
+void run_tests(){
+
+	drain::Histogram h(10);
+	DRAIN_TEST("size", expectEqual, h.getSize(), 10);
+	DRAIN_TEST("empty: sample count", expectEqual, h.getSampleCount(), 0);
+
+	h.setRange(0.0, 10.0);
+	// Each bin i covers [i, i+1[
+	for (double x: {1.0, 1.5, 2.2, 3.7, 3.9, 9.5}){
+		h.increment(x);
+	}
+	DRAIN_TEST("bins: bin 1 (two values)", expectEqual, h.getVector()[1], 2);
+	DRAIN_TEST("bins: bin 2", expectEqual, h.getVector()[2], 1);
+	DRAIN_TEST("bins: bin 3", expectEqual, h.getVector()[3], 2);
+	DRAIN_TEST("bins: bin 9", expectEqual, h.getVector()[9], 1);
+	DRAIN_TEST("bins: empty bin", expectEqual, h.getVector()[5], 0);
+
+	h.clearBins();
+	DRAIN_TEST("clearBins: bin 1", expectEqual, h.getVector()[1], 0);
+	DRAIN_TEST("clearBins: size unchanged", expectEqual, h.getSize(), 10);
+
+	// compute() of a container
+	std::vector<double> data = {1.0, 1.0, 2.0, 5.0, 5.0, 5.0};
+	h.setRange(0.0, 10.0);
+	h.compute(data);
+	DRAIN_TEST("compute: sample count", expectEqual, h.getSampleCount(), 6);
+	DRAIN_TEST("compute: bin 1", expectEqual, h.getVector()[1], 2);
+	DRAIN_TEST("compute: bin 5", expectEqual, h.getVector()[5], 3);
+	DRAIN_TEST("compute: min", expectEqual, h.getMin<double>(), 1.0);
+	DRAIN_TEST("compute: max", expectEqual, h.getMax<double>(), 5.0);
+	DRAIN_TEST("compute: sum", expectEqual, h.getSum<double>(), 1.0*2 + 2.0 + 5.0*3);
+	DRAIN_TEST("compute: mean", expectEqual, h.getMean<double>(), 19.0/6.0);
+
+	// Recommended sizes
+	DRAIN_TEST("recommended size: unsigned char", expectEqual, drain::Histogram::recommendSizeByType(typeid(unsigned char)), 256);
+	DRAIN_TEST("autoSize: unchanged if already set", expectEqual, h.autoSize(typeid(unsigned char)), 10);
+	drain::Histogram h0(0);
+	DRAIN_TEST("autoSize: set by type", expectEqual, h0.autoSize(typeid(unsigned char)), 256);
+
+	// Image: values 0..255 once each
+	drain::image::Image img;
+	img.setType<unsigned char>();
+	img.setGeometry(16, 16);
+	{
+		unsigned int i = 0;
+		for (auto & elem: img){
+			elem = (i++) & 0xff;
+		}
+	}
+	drain::Histogram hi(256);
+	hi.compute(img, img.getType());
+	DRAIN_TEST("image: sample count", expectEqual, hi.getSampleCount(), 256);
+	DRAIN_TEST("image: each bin has one", expectEqual, hi.getVector()[200], 1);
+	DRAIN_TEST("image: min", expectEqual, hi.getMin<int>(), 0);
+	DRAIN_TEST("image: max", expectEqual, hi.getMax<int>(), 255);
+}
+
 int main(int argc, char **argv){
+
+	if ((argc == 2) && (strcmp(argv[1], "test") == 0)){
+		drain::getLog().setVerbosity(LOG_INFO);
+		run_tests();
+		return 0;
+	}
 
 	drain::Logger mout(__FILE__);
 	drain::getLog().setVerbosity(8);

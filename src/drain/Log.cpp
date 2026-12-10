@@ -87,7 +87,7 @@ Log & getImgLog(){
 #define	LOG_DEBUG	7	// debug-level messages             //  Store variable
 */
 const Log::status_dict_t Log::statusDict = {
-		{LOG_EMERG, "EMERGENGY"},
+		{LOG_EMERG, "EMERGENCY"  /* REVISED: was misspelled "EMERGENGY" */},
 	//	{LOG_ALERT,   "ALERT"},
 	//	{2, "CRITICAL"},
 		{LOG_ERR,     "ERROR"},
@@ -210,7 +210,8 @@ void Log::flush(level_t level, const Notification & notif, const std::string & p
 	else if ((level <= LOG_ERR) && (level < (verbosityLevel))){
 		std::stringstream sstr2;
 		//sstr2 << sstr.rdbuf();
-		sstr2 << prefix << ':' << ' ' << sstr.str() << "\033[0m";
+		// REVISED: the exception text no more ends with the VT100 reset code "\033[0m" (it polluted what())
+		sstr2 << prefix << ':' << ' ' << sstr.str();
 		throw std::runtime_error(sstr2.str());
 	}
 
@@ -222,10 +223,32 @@ char Logger::MARKER = '@'; // for filtering output
 
 Logger::oper Logger::endl;
 
+void Logger::flushPending(){
+	// ADDED: a message that was composed but never flushed (a missing "mout.endl" or similar) is not lost silently,
+	// but reported with a special notification, including the prefix (file and function) stored at construction.
+	// It is always shown, because it indicates a bug in the code; level WARNING is used, because
+	// flushing at ERR level would throw an exception (and exit at EMERG), which is forbidden in a destructor.
+	try {
+		if ((notif_ptr != nullptr) && (message.rdbuf()->in_avail() > 0)){
+			static const Notification notif("INCOMPLETE", TextStyle::RED, TextStyle::BOLD);
+			std::stringstream sstr;
+			sstr << "Unflushed message of [" << prefix << "], level " << MapTools::get(Log::statusDict, level)
+					<< " (missing 'mout.endl'?): " << message.str();
+			monitor.flush(LOG_WARNING, notif, "", sstr);
+			message.str("");
+		}
+	}
+	catch (...) {
+		// Nothing can be done in a destructor.
+	}
+}
+
 Logger::~Logger(){
 	// Change absolute start time to elapsed time.
 	//timestamp(); // ?
 	endTiming();
+
+	flushPending();
 }
 
 
@@ -255,6 +278,7 @@ Logger & Logger::initMessage(level_t level){
 	//this->notif_ptr = & notif; // Log::getDict()[level];
 	static std::map<int,Notification> notifDict;
 
+	this->flushPending(); // ADDED: a pending, never flushed message is reported, not wiped
 	this->notif_ptr = & getNotif(level);
 	this->level = level;
 	this->message.str("");
