@@ -64,10 +64,10 @@ Candidates for streamlining
 Ordered by importance for Rack (the numbers are the lines in the original programs):
 
 1. ~~Command infrastructure~~ (done: `Cloner`, `Bank`, `Command`, `CommandBank` are in `unit-tests`).
-2. **Parameters and variables:** `Parameter-example` (622), `ParameterMap-example` (319), `ReferenceMap-example` (237),
-   `Variable-example` (259), `Variable-ctors-example` (412; writes an HTML table, see below), `FlexVariable-example` (221),
-   `SmartVariable-example` (278), `SmartMap-example` (337), `FlexMap-example` (236). The basis of all command parameters.
-   Several already contain `assert` statements to start from; the large files can be split.
+2. ~~Variables~~ (done: `Variable`, `FlexVariable`, `SmartVariable`, `SmartMap`, `FlexMap`, `ReferenceMap` are in `unit-tests`).
+   Left here: `Parameter-example` (622) and `ParameterMap-example` (319), considered experimental (not used in Rack code),
+   and `Variable-ctors-example` (412), an earlier generator of the HTML constructor tables, now superseded by
+   `Variables-example` of `unit-tests` (which also compares the tables with `reference/`); candidate for removal.
 3. **Conversions and containers:** `Castable-example`, `Caster-example`, `Convert-example`, `Dictionary-example`,
    `Path-example`, `Tree-example`, `UniTuple-example`, `PseudoTuple-example`.
 4. **Images and geometry:** `GeoFrame-example`, `Histogram-example`, `ImageConf-example`, `Distance-example`, `Fuzzy-example`.

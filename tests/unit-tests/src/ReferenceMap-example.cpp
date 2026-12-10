@@ -34,11 +34,127 @@
 //#include <drain/util/ReferenceMap.h>
 #include <drain/util/ReferenceMap.h>
 #include <drain/util/Rectangle.h>
+#include <drain/util/Test.h>
+#include <cstring>
 
 
 
+
+void run_tests(){
+
+	int i = 6;
+	float f = 0.0f;
+	std::string s="Hello, world!";
+	drain::UniTuple<double,3> tuple = {5.0, 123.45, 2.1};
+
+	struct person {
+		std::string name;
+		int id;
+		drain::UniTuple<double,3> tuple;
+		drain::Rectangle<float> rect;
+		drain::Range<float> range;
+	};
+
+	person p;
+	p.name = "Smith";
+	p.id = 18267;
+	p.tuple.set(1.0, 2.0, 3.0);
+	p.rect.set(20, 60, 30, 70);
+	p.range.min = 0.1;
+	p.range.max = 4.7;
+
+	drain::ReferenceMap r;
+	r.link("i", i, "count");
+	r.link("f", f=4.56f, "float");
+	r.link("s", s, "name");
+	r.link("v", tuple, "params").fillArray = true;
+	r.link("name", p.name);
+	r.link("id",   p.id);
+	r.link("vect", p.tuple);
+	r.link("range",p.range.tuple());
+
+	DRAIN_TEST("size", expectEqual, r.size(), 8);
+	DRAIN_TEST("int", expectEqual, (int)r["i"], 6);
+	DRAIN_TEST("tuple elements", expectEqual, r["v"].getElementCount(), 3);
+	DRAIN_TEST("struct member: name", expectEqual, r["name"].toStr(), "Smith");
+	DRAIN_TEST("struct member: range", expectEqual, r["range"].toStr(), "0.1,4.7");
+
+	r["i"] = 456.789;
+	DRAIN_TEST("assign double to int: truncated", expectEqual, i, 456);
+	r["v"] = 2.5;
+	DRAIN_TEST("fillArray: all elements set", expectEqual, (tuple[0] == 2.5) && (tuple[1] == 2.5) && (tuple[2] == 2.5), true);
+	p.tuple = {1.1, 2.1, 3.1};
+	DRAIN_TEST("reference follows target", expectEqual, r["vect"].get<double>(2), 3.1);
+
+	// copyStruct: references to another struct (default: values copied)
+	person pCopy;
+	pCopy.tuple = {333, 222, 111};
+	drain::ReferenceMap rCopy;
+	rCopy.copyStruct(r, p, pCopy);
+	DRAIN_TEST("copyStruct: size", expectEqual, rCopy.size(), 8);
+	DRAIN_TEST("copyStruct: name copied", expectEqual, pCopy.name, "Smith");
+	DRAIN_TEST("copyStruct: id copied", expectEqual, pCopy.id, 18267);
+	DRAIN_TEST("copyStruct: tuple copied", expectEqual, pCopy.tuple[1], 2.1);
+
+	// Copy and assignment of the map
+	drain::ReferenceMap r2(r);
+	// By design, the copy constructor copies only the separators, not the items
+	DRAIN_TEST("copy constructor: items not copied", expectEqual, r2.size(), 0);
+	drain::ReferenceMap r3;
+	r3 = r;
+	// Unlike the copy constructor, assignment copies the items
+	DRAIN_TEST("assignment: size", expectEqual, r3.size(), 8);
+	DRAIN_TEST("assignment: value", expectEqual, (int)r3["id"], 18267);
+	// keys are in the order of linking
+	DRAIN_TEST("keys", expectEqual, drain::sprinter(r.getKeyList()).str(), "[\"i\",\"f\",\"s\",\"v\",\"name\",\"id\",\"vect\",\"range\"]");
+
+	// LINK mode
+	struct record {
+		std::string s = "Hello, world!";
+		int i = 123;
+		float f = 4.567f;
+		bool flag = true;
+	};
+	record orig;
+	drain::ReferenceMap refOrig;
+	refOrig.link("i",    orig.i = 56);
+	refOrig.link("f",    orig.f = 78.9f);
+	refOrig.link("s",    orig.s = "ABC");
+	refOrig.link("flag", orig.flag = false);
+	int shared = 12345;
+	refOrig.link("outlier", shared);
+
+	record copy;
+	drain::ReferenceMap refCopy;
+	refCopy.copyStruct(refOrig, orig, copy, drain::ReferenceMap::LINK);
+	DRAIN_TEST("LINK: values copied", expectEqual, copy.i, 56);
+	refCopy["outlier"] = 129;
+	DRAIN_TEST("LINK: outlier (outside the struct) shared", expectEqual, shared, 129);
+	refCopy["i"] = 7;
+	DRAIN_TEST("LINK: copy modified", expectEqual, copy.i, 7);
+	DRAIN_TEST("LINK: original untouched", expectEqual, orig.i, 56);
+
+	// setValues
+	r.setValues("i=5,s=Test");
+	DRAIN_TEST("setValues: i", expectEqual, i, 5);
+	DRAIN_TEST("setValues: s", expectEqual, s, "Test");
+	bool thrown = false;
+	try {
+		r.setValues("unknown=1");
+	}
+	catch (const std::exception &e){
+		thrown = true;
+	}
+	DRAIN_TEST("setValues: unknown key", expectTrue, thrown);
+}
 
 int main(int argc, char **argv){
+
+	if ((argc == 2) && (strcmp(argv[1], "test") == 0)){
+		drain::getLog().setVerbosity(LOG_INFO);
+		run_tests();
+		return 0;
+	}
 
 
 	int i = 6;

@@ -35,6 +35,8 @@ REQUIRE: drain/{Castable,Caster,FlexibleVariable,Log,Reference,RegExp,Sprinter,S
 #include <drain/SmartMapTools.h>
 #include <drain/util/ReferenceMap.h>
 #include <drain/util/VariableMap.h>
+#include <drain/util/Test.h>
+#include <cstring>
 
 
 
@@ -52,16 +54,8 @@ void info(const drain::SmartMap<T> & m){
 	drain::Sprinter::toStream(std::cout, m, drain::Sprinter::jsonLayout);
 }
 
-// TEST
-template <>
-std::ostream & drain::Sprinter::basicToStream(std::ostream & ostr, const bool & x, const TypeLayout & myChars){
-	if (myChars.prefix)
-		ostr << myChars.prefix;
-	ostr << (x ? "Totta" : "Epätotta");
-	if (myChars.suffix)
-		ostr << myChars.suffix;
-	return ostr;
-}
+// (A test specialisation of Sprinter::basicToStream<bool>, printing "Totta"/"Epätotta", was removed:
+// in this program it changed the output of all bool values of the checks.)
 
 /*
 template <>
@@ -131,7 +125,109 @@ void test(const M & m, const std::string & expectation){
 
 }
 
+void run_tests(){
+
+	const drain::SprinterLayout & jsl = drain::Sprinter::jsonLayout;
+
+	std::map<std::string, int> eka = {{"a", 1}, {"b", 2}, {"c", 3}};
+	DRAIN_TEST("std::map to JSON", expectEqual, drain::sprinter(eka, jsl).str(), "{\"a\":1,\"b\":2,\"c\":3}");
+
+	std::map<std::string, int> toka = {{"d", 4}, {"e", 5}};
+	drain::SmartMapTools::setValue(eka, "b", 22);
+	DRAIN_TEST("setValue: existing key", expectEqual, eka["b"], 22);
+	drain::MapTools::setValues(eka, toka);
+	DRAIN_TEST("MapTools::setValues: new keys added", expectEqual, drain::sprinter(eka, jsl).str(), "{\"a\":1,\"b\":22,\"c\":3,\"d\":4,\"e\":5}");
+
+	drain::VariableMap vmap0;
+	vmap0["empty"];
+	vmap0["test"] = "kolme";
+	vmap0["other"] = 123;
+	vmap0["boolean"] = false;
+	DRAIN_TEST("VariableMap: size", expectEqual, vmap0.size(), 4);
+
+	drain::MapTools::setValues(vmap0, eka);
+	DRAIN_TEST("setValues(map): size", expectEqual, vmap0.size(), 9);
+	DRAIN_TEST("setValues(map): value", expectEqual, (int)vmap0["b"], 22);
+
+	drain::MapTools::setValues(vmap0, std::string("c=33,f=666"));
+	DRAIN_TEST("setValues(string): existing", expectEqual, (int)vmap0["c"], 33);
+	DRAIN_TEST("setValues(string): new", expectEqual, (int)vmap0["f"], 666);
+	DRAIN_TEST("setValues(string): size", expectEqual, vmap0.size(), 10);
+
+	drain::MapTools::setValues(vmap0, std::list<std::string>({"a","b"}), {2.34, 567.8});
+	// The existing entries are of type int, hence truncated
+	DRAIN_TEST("setValues(keys, values): first", expectEqual, vmap0["a"].toStr(), "2");
+	DRAIN_TEST("setValues(keys, values): second", expectEqual, vmap0["b"].toStr(), "567");
+
+	// Copying values between map types
+	drain::VariableMap vmap1;
+	drain::FlexVariableMap fmap;
+	int iflex = 123;
+	fmap["eka"].link(iflex);
+	drain::SmartMapTools::setValue(vmap1, "flex2", (const drain::Castable &)fmap["eka"]);
+	DRAIN_TEST("setValue(Castable): value", expectEqual, (int)vmap1["flex2"], 123);
+	drain::SmartMapTools::setCastableValues(vmap1, fmap);
+	DRAIN_TEST("setCastableValues: value", expectEqual, (int)vmap1["eka"], 123);
+	iflex = 5;
+	DRAIN_TEST("Copy is not linked", expectEqual, (int)vmap1["eka"], 123);
+
+	// Variable maps, with separator
+	int i = 123;
+	float f = 0.456789;
+	std::string s = "Hello, world!";
+	std::vector<float> v = {1.23, 4.56, 6.78};
+	drain::VariableMap vmap(',');
+	vmap["i"] = i;
+	vmap["f"] = f;
+	vmap["v"] = v;
+	vmap["s"] = s;
+	DRAIN_TEST("vmap: array", expectEqual, vmap["v"].toStr(), "1.23,4.56,6.78");
+	drain::Variable & vf = vmap["v"];
+	vf.setSeparator(':');
+	vf.setSize(2);
+	DRAIN_TEST("setSize shrinks", expectEqual, vf.getElementCount(), 2);
+	vf << f << f*2.0 << f*3.0;
+	// The original comment said "grows from 2 to 3 elements", but the three appended values are added to the two: 5
+	DRAIN_TEST("append grows", expectEqual, vf.getElementCount(), 5);
+
+	// Reference maps
+	drain::ReferenceMap rmap(',');
+	rmap.link("i", i);
+	rmap.link("f", f);
+	rmap.link("s", s);
+	DRAIN_TEST("rmap: hasKey", expectTrue, rmap.hasKey("i"));
+	DRAIN_TEST("rmap: no key", expectFalse, rmap.hasKey("x"));
+	DRAIN_TEST("rmap: get int", expectEqual, rmap.get("i", 0), 123);
+	DRAIN_TEST("rmap: get default", expectEqual, rmap.get("x", 7), 7);
+	rmap.setValues("s=Test,i=5,f=0.5");
+	DRAIN_TEST("rmap: setValues(string) i", expectEqual, i, 5);
+	DRAIN_TEST("rmap: setValues(string) f", expectEqual, f, 0.5f);
+	DRAIN_TEST("rmap: setValues(string) s", expectEqual, s, "Test");
+	rmap.setValues("2,0.25,New"); // in the order of linking: i, f, s
+	DRAIN_TEST("rmap: positional s", expectEqual, s, "New");
+	DRAIN_TEST("rmap: positional i", expectEqual, i, 2);
+	DRAIN_TEST("rmap: positional f", expectEqual, f, 0.25f);
+	{
+		bool thrown = false;
+		try {
+			rmap.setValues("nonexistent=1");
+		}
+		catch (const std::exception &e){
+			thrown = true;
+		}
+		DRAIN_TEST("rmap: unknown key rejected (strict)", expectTrue, thrown);
+	}
+	vmap.updateValues("i=9");
+	DRAIN_TEST("vmap: updateValues existing", expectEqual, (int)vmap["i"], 9);
+}
+
 int main(int argc, char **argv){
+
+	if ((argc == 2) && (strcmp(argv[1], "test") == 0)){
+		drain::getLog().setVerbosity(LOG_INFO);
+		run_tests();
+		return 0;
+	}
 
 	const drain::SprinterLayout & jsl = drain::Sprinter::jsonLayout;
 

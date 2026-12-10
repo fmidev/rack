@@ -1035,7 +1035,9 @@ protected:
 		// drain::Sprinter::toStream(sstr, *this, drain::Sprinter::plainLayout);
 		toStream(sstr);
 
-		if (inputSeparator && (getElementCount()>1)){
+		// REVISED: separator is added only if there is some content. Earlier test was (getElementCount()>1), but
+		// the count of a cleared string stays stale, so appending to a cleared string started with the separator.
+		if (inputSeparator && (sstr.tellp() > 0)){
 			sstr << inputSeparator;
 		}
 		sstr << x;

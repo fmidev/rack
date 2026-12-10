@@ -28,6 +28,8 @@
 #include <drain/FlexibleVariable.h>
 #include <drain/util/ReferenceMap.h>
 #include <drain/util/VariableMap.h>
+#include <drain/util/Test.h>
+#include <cstring>
 
 using namespace drain;
 
@@ -48,7 +50,99 @@ void info(const drain::Castable & c){
 /**
  *   FlexVariable combines behaviour of Variable and Referencer: it is like a Variable that can be relinked to an external variable.
  */
+/// Returns true if the function throws an exception.
+template <class F>
+bool throws(F func){
+	try {
+		func();
+	}
+	catch (const std::exception &e) {
+		return true;
+	}
+	return false;
+}
+
+/// Checks of the two modes of FlexibleVariable: own memory (Variable mode) and linked external memory (Reference mode).
+void run_tests(){
+
+	FlexibleVariable flex;
+
+	// PART 1: Variable mode
+	DRAIN_TEST("initially not linking", expectFalse, flex.isLinking());
+	flex = 12.5f;
+	DRAIN_TEST("float: type", expectTrue, flex.getType() == typeid(float));
+	DRAIN_TEST("float: value", expectEqual, (float)flex, 12.5f);
+	flex = 7;
+	DRAIN_TEST("int assigned to float: value", expectEqual, (float)flex, 7.0f);
+	flex = "hello";
+	DRAIN_TEST("non-numeric string assigned to float: 0 (type stays)", expectEqual, (float)flex, 0.0f);
+	flex.reset();
+	flex = "hello";
+	DRAIN_TEST("string assigned after reset: type", expectTrue, flex.isString());
+	DRAIN_TEST("string assigned after reset: value", expectEqual, flex.toStr(), "hello");
+
+	flex.reset();
+	flex.setType(typeid(double));
+	std::vector<double> dstVect(5, 12.34);
+	flex = dstVect;
+	DRAIN_TEST("vector assigned: count", expectEqual, flex.getElementCount(), 5);
+	DRAIN_TEST("vector assigned: element", expectEqual, flex.get<double>(4), 12.34);
+
+	// PART 2: Reference mode
+	float dstF = 456.789;
+	flex.link(dstF);
+	DRAIN_TEST("linked: isLinking", expectTrue, flex.isLinking());
+	DRAIN_TEST("linked: value", expectEqual, (float)flex, 456.789f);
+	flex = 2.5f;
+	DRAIN_TEST("linked: assignment goes to target", expectEqual, dstF, 2.5f);
+	flex = 3;
+	DRAIN_TEST("linked: int converted to target", expectEqual, dstF, 3.0f);
+	flex = "1.25";
+	DRAIN_TEST("linked: string converted to target", expectEqual, dstF, 1.25f);
+
+	// NOTE: linking a std::vector directly does not compile; use a pointer, type and count
+	std::vector<float> dstVec2(3, 1.0f);
+	flex.link(dstVec2.data(), typeid(float), dstVec2.size());
+	DRAIN_TEST("linked vector: count", expectEqual, flex.getElementCount(), 3);
+	flex = 5.0f;
+	DRAIN_TEST("linked vector: scalar assigned to first element only", expectEqual, (dstVec2[0] == 5.0f) && (dstVec2[1] == 1.0f), true);
+	flex.fillArray = true;
+	flex = 6.0f;
+	DRAIN_TEST("linked vector: fillArray sets all", expectEqual, (dstVec2[0] == 6.0f) && (dstVec2[2] == 6.0f), true);
+	flex.fillArray = false;
+
+	// NOTE (to be decided): setType() and setSize() of a linked FlexibleVariable throw nothing. The variable silently
+	// gets detached from the target and turns to an internal (Variable mode) one; the target is left intact.
+	{
+		float target = 456.789;
+		FlexibleVariable f2;
+		f2.link(target);
+		f2.setType(typeid(int));
+		DRAIN_TEST("linked + setType: detached, type changed", expectTrue, f2.getType() == typeid(int));
+		DRAIN_TEST("linked + setType: target untouched", expectEqual, target, 456.789f);
+		f2 = 5;
+		DRAIN_TEST("linked + setType: assignment no more goes to target", expectEqual, target, 456.789f);
+	}
+
+	// Original variable untouched by relinking
+	Variable v;
+	v = 0.12f;
+	flex.link(dstF);
+	flex = 9.0f;
+	DRAIN_TEST("unrelated variable unchanged", expectEqual, (float)v, 0.12f);
+	DRAIN_TEST("relinked: assignment goes to the new target", expectEqual, dstF, 9.0f);
+
+	flex.reset();
+	DRAIN_TEST("reset: not linking", expectFalse, flex.isLinking());
+}
+
 int main(int argc, char **argv){
+
+	if ((argc == 2) && (strcmp(argv[1], "test") == 0)){
+		drain::getLog().setVerbosity(LOG_INFO);
+		run_tests();
+		return 0;
+	}
 
 	if (argc < 2){
 		std::cout << "FlexMap demo\n";

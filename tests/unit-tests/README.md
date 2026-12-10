@@ -54,6 +54,12 @@ The compiled binaries are in directory `bin/`.
 | `TreeXML-GDAL-example` | `drain::image::TreeGDAL` | GDAL metadata XML tree                         |
 | `Type-example`         | `drain::Type`            | Type codes, conversions, limits, guessing from strings |
 | `VariableFormatter-example` | `drain::VariableFormatter` | Substring and printf-style value formatting |
+| `Variable-example`     | `drain::Variable`, `VariableMap` | Assignment, appending with separators, conversions, maps |
+| `FlexVariable-example` | `drain::FlexibleVariable` | Own memory (Variable mode) vs. linked external target (Reference mode) |
+| `SmartVariable-example` | `Variable`, `FlexibleVariable`, `Reference` | Initialisation and assignment from all kinds of sources |
+| `SmartMap-example`     | `drain::SmartMap`, `VariableMap`, `ReferenceMap` | Setting values by keys, strings and lists |
+| `FlexMap-example`      | `drain::FlexVariableMap` | Copying, assigning, importing and linking entries |
+| `ReferenceMap-example` | `drain::ReferenceMap`    | Linking struct members, copyStruct(), setValues() |
 | `Variables-example`    | `drain::Variable`, `FlexibleVariable`, `Reference` | Fundamentals, and the HTML tables of the Doxygen documentation |
 | `XML-example`          | `drain::SelectXML`, `drain::ClassXML`, `drain::StringWrapper` | CSS selectors and enum-valued strings |
 

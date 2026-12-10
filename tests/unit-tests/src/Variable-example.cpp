@@ -34,6 +34,8 @@
 #include <drain/TypeUtils.h>
 // #include <drain/Variable.h>
 #include <drain/util/VariableMap.h>
+#include <drain/util/Test.h>
+#include <cstring>
 
 template <class S, class T>
 void demo(const T & value){
@@ -59,7 +61,104 @@ void demo(const T & value){
 	//exit(-1);
 }
 
+/// Checks of Variable and VariableMap: assignment, appending, type conversions, maps.
+void run_tests(){
+
+	{
+		drain::VariableMap m;
+		m["first"]  = 2.0/3.0;
+		m["second"] = "Kako";
+		m["third"]  = {3, 33};
+		m["fourth"] = {'e','t','c'};
+		DRAIN_TEST("map: size", expectEqual, m.size(), 4);
+		DRAIN_TEST("map: string", expectEqual, m["second"].toStr(), "Kako");
+		DRAIN_TEST("map: int array", expectEqual, m["third"].toStr(), "3,33");
+		DRAIN_TEST("map: array size", expectEqual, m["third"].getElementCount(), 2);
+		DRAIN_TEST("map: char array", expectEqual, m["fourth"].toStr(), "e,t,c");
+		// KNOWN ISSUE: a char array of a Variable is not quoted in the JSON layout ([e,t,c]), unlike std::vector<char>
+		// of Sprinter ([\"e\",\"t\",\"c\"]); the output is not valid JSON. Update the reference when fixed.
+		DRAIN_TEST_SSTR("map: json layout", m, "{\"first\":0.666667,\"fourth\":[e,t,c],\"second\":\"Kako\",\"third\":[3,33]}");
+
+		drain::VariableMap m2;
+		drain::SmartMapTools::setValue(m2, "first", 1.2345);
+		drain::SmartMapTools::setValue(m2, "alue",  45678);
+		m2["third"] = {1.0, 2.34, 5.678};
+		DRAIN_TEST("map2: size", expectEqual, m2.size(), 3);
+		const std::map<std::string,drain::Variable> & stm = m;
+		m2.importMap(stm);
+		DRAIN_TEST("importMap: size", expectEqual, m2.size(), 5);
+		DRAIN_TEST("importMap: overwritten", expectEqual, m2["first"].toStr(), m["first"].toStr());
+		DRAIN_TEST("importMap: kept", expectEqual, m2["alue"].toStr(), "45678");
+		DRAIN_TEST("importMap: array", expectEqual, m2["third"].toStr(), "3,33");
+	}
+
+	{
+		drain::Variable v;
+		DRAIN_TEST("empty: no type", expectFalse, v.isValid());
+		v = 12.345678901234567890;
+		DRAIN_TEST("double: type", expectTrue, v.getType() == typeid(double));
+		// NOTE: conversion to string uses the default precision of 6 significant digits
+		DRAIN_TEST("double: to string", expectEqual, std::string(v), "12.3457");
+
+		drain::Variable v2(v);
+		DRAIN_TEST("copy: type", expectTrue, v2.getType() == typeid(double));
+		DRAIN_TEST("copy: value", expectEqual, (double)v2, (double)v);
+
+		v.setType(typeid(std::string));
+		DRAIN_TEST("setType(string): cleared", expectEqual, v.toStr(), "");
+		v << "Hello" << "world" << "everybody!";
+		DRAIN_TEST("append: default separator", expectEqual, v.toStr(), "Hello,world,everybody!");
+
+		v.setInputSeparator('\0');
+		v << 1.23f << 4.56 << "7.89";
+		DRAIN_TEST("append: no separator", expectEqual, v.toStr(), "Hello,world,everybody!1.234.567.89");
+
+		v.clear();
+		v.setInputSeparator(',');
+		v << 1.23f << 4.56 << "7.89";
+		DRAIN_TEST("append: after clear", expectEqual, v.toStr(), "1.23,4.56,7.89");
+
+		v2.setType(typeid(float));
+		v2 = "0.1,0.2,0.3";
+		DRAIN_TEST("float array from string: count", expectEqual, v2.getElementCount(), 3);
+		DRAIN_TEST("float array: element", expectEqual, (float)v2.get<float>(1), 0.2f);
+		v2 = v;
+		DRAIN_TEST("assign Variable: values", expectEqual, v2.toStr(), "1.23,4.56,7.89");
+
+		// Castable
+		double d = 123.4567;
+		drain::Castable castable(d);
+		d = 123.456;
+		v.setType(typeid(int));
+		v = castable;
+		DRAIN_TEST("from Castable: int", expectEqual, (int)v, 123);
+	}
+
+	// Round trips of the conversion demo()
+	{
+		drain::Variable b(typeid(bool));
+		b = "true";
+		DRAIN_TEST("bool from string", expectEqual, (bool)b, true);
+		b = 0;
+		DRAIN_TEST("bool from int", expectEqual, (bool)b, false);
+		drain::Variable i(typeid(int));
+		i = 7.8;
+		DRAIN_TEST("int from double (truncated)", expectEqual, (int)i, 7);
+		i = "42";
+		DRAIN_TEST("int from string", expectEqual, (int)i, 42);
+		drain::Variable s(typeid(std::string));
+		s = 12;
+		DRAIN_TEST("string from int", expectEqual, s.toStr(), "12");
+	}
+}
+
 int main(int argc, char **argv){
+
+	if ((argc == 2) && (strcmp(argv[1], "test") == 0)){
+		drain::getLog().setVerbosity(LOG_INFO);
+		run_tests();
+		return 0;
+	}
 
 	std::cout << "Variable map.\n";
 	drain::VariableMap m;

@@ -29,13 +29,63 @@
 #include <iterator>
 #include <drain/Reference.h>
 #include <drain/util/VariableMap.h>
+#include <drain/util/Test.h>
+#include <cstring>
 
 using namespace drain;
 
 /**
  *   FlexVariable combines behaviour of Variable and Referencer: it is like a Variable that can be relinked to an external variable.
  */
+void run_tests(){
+
+	double d = 456.789;
+	Reference r(d);
+	Variable v(typeid(float));
+	v << 1.2 << 3.45  << 6.789;
+	DRAIN_TEST("Variable: array", expectEqual, v.getElementCount(), 3);
+
+	FlexVariableMap m;
+	m["r"] = r;
+	m["v"] = v;
+	Reference r2;
+	m["r2"] = r2;
+	DRAIN_TEST("FlexVariableMap: size", expectEqual, m.size(), 3);
+	DRAIN_TEST("copied Reference: value", expectEqual, (double)m["r"], 456.789);
+	DRAIN_TEST("copied Variable: array", expectEqual, m["v"].getElementCount(), 3);
+	DRAIN_TEST("copied Variable: element", expectEqual, m["v"].get<float>(2), 6.789f);
+
+	FlexVariableMap m2(m);
+	DRAIN_TEST("copy constructor: size", expectEqual, m2.size(), 3);
+	DRAIN_TEST("copy constructor: value", expectEqual, (double)m2["r"], 456.789);
+
+	FlexVariableMap m3;
+	m3 = m;
+	DRAIN_TEST("assignment: size", expectEqual, m3.size(), 3);
+	DRAIN_TEST("assignment: array", expectEqual, m3["v"].getElementCount(), 3);
+
+	m2.clear();
+	DRAIN_TEST("clear", expectEqual, m2.size(), 0);
+	m2["new"] = 1234567;
+	int n = m2["new"];
+	DRAIN_TEST("new entry", expectEqual, n, 1234567);
+	m2["r"].link(n);
+	DRAIN_TEST("linked entry: value", expectEqual, (int)m2["r"], 1234567);
+	m2["r"] = 42;
+	DRAIN_TEST("linked entry: target modified", expectEqual, n, 42);
+
+	m2.importCastableMap(m);
+	DRAIN_TEST("importCastableMap: size", expectEqual, m2.size(), 4);
+	DRAIN_TEST("importCastableMap: array", expectEqual, m2["v"].getElementCount(), 3);
+}
+
 int main(int argc, char **argv){
+
+	if ((argc == 2) && (strcmp(argv[1], "test") == 0)){
+		drain::getLog().setVerbosity(LOG_INFO);
+		run_tests();
+		return 0;
+	}
 
 	if (argc < 2){
 		std::cout << "FlexMap demo\n";
