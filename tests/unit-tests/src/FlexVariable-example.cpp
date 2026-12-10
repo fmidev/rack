@@ -111,7 +111,7 @@ void run_tests(){
 	DRAIN_TEST("linked vector: fillArray sets all", expectEqual, (dstVec2[0] == 6.0f) && (dstVec2[2] == 6.0f), true);
 	flex.fillArray = false;
 
-	// NOTE (to be decided): setType() and setSize() of a linked FlexibleVariable throw nothing. The variable silently
+	// NOTE (to be decided): setType() and setSize() of a linked FlexibleVariable throw nothing (setType() logs a warning). The variable silently
 	// gets detached from the target and turns to an internal (Variable mode) one; the target is left intact.
 	{
 		float target = 456.789;

@@ -34,6 +34,8 @@ pikamake.sh drain/examples/Tree-example.cpp
 #include <drain/TypeUtils.h>
 #include <drain/util/TreeOrdered.h>
 #include <drain/util/TreeUnordered.h>
+#include <drain/util/Test.h>
+#include <cstring>
 
 template <class T>
 static
@@ -77,7 +79,122 @@ void test(std::stringstream & sstr, const std::string & comment = ""){ // const 
 }
 
 
+/// Builds the example tree and returns its dump.
+template <class TREE>
+std::string dumpExample(){
+
+	TREE html;
+	TREE & head = html.addChild("head");
+	head.addChild("title") = "Example";
+	TREE & body =  html.addChild("body");
+	TREE & h1   =  body.addChild("h1");
+	h1 = "Introduction";
+	h1.addChild("p") = "Hello!";
+	TREE & h2   =  body.addChild("h1");
+	h2 = "Discussion";
+	h2.addChild("p") = "Conclusion...";
+	h2.addChild("p") = "Acknowlegdements...";
+	h2.addChild("b") = "Goodbye!";
+	body.addChild("div") = "A footnote: ...";
+
+	std::stringstream sstr;
+	drain::TreeUtils::dump(html, sstr);
+	return sstr.str();
+}
+
+void run_tests(){
+
+	const std::string um  = dumpExample<drain::UnorderedMultiTree<std::string,false> >();
+	const std::string u   = dumpExample<drain::UnorderedTree<std::string,false> >();
+	const std::string om  = dumpExample<drain::OrderedMultiTree<std::string,false> >();
+	const std::string o   = dumpExample<drain::OrderedTree<std::string,false> >();
+	const std::string umj = dumpExample<drain::UnorderedMultiTree<std::string,true> >();
+	const std::string uj  = dumpExample<drain::UnorderedTree<std::string,true> >();
+	const std::string omj = dumpExample<drain::OrderedMultiTree<std::string,true> >();
+	const std::string oj  = dumpExample<drain::OrderedTree<std::string,true> >();
+
+	const auto count = [](const std::string & str, const std::string & sub){
+		size_t n = 0;
+		for (size_t pos = str.find(sub); pos != std::string::npos; pos = str.find(sub, pos + sub.length())){
+			++n;
+		}
+		return n;
+	};
+
+	// Unordered multi tree: insertion order and duplicate keys are retained (HTML-like)
+	DRAIN_TEST("UnorderedMultiTree: h1 twice", expectEqual, count(um, "h1 "), 2);
+	DRAIN_TEST("UnorderedMultiTree: p three times", expectEqual, count(um, "──p "), 3);
+	DRAIN_TEST("UnorderedMultiTree: order head < body", expectTrue, um.find("head") < um.find("body"));
+	DRAIN_TEST("UnorderedMultiTree: order title < div", expectTrue, um.find("title") < um.find("div"));
+	DRAIN_TEST("UnorderedMultiTree: node data", expectTrue, um.find("──h1 Introduction") != std::string::npos);
+
+	// Unique keys: later assignments of the same key replace the earlier ones; the dump keeps insertion order
+	DRAIN_TEST("UnorderedTree: h1 once", expectEqual, count(u, "h1 "), 1);
+	DRAIN_TEST("UnorderedTree: later data kept", expectTrue, u.find("h1 Discussion") != std::string::npos);
+	DRAIN_TEST("UnorderedTree: earlier data replaced", expectEqual, u.find("Introduction"), std::string::npos);
+	DRAIN_TEST("UnorderedTree: p once", expectEqual, count(u, "──p "), 1);
+	DRAIN_TEST("UnorderedTree: order head < body", expectTrue, u.find("head") < u.find("body"));
+
+	// Ordered trees: alphabetical order of keys
+	DRAIN_TEST("OrderedTree: order body < head", expectTrue, o.find("body") < o.find("head"));
+	DRAIN_TEST("OrderedTree: order b < p", expectTrue, o.find("──b ") < o.find("──p "));
+	DRAIN_TEST("OrderedTree: order div < h1", expectTrue, o.find("div") < o.find("h1"));
+	// NOTE: despite the name, OrderedMultiTree does NOT retain duplicate keys: the output is identical to OrderedTree
+	// (one h1, one p). Update when fixed (expected 2 and 3, as in UnorderedMultiTree).
+	DRAIN_TEST("OrderedMultiTree: h1 once (!)", expectEqual, count(om, "h1 "), 1);
+	DRAIN_TEST("OrderedMultiTree: same as OrderedTree (!)", expectEqual, om, o);
+
+	// JSON-like (second template argument true): a node has either data or children, so data of a parent is not printed
+	DRAIN_TEST("JSON-like multi: h1 twice", expectEqual, count(umj, "h1"), 2);
+	DRAIN_TEST("JSON-like multi: parent data not shown", expectEqual, umj.find("Introduction"), std::string::npos);
+	DRAIN_TEST("JSON-like multi: leaf data shown", expectTrue, umj.find("──title Example") != std::string::npos);
+	DRAIN_TEST("JSON-like unique: h1 once", expectEqual, count(uj, "h1"), 1);
+	DRAIN_TEST("JSON-like ordered multi: same as unique (!)", expectEqual, omj, oj);
+	DRAIN_TEST("JSON-like ordered: order body < head", expectTrue, oj.find("body") < oj.find("head"));
+
+	// Paths
+	typedef drain::UnorderedTree<std::string> tree_t;
+	typedef tree_t::path_t path_t;
+	tree_t t;
+	t("arto/laponen") = "12.21";
+	t("arto/mäki");
+	t("arto/lava") = "212";
+	DRAIN_TEST("path: hasPath", expectTrue, t.hasPath(path_t("arto/laponen")));
+	DRAIN_TEST("path: no such path", expectFalse, t.hasPath(path_t("arto/nobody")));
+	DRAIN_TEST("path: data", expectEqual, t("arto/laponen").data, "12.21");
+	DRAIN_TEST("path: intermediate nodes created", expectTrue, t.hasChild("arto"));
+
+	{
+		typedef std::list<path_t> pathlist_t;
+		pathlist_t paths;
+		drain::TreeUtils::getPaths(t, paths);
+		std::stringstream sstr;
+		for (const path_t & path: paths){
+			sstr << path << ';';
+		}
+		DRAIN_TEST("getPaths", expectEqual, sstr.str(), "arto;arto/laponen;arto/mäki;arto/lava;");
+	}
+
+	// BUG (known, not fixed): Tree::erase() of the unordered tree searches the key from children of *this* instead of
+	// those of the parent node (see Tree.h, the loop 'for (iterator it = children.begin(); ...)'), hence erasing
+	// a descendant deeper than the first level does nothing; if the leaf key happens to equal a first-level key,
+	// an iterator of the wrong container is used (undefined behaviour). Update when fixed (expected: removed).
+	t.erase(path_t("arto/lava"));
+	DRAIN_TEST("erase deep path: not removed (!)", expectTrue, t.hasPath(path_t("arto/lava")));
+	DRAIN_TEST("erase deep path: sibling kept", expectTrue, t.hasPath(path_t("arto/laponen")));
+
+	t.erase(path_t("arto"));
+	DRAIN_TEST("erase first level: removed", expectFalse, t.hasChild("arto"));
+	DRAIN_TEST("erase first level: subtree removed", expectFalse, t.hasPath(path_t("arto/laponen")));
+}
+
 int main(int argc, char **argv){
+
+	if ((argc == 2) && (strcmp(argv[1], "test") == 0)){
+		drain::getLog().setVerbosity(LOG_INFO);
+		run_tests();
+		return 0;
+	}
 
 	typedef typename drain::UnorderedTree<std::string>::path_t path_t;
 	path_t path;

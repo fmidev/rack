@@ -35,6 +35,8 @@
 #include <drain/Variable.h>
 // #include <drain/FlexibleVariable.h>
 #include <drain/Reference.h>
+#include <drain/util/Test.h>
+#include <cstring>
 
 namespace drain {
 
@@ -81,6 +83,63 @@ void check(const T1 & src, const char *truth){
 
 
 
+/// Converts the source to the type of the reference value and compares them (as a test).
+template <class T1, class T2>
+void expectConversion(const std::string & title, const T1 & src, const T2 & truth){
+	T2 dst;
+	drain::Convert::convert(src, dst);
+	DRAIN_TEST(title, expectEqual, dst, truth);
+}
+
+template <class T1>
+inline
+void expectConversion(const std::string & title, const T1 & src, const char *truth){
+	expectConversion(title, src, std::string(truth));
+}
+
+void run_tests(){
+
+	double d = 1.23456;
+	int    i = 32768;
+	std::string s = "Hello, world!";
+	const char cs[6] = "Test!";
+
+	expectConversion("double to double", d, d);
+	expectConversion("int to int", i, i);
+	expectConversion("string to string", s, s);
+	expectConversion("char array literal to string", "Hello, world!", "Hello, world!");
+
+	expectConversion("double to double (literal)", d, 1.23456);
+	expectConversion("double to string", d, "1.23456");
+	expectConversion("string to double", "1.23456", d);
+
+	expectConversion("int to string", i, "32768");
+	expectConversion("int to long", i, long(i));
+
+	expectConversion("char array to char array source", cs, "Test!");
+
+	expectConversion("bool true to string", true, "true");
+	expectConversion("bool false to string", false, "false");
+	expectConversion("string to bool true", "true", true);
+	expectConversion("string to bool false", "false", false);
+
+	expectConversion("bool true to int", true, 1);
+	expectConversion("bool false to int", false, 0);
+	expectConversion("int 0 to bool", 0, false);
+	expectConversion("int 1 to bool", 1, true);
+	expectConversion("double -12.345 to bool", -12.345, true);
+
+	drain::Variable v = 12345;
+	expectConversion("Variable to int", v, 12345);
+	expectConversion("Variable to string", v, "12345");
+	expectConversion("Variable to double", v, 12345.0);
+	expectConversion("Variable string to int", v.toStr(), 12345);
+
+	drain::Reference r(d);
+	expectConversion("Reference to double", r, d);
+	expectConversion("Reference string to double", r.toStr(), d);
+}
+
 /// Demonstrates usage of drain::Convert class.
 /**
 
@@ -89,6 +148,12 @@ void check(const T1 & src, const char *truth){
    \endcode
 */
 int main(int argc, char **argv){
+
+	if ((argc == 2) && (strcmp(argv[1], "test") == 0)){
+		drain::getLog().setVerbosity(LOG_INFO);
+		run_tests();
+		return 0;
+	}
 
 	drain::getLog().setVerbosity(10);
 	drain::Logger mout(__FILE__, __FUNCTION__);

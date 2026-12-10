@@ -30,6 +30,7 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 */
 
 
+#include "Log.h"
 #include "TypeUtils.h"
 #include "VariableBase.h"
 
@@ -37,6 +38,13 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 namespace drain {
 
 void VariableBase::setType(const std::type_info & t){ //, size_t n = 0
+
+	if (isLinking()){
+		// ADDED: warning. Forcing the type of a linked (FlexibleVariable) variable silently detaches it from the external
+		// target, which keeps its value. Detaching should be explicit (reset()); consider requestType() instead.
+		Logger mout(__FILE__, __FUNCTION__);
+		mout.warn("setType(", Type::call<drain::simpleName>(t), ") on a linking variable: detaching it from the external target");
+	}
 
 	reset(); // what if requested type already?
 

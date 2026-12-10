@@ -38,12 +38,13 @@
 #include <cassert>
 
 
-#include "test.h"
+#include <cstring>
 
 
 #include <drain/Log.h>
 #include <drain/Type.h>
 #include <drain/util/Path.h>
+#include <drain/util/Test.h>
 
 
 namespace drain {
@@ -72,89 +73,79 @@ struct TypeName<Path<T,SEP, ALEAD, AREPEAT, ATRAIL> > {
 
 void run_tests(){
 
-	//drain::Logger mout(__FILE__, __FUNCTION__);
-	drain::Logger mout(__FUNCTION__);
-
-	mout.note("Start");
-
-
 	typedef drain::Path<std::string,'/',true,true,true> path_t;
-	mout.info("Path type:", drain::TypeName<path_t>::str());
 
-	std::string dir = "/usr/local/lib/drain";
-	std::string filename = "libdrain.a";
-	// std::string dir = "/usr/local/lib/drain/libdrain.a";
-
-	//mout.info("Initial path str:", dir);
-	mout.note(dir);
+	const std::string dir = "/usr/local/lib/drain";
+	const std::string filename = "libdrain.a";
 	path_t p;
 
-	COMMENT("Empty path")
-	TEST_EQUALITY(p.str(), "")
+	DRAIN_TEST("empty path: str", expectEqual, p.str(), "");
+	DRAIN_TEST("empty path has no root", expectFalse, p.hasRoot());
 
-	COMMENT("Empty path has no root")
-	//EXPR(p.hasRoot())
-	TEST_EQUALITY(p.hasRoot(), false)
+	p.set(dir);
+	DRAIN_TEST("assign", expectEqual, p.str(), dir);
+	DRAIN_TEST("assign: size (root is an empty element)", expectEqual, p.size(), 5);
 
+	p.clear();
+	DRAIN_TEST("clear", expectEqual, p.str(), "");
 
-	COMMENT("Assign:")
-	EXPR(p.set(dir))
-	TEST_EQUALITY(p.str(), dir)
+	p.append(dir);
+	DRAIN_TEST("append to empty", expectEqual, p.str(), dir);
+	DRAIN_TEST("recognize root", expectTrue, p.hasRoot());
+	DRAIN_TEST("root as empty head element", expectEqual, p.front(), "");
+	DRAIN_TEST("tail", expectEqual, p.back(), "drain");
 
-	COMMENT("Clear:")
-	EXPR(p.clear())
-	TEST_EQUALITY(p.str(), "")
+	p.pop_front();
+	DRAIN_TEST("strip root: head", expectEqual, p.front(), "usr");
+	DRAIN_TEST("root missing", expectFalse, p.hasRoot());
+	p.ensureRoot();
+	DRAIN_TEST("root added back", expectTrue, p.hasRoot());
+	DRAIN_TEST("root added back: str", expectEqual, p.str(), dir);
 
-	COMMENT("Reassign (append to empty)")
-	EXPR(p.append(dir))
-	TEST_EQUALITY(p.str(), dir)
+	p.append(p.separator.character);
+	DRAIN_TEST("append trailing separator", expectEqual, p.str(), dir + p.separator.character);
 
-	COMMENT("Recognize root")
-	TEST_EQUALITY(p.hasRoot(), true)
+	p.append(p.separator.character);
+	p.append(p.separator.character);
+	p.trimTail(false);
+	DRAIN_TEST("trimTail: all separators except one removed", expectEqual, p.str(), dir);
 
-	COMMENT("Recognize root as an empty head element")
-	TEST_EQUALITY(p.front(), "")
+	p.append(filename);
+	DRAIN_TEST("append filename", expectEqual, p.str(), dir + p.separator.character + filename);
 
-	COMMENT("Recognize tail")
-	TEST_EQUALITY(p.back(), "drain")
+	// Variants of the demo main
+	const std::string pathStr = dir + '/' + filename;
+	path_t path;
+	path.set(pathStr);
+	DRAIN_TEST("set: size", expectEqual, path.size(), 6);
+	path.append("one", "two", "three");
+	DRAIN_TEST("append several", expectEqual, path.str(), pathStr + "/one/two/three");
 
-	// special tests
-	// TODO: if accepted
-	COMMENT("Strip root and recognize head")
-	EXPR(p.pop_front())
-	TEST_EQUALITY(p.front(), "usr")
+	path_t path2;
+	path2 = pathStr;
+	DRAIN_TEST("assign string", expectEqual, path2.str(), pathStr);
 
-	COMMENT("Recognize root missing")
-	TEST_EQUALITY(p.hasRoot(), false)
+	path.set(pathStr);
+	path.trimTail();
+	DRAIN_TEST("trimTail (some)", expectEqual, path.str(), pathStr);
+	path.set(pathStr + "///");
+	path.trimTail(true);
+	DRAIN_TEST("trimTail (full)", expectEqual, path.str(), pathStr);
 
-	COMMENT("Add root back")
-	EXPR(p.ensureRoot())
-	TEST_EQUALITY(p.hasRoot(), true)
-
-
-	COMMENT("Append trailing separator")
-	EXPR(p.append(p.separator.character))
-	TEST_EQUALITY(p.str(), dir+p.separator.character)
-
-	COMMENT("Append more separators, and remove all except one")
-	EXPR(p.append(p.separator.character))
-	EXPR(p.append(p.separator.character))
-	EXPR(p.trimTail(false))
-	TEST_EQUALITY(p.str(), dir)
-
-	COMMENT("Append filename")
-	EXPR(p.append(filename))
-	// TEST_EQUALITY(p.back(), filename)
-	TEST_EQUALITY(p.str(), dir+p.separator.character+filename)
-
-
-	// assert(p.str() == pathStr);
-
-
-
+	path.set(pathStr);
+	path2.clear();
+	path2.splice(path2.end(), path, --path.end());
+	DRAIN_TEST("splice: remaining", expectEqual, path.str(), dir);
+	DRAIN_TEST("splice: moved", expectEqual, path2.str(), filename);
 }
 
 int main(int argc, char **argv){
+
+	if ((argc == 2) && (strcmp(argv[1], "test") == 0)){
+		drain::getLog().setVerbosity(LOG_INFO);
+		run_tests();
+		return 0;
+	}
 
 	drain::Log & log = drain::getLog();
 	log.setVerbosity(6);

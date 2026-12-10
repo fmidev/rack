@@ -36,7 +36,7 @@ Usage
 ```bash
 make build         # compile all the programs
 make tests         # run the programs listed in TESTED
-make bin/Path-example && (cd out && ../bin/Path-example)   # run a single demo
+make bin/Som-example && (cd out && ../bin/Som-example)   # run a single demo
 make list
 make clean
 ```
@@ -68,8 +68,7 @@ Ordered by importance for Rack (the numbers are the lines in the original progra
    Left here: `Parameter-example` (622) and `ParameterMap-example` (319), considered experimental (not used in Rack code),
    and `Variable-ctors-example` (412), an earlier generator of the HTML constructor tables, now superseded by
    `Variables-example` of `unit-tests` (which also compares the tables with `reference/`); candidate for removal.
-3. **Conversions and containers:** `Castable-example`, `Caster-example`, `Convert-example`, `Dictionary-example`,
-   `Path-example`, `Tree-example`, `UniTuple-example`, `PseudoTuple-example`.
+3. ~~Conversions and containers~~ (done: Castable, Caster, Convert, Dictionary, Path, Tree, UniTuple, PseudoTuple are in `unit-tests`).
 4. **Images and geometry:** `GeoFrame-example`, `Histogram-example`, `ImageConf-example`, `Distance-example`, `Fuzzy-example`.
 5. **Others:** `JSONreader-example`, `Serializer-example`, `StringMatcher-example`, `TextReader-example`, `TextDecorator-example`,
    `Log-example`, `Zarr-example`.

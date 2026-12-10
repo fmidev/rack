@@ -40,6 +40,8 @@
 
 #include <drain/Dictionary.h>
 #include <drain/util/Flags.h>
+#include <drain/util/Test.h>
+#include <cstring>
 
 
 //#include <drain/util/Path.h> // Tree tests
@@ -62,6 +64,69 @@ void tests(){
 	cout << drain::sprinter(test) << endl;
 	cout << drain::sprinter((const dict_t::container_t &)test, "[=]", "/|\\") << endl;
 
+}
+
+void run_tests(){
+
+	typedef drain::Dictionary<std::string,int> dict_t;
+	dict_t dict({{"orange", 123}, {"apple", 4567}});
+
+	DRAIN_TEST("size", expectEqual, dict.size(), 2);
+	DRAIN_TEST("getValue", expectEqual, dict.getValue("orange"), 123);
+	DRAIN_TEST("getKey", expectEqual, dict.getKey(4567), "apple");
+	DRAIN_TEST("operator[]", expectEqual, dict["apple"], 4567);
+	// BUG (library): operator()(const V &) is declared to return const V& but returns getKey() (a K): it compiles only if K == V.
+	// Not tested here; should return const K &.
+	DRAIN_TEST("hasKey", expectTrue, dict.hasKey("apple"));
+	DRAIN_TEST("hasKey: missing", expectFalse, dict.hasKey("pear"));
+	DRAIN_TEST("hasValue", expectTrue, dict.hasValue(123));
+	DRAIN_TEST("hasValue: missing", expectFalse, dict.hasValue(1));
+
+	// Lenient mode (default): missing returns an empty (default) value
+	DRAIN_TEST("lenient getValue: missing key", expectEqual, dict.getValue("pear"), 0);
+	DRAIN_TEST("lenient getKey: missing value", expectEqual, dict.getKey(999), "");
+	{
+		bool thrown = false;
+		try {
+			dict.getValue("pear", false);
+		}
+		catch (const std::exception &e){
+			thrown = true;
+		}
+		DRAIN_TEST("strict getValue: missing key throws", expectTrue, thrown);
+		thrown = false;
+		try {
+			dict.getKey(999, false);
+		}
+		catch (const std::exception &e){
+			thrown = true;
+		}
+		DRAIN_TEST("strict getKey: missing value throws", expectTrue, thrown);
+	}
+
+	// Insertion order is preserved
+	DRAIN_TEST("keys", expectEqual, drain::sprinter(dict.getKeys()).str(), "[\"orange\",\"apple\"]");
+	DRAIN_TEST("values", expectEqual, drain::sprinter(dict.getValues()).str(), "[123,4567]");
+
+	dict.add("pear", 8);
+	DRAIN_TEST("add: size", expectEqual, dict.size(), 3);
+	dict.add("pear", 9);
+	DRAIN_TEST("add: duplicate keys allowed", expectEqual, dict.size(), 4);
+	DRAIN_TEST("duplicates: first value returned", expectEqual, dict["pear"], 8);
+	dict.set("pear", 10);
+	DRAIN_TEST("set: replaces the first", expectEqual, dict["pear"], 10);
+	DRAIN_TEST("set: size unchanged", expectEqual, dict.size(), 4);
+	dict.set("plum", 11);
+	DRAIN_TEST("set: adds a new key", expectEqual, dict.size(), 5);
+
+	DRAIN_TEST("output operator", expectEqual, drain::StringBuilder<>(dict_t({{"a", 1}, {"b", 2}})).str(), "a=1,b=2");
+
+	// NOTE: the copy constructor copies only the separator, not the entries (like that of ReferenceMap).
+	dict_t copy(dict);
+	DRAIN_TEST("copy constructor: entries not copied", expectEqual, copy.size(), 0);
+	dict_t assigned;
+	assigned = dict;
+	DRAIN_TEST("assignment: entries copied", expectEqual, assigned.size(), 5);
 }
 
 namespace drain {
@@ -108,6 +173,12 @@ public:
 }
 
 int main(int argc, char **argv){
+
+	if ((argc == 2) && (strcmp(argv[1], "test") == 0)){
+		drain::getLog().setVerbosity(LOG_INFO);
+		run_tests();
+		return 0;
+	}
 
 
 

@@ -28,6 +28,8 @@
 #include <iostream>
 
 #include <drain/PseudoTuple.h>
+#include <drain/util/Test.h>
+#include <cstring>
 
 /*
 template <typename T>
@@ -96,7 +98,63 @@ struct Ex3 {
 };
 
 
+/// Returns true if the function throws an exception.
+template <class F>
+bool throws(F func){
+	try {
+		func();
+	}
+	catch (const std::exception &e) {
+		return true;
+	}
+	return false;
+}
+
+void run_tests(){
+
+	typedef drain::PseudoTuple<Ex1,short int> tuple1sint;
+	tuple1sint t1int;
+	DRAIN_TEST("Ex1: size", expectEqual, t1int.size(), 1);
+	DRAIN_TEST("Ex1: value", expectEqual, t1int[0], 1);
+	t1int[0] = 7;
+	DRAIN_TEST("Ex1: assigned", expectEqual, t1int[0], 7);
+
+	typedef drain::PseudoTuple<Ex2> tuple2int;
+	tuple2int t2int;
+	DRAIN_TEST("Ex2: size", expectEqual, t2int.size(), 2);
+	DRAIN_TEST("Ex2: first", expectEqual, t2int[0], 1);
+	DRAIN_TEST("Ex2: second", expectEqual, t2int[1], 2);
+	DRAIN_TEST("Ex2: toStr", expectEqual, t2int.toStr(), "1,2");
+	t2int[1] = 22;
+	DRAIN_TEST("Ex2: member follows", expectEqual, t2int.b, 22);
+	int sum = 0;
+	for (tuple2int::const_iterator it = t2int.begin(); it != t2int.end(); ++it){
+		sum += *it;
+	}
+	DRAIN_TEST("Ex2: iteration", expectEqual, sum, 23);
+
+	typedef drain::PseudoTuple<Ex3,char> tuple3uchar;
+	tuple3uchar t3uchar;
+	DRAIN_TEST("Ex3: size", expectEqual, t3uchar.size(), 3);
+	DRAIN_TEST("Ex3: last", expectEqual, t3uchar[2], 'c');
+
+	// Struct of a wrong size
+	DRAIN_TEST("empty struct with N=1 is rejected", expectTrue, throws([](){
+		struct empty {};
+		drain::PseudoTuple<empty,int,1> errorTuple;
+	}));
+	DRAIN_TEST("struct Ex2 with N=4 is rejected", expectTrue, throws([](){
+		drain::PseudoTuple<Ex2,int,4> errorTuple;
+	}));
+}
+
 int main(int argc, char **argv){
+
+	if ((argc == 2) && (strcmp(argv[1], "test") == 0)){
+		drain::getLog().setVerbosity(LOG_INFO);
+		run_tests();
+		return 0;
+	}
 
 	typedef drain::PseudoTuple<Ex1,short int> tuple1sint;
 	tuple1sint t1int;

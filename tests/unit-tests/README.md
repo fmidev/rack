@@ -60,6 +60,14 @@ The compiled binaries are in directory `bin/`.
 | `SmartMap-example`     | `drain::SmartMap`, `VariableMap`, `ReferenceMap` | Setting values by keys, strings and lists |
 | `FlexMap-example`      | `drain::FlexVariableMap` | Copying, assigning, importing and linking entries |
 | `ReferenceMap-example` | `drain::ReferenceMap`    | Linking struct members, copyStruct(), setValues() |
+| `Castable-example`     | `drain::Castable`        | Typed access to any memory: assign, link, separators |
+| `Caster-example`       | `drain::Caster`          | Put/get of values across basic types |
+| `Convert-example`      | `drain::Convert`         | Conversions between basic types, strings, Variables |
+| `Dictionary-example`   | `drain::Dictionary`      | Key-value lookup in both directions |
+| `Path-example`         | `drain::Path`            | Paths: root, separators, append, splice |
+| `Tree-example`         | `drain::Tree`            | Tree types (ordered, multi), paths, erase |
+| `UniTuple-example`     | `drain::UniTuple`        | Tuple-like classes: geometry, range, point, rectangle |
+| `PseudoTuple-example`  | `drain::PseudoTuple`     | Struct members as tuple elements |
 | `Variables-example`    | `drain::Variable`, `FlexibleVariable`, `Reference` | Fundamentals, and the HTML tables of the Doxygen documentation |
 | `XML-example`          | `drain::SelectXML`, `drain::ClassXML`, `drain::StringWrapper` | CSS selectors and enum-valued strings |
 

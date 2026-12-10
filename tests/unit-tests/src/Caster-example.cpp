@@ -27,6 +27,8 @@ g++ -I. drain/examples/Caster-example.cpp drain/util/{Caster,RegExp}.cpp -o Cast
 #include <iostream>
 
 #include <drain/Caster.h>
+#include <drain/util/Test.h>
+#include <cstring>
 
 
 using namespace std;
@@ -130,7 +132,91 @@ void traverseAll(const T & value){
       caster.link(c2);
  */
 
+/// Checks of storing values to a Caster (linked to a buffer, string or another Caster) and retrieving them as other types.
+void run_tests(){
+
+	char buffer[sizeof(double)];
+	drain::Caster caster;
+	caster.link(buffer);
+
+	caster.setType(typeid(int));
+	caster.put(12345);
+	DRAIN_TEST("int: get<int>", expectEqual, caster.get<int>(), 12345);
+	DRAIN_TEST("int: get<double>", expectEqual, caster.get<double>(), 12345.0);
+	DRAIN_TEST("int: get<string>", expectEqual, caster.get<std::string>(), "12345");
+	DRAIN_TEST("int: get<bool>", expectEqual, caster.get<bool>(), true);
+	DRAIN_TEST("int: type", expectTrue, caster.getType() == typeid(int));
+
+	caster.put(0);
+	DRAIN_TEST("int 0: get<bool>", expectEqual, caster.get<bool>(), false);
+
+	caster.put(-0.7);
+	DRAIN_TEST("int <- double: truncated", expectEqual, caster.get<int>(), 0);
+	caster.put(3.99);
+	DRAIN_TEST("int <- double 3.99: truncated", expectEqual, caster.get<int>(), 3);
+
+	caster.put("678");
+	DRAIN_TEST("int <- char array", expectEqual, caster.get<int>(), 678);
+	caster.put(std::string("-9"));
+	DRAIN_TEST("int <- std::string", expectEqual, caster.get<int>(), -9);
+
+	caster.setType(typeid(double));
+	caster.put(-0.2191);
+	DRAIN_TEST("double: get<double>", expectEqual, caster.get<double>(), -0.2191);
+	DRAIN_TEST("double: get<float>", expectEqual, caster.get<float>(), -0.2191f);
+	DRAIN_TEST("double: get<int>", expectEqual, caster.get<int>(), 0);
+	DRAIN_TEST("double: get<string>", expectEqual, caster.get<std::string>(), "-0.2191");
+
+	caster.setType(typeid(float));
+	caster.put(true);
+	DRAIN_TEST("float <- bool", expectEqual, caster.get<float>(), 1.0f);
+
+	caster.setType(typeid(unsigned char));
+	caster.put(65);
+	DRAIN_TEST("unsigned char: get<int>", expectEqual, caster.get<int>(), 65);
+
+	caster.setType(typeid(char));
+	caster.put('a');
+	DRAIN_TEST("char: get<int>", expectEqual, caster.get<int>(), 97);
+	DRAIN_TEST("char: get<char>", expectEqual, caster.get<char>(), 'a');
+
+	caster.setType(typeid(bool));
+	caster.put(true);
+	DRAIN_TEST("bool: get<bool>", expectEqual, caster.get<bool>(), true);
+	DRAIN_TEST("bool: get<string>", expectEqual, caster.get<std::string>(), "true");
+	caster.put("false");
+	DRAIN_TEST("bool <- \"false\"", expectEqual, caster.get<bool>(), false);
+
+	// String target
+	std::string s;
+	caster.link(s);
+	caster.put(12345);
+	DRAIN_TEST("string <- int", expectEqual, s, "12345");
+	DRAIN_TEST("string: get<int>", expectEqual, caster.get<int>(), 12345);
+	caster.put("Hello, world!");
+	DRAIN_TEST("string <- char array", expectEqual, s, "Hello, world!");
+	caster.put(true);
+	// NOTE: unlike with a bool target (get<string>() gives "true"), a bool put to a string gives "1"
+	DRAIN_TEST("string <- bool", expectEqual, s, "1");
+
+	// Caster linked to another Caster
+	double d = 0.1234;
+	drain::Caster c2;
+	c2.link(d);
+	c2.put(45);
+	DRAIN_TEST("c2: target", expectEqual, d, 45.0);
+	caster.link(c2);
+	DRAIN_TEST("linked to Caster: type", expectTrue, caster.getType() == typeid(double));
+	DRAIN_TEST("linked to Caster: value", expectEqual, caster.get<int>(), 45);
+}
+
 int main(int argc, char **argv){
+
+	if ((argc == 2) && (strcmp(argv[1], "test") == 0)){
+		drain::getLog().setVerbosity(LOG_INFO);
+		run_tests();
+		return 0;
+	}
 
 	if (argc==1){
 		std::cout << "Usage: " << argv[0] << "<value> [<value2> <value3> ...]\n";
