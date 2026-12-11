@@ -83,12 +83,12 @@ void run_tests(){
 	checkString("unquoted text", "abc", "abc");
 	checkString("number followed by text", "123.0abc", "123.0abc");
 
-	// Limitations (see the usage text): arrays of strings are not supported, and boolean arrays must be strictly 'true' / 'false'.
-	// KNOWN QUIRKS, pinned: in a mixed array, 'true' becomes 0, not 1; and in a pure bool array, 'truE' is read as false.
+	// Limitations (see the usage text): arrays of strings are not supported (an array with a string element becomes one string).
+	// REVISED: in a mixed array, 'true' becomes 1 (earlier 0); and 'truE' is read as true (earlier false): bool words in any case.
 	checkString("array of numbers and string: whole as string", "[1.23, \"456\"]", "1.23,\"456\"");
-	check("mixed bool and numbers", "[true, 123, 456.789]", typeid(double), 3, "0,123,456.789");
-	check("mixed number and bool", "[0, true, 456]", typeid(int), 3, "0,0,456");
-	check("bool array, not strict case", "[true,False,truE]", typeid(bool), 3, "true,false,false");
+	check("mixed bool and numbers", "[true, 123, 456.789]", typeid(double), 3, "1,123,456.789");
+	check("mixed number and bool", "[0, true, 456]", typeid(int), 3, "0,1,456");
+	check("bool array, not strict case", "[true,False,truE]", typeid(bool), 3, "true,false,true");
 }
 
 int main(int argc, char **argv){
@@ -102,7 +102,7 @@ int main(int argc, char **argv){
 	if (argc <= 1){
 		std::cout << "JSON value reading demo (ie. not the whole tree). Use quotes for strings containing spaces.\n";
 		std::cout << "Limitations: drain::Variable supports arrays of base types only, not arrays of strings or arrays of arrays.\n";
-		std::cout << "Limitations: boolean array values must be strictly 'false' or 'true'.\n";  // Uses Type::guessType(value);
+		std::cout << "Limitations: arrays of strings are not supported. Bool words (true, false) are case-insensitive.\n";  // Uses Type::guessType(value);
 		std::cout << "Usage:\n  "  << argv[0] << " <value1> [<value2> <value3> ...] \n";  //
 		std::cout << "Example (JSON compliant):\n  " << argv[0] << " 123 12.345 1.23e+3 true false True '[12, 345]' '[0.7, 1.2, 3.45]' '\"123.45\"'   '\"test string\"'  " << std::endl;
 		std::cout << "Example (JSON lenient):\n  " << argv[0] << " '[true,false , true]' '[true,False,truE]' false,true '[true, 123, 456.789]' '[0, true, 456]'"  << std::endl;

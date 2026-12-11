@@ -65,30 +65,15 @@ void Caster::put(void *p, const char * x) const {
 				(this->putDouble)(p, y);
 			}
 			else if (t == typeid(bool)){
-				// TODO: test against "true" and "TRUE"
-				/*
+				// REVISED: "true" and "false" in any case (and surrounded by white space), as in TypeUtils::guessType().
+				// Earlier only "true", "True", "TRUE" and the corresponding false words; others like "truE" became false.
 				if (TypeUtils::trueRegExp.test(x)){
 					(this->putBool)(p, true);
+					return;
 				}
-				else if (TypeUtils::falseRegExp.test(x)){
+				if (TypeUtils::falseRegExp.test(x)){
 					(this->putBool)(p, false);
-				}
-				else {
-					(this->putBool)(p, atof(x));
-				}
-				*/
-				//static const std::list<std::string> trues = {"true", "True", "TRUE"};
-				for (std::string s: {"true", "True", "TRUE"}){
-					if (s == x){
-						(this->putBool)(p, true);
-						return;
-					}
-				}
-				for (std::string s: {"false", "False", "FALSE"}){
-					if (s == x){
-						(this->putBool)(p, false);
-						return;
-					}
+					return;
 				}
 				// else try to interpret as a number:
 				(this->putBool)(p, atof(x));

@@ -130,6 +130,19 @@ void JSON::readArray(const std::string & s, Castable & v){
 	const std::type_info & atype = TypeUtils::guessArrayType(values);
 	// Likewise, Type::getCompatibleType(typeid(bool), typeid(float));
 	v.requestType(atype);
+
+	// REVISED: in a numeric array, the words true and false are converted to 1 and 0. Earlier they became 0, as non-numeric strings.
+	if ((atype != typeid(bool)) && (atype != typeid(std::string))){
+		for (std::string & value: values){
+			if (TypeUtils::trueRegExp.test(value)){
+				value = "1";
+			}
+			else if (TypeUtils::falseRegExp.test(value)){
+				value = "0";
+			}
+		}
+	}
+
 	v = values;
 
 }
