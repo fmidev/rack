@@ -760,7 +760,20 @@ public:
 	std::istream & fromStream(std::istream & istr);
 
 
+	/// Converts the value to a string. Elements of an array are separated by a comma, always.
+	/**
+	 *  Legacy behaviour, kept as is: the output separator of this object (see getOutputSeparator()) is ignored,
+	 *  unlike in \c os << castable . Use toStr(char) to get the object's own separator or any other.
+	 */
 	std::string toStr() const;
+
+	/// Converts the value to a string, separating the elements of an array with the given character.
+	/**
+	 *  \param separator - the character between array elements; if the null char, getOutputSeparator() is used.
+	 *
+	 *  Strings (std::string, char arrays) are returned as such, as in toStr().
+	 */
+	std::string toStr(char separator) const;
 
 	/// Writes a string of type indentifier char and size in bytes, for example [C@8] for unsigned char and [s@16] for signed short int."
 	void typeInfo(std::ostream & ostr) const;

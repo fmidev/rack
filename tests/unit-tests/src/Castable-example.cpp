@@ -223,11 +223,16 @@ void run_tests(){
 		// Honouring it would change the output of all the arrays linked through a ReferenceMap (arraySeparator ':').
 		DRAIN_TEST("tuple: custom separator, toStr() unchanged", expectEqual, c.toStr(), "1,2,3");
 		DRAIN_TEST("tuple: custom separator, string conversion unchanged", expectEqual, std::string(c), "1,2,3");
+		// toStr(char): explicit separator; the null char means the object's own output separator
+		DRAIN_TEST("tuple: toStr(char) explicit", expectEqual, c.toStr(';'), "1;2;3");
+		DRAIN_TEST("tuple: toStr(null) uses the output separator", expectEqual, c.toStr('\0'), "1:2:3");
+		DRAIN_TEST("tuple: toStr(',') equals toStr()", expectEqual, c.toStr(','), c.toStr());
 		c.setSeparator(0);
 		sstr.str("");
 		sstr << c;
 		DRAIN_TEST("tuple: no separator in stream output", expectEqual, sstr.str(), "123");
 		DRAIN_TEST("tuple: no separator, toStr() unchanged", expectEqual, c.toStr(), "1,2,3");
+		DRAIN_TEST("tuple: no separator, toStr(null)", expectEqual, c.toStr('\0'), "123");
 	}
 
 	// Range tuple
