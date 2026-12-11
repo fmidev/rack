@@ -63,5 +63,5 @@ how:ACCnum=36
 how:camethod="MAXIMUM"
 how:nodes="eehar,eesur,fiika,nober,nohas,nohur,nosta,noand,nobml,nohgb,norsa,norst,dkbor,dkrom,dksin,dkste,dkvir,fianj,fikor,fikuo,filuo,fiuta,fivan,fivim,seang,searl,sease,sehud,sekir,sekkr,selek,selul,seosu,seovi,sevar,sevil"
 how:software="Rack_fmi.fi"
-how:sw_version="22.2"
+how:sw_version="22.2.0beta"
 how:tags=""dkbor":[421,1108]"dkrom":[220,1079]"dksin":[290,959]"dkste":[345,1088]"dkvir":[274,1039]"eehar":[717,873]"eesur":[746,922]"fianj":[779,783]"fiika":[668,743]"fikor":[632,835]"fikuo":[775,674]"filuo":[739,438]"fiuta":[738,570]"fivan":[721,824]"fivim":[684,667]"noand":[511,324]"nober":[758,246]"nobml":[170,800]"nohas":[636,251]"nohgb":[211,895]"nohur":[320,842]"norsa":[346,616]"norst":[421,411]"nosta":[202,673]"seang":[364,1032]"searl":[528,860]"sease":[537,992]"sehud":[499,752]"sekir":[602,413]"sekkr":[449,1044]"selek":[447,796]"selul":[632,540]"seosu":[456,653]"seovi":[548,639]"sevar":[375,927]"sevil":[465,944]"
