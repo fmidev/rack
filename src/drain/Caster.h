@@ -402,7 +402,14 @@ protected:
 		T x(0); // why (0) ?
 		std::stringstream sstr;
 		sstr << *(const std::string *)p;
-		sstr >> x;
+		// REVISED: a bool is read from "true"/"false" first (boolalpha), then as a number. Earlier "true" was read as false.
+		sstr >> std::boolalpha >> x;
+		if (sstr.fail()){
+			sstr.clear();
+			sstr.seekg(0);
+			x = T(0);
+			sstr >> std::noboolalpha >> x;
+		}
 		return x;
 	}
 

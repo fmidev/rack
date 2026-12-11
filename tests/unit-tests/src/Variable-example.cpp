@@ -154,6 +154,24 @@ void run_tests(){
 		s.clear();
 		s << false << true;
 		DRAIN_TEST("string, bools appended", expectEqual, s.toStr(), "false,true");
+		// REVISED: a char array holding "true" or "false" is equal to the corresponding bool (earlier, "true" != true)
+		drain::Variable ca;
+		ca = "true";
+		DRAIN_TEST("char array 'true' == true", expectTrue, ca == true);
+		DRAIN_TEST("char array 'true' != false", expectFalse, ca == false);
+		ca = "false";
+		DRAIN_TEST("char array 'false' == false", expectTrue, ca == false);
+		DRAIN_TEST("char array 'false' != true", expectFalse, ca == true);
+		ca = "1";
+		DRAIN_TEST("char array '1' == true", expectTrue, ca == true);
+		drain::Variable sb(typeid(std::string));
+		sb = "true";
+		DRAIN_TEST("std::string 'true' == true", expectTrue, sb == true);
+		DRAIN_TEST("std::string 'true' as bool", expectTrue, (bool)sb);
+		sb = "false";
+		DRAIN_TEST("std::string 'false' as bool", expectFalse, (bool)sb);
+		sb = "1";
+		DRAIN_TEST("std::string '1' as bool", expectTrue, (bool)sb);
 		drain::Variable cs;
 		cs.setType(typeid(std::string));
 		cs = std::string("x");

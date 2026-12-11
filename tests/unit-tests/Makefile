@@ -25,12 +25,12 @@ $(OBJ_DIR)/%.o: src/%.cpp
 # HTML tables of the Doxygen documentation (\htmlinclude in Variable and related headers).
 # The tests generate them to out/ and compare with the certified files in reference/ (see Variables-example).
 # After an intentional change: review the new tables in out/, then
-#   make certify-html   copy the new constructor tables from out/ to reference/ (certify them)
+#   make certify-html   copy the new constructor and assignment tables from out/ to reference/ (certify them)
 #   make doc-files      publish the certified tables to doc/ (a link to the Doxygen input directory ../../doxygen);
 #                       OVERWRITES the files there (doxygen/ contents are git-ignored, generated)
 .PHONY: certify-html doc-files
 certify-html: run-Variables-example
-	cp -v out/VariableT-ctors-*.html reference/
+	cp -v out/VariableT-ctors-*.html out/VariableT-assign-*.html reference/
 
 doc-files: reference
 	cp -v reference/VariableT-*.html doc/

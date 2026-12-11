@@ -551,7 +551,14 @@ public:
 			T x;
 			std::stringstream sstr;
 			sstr << getCharArray();
-			sstr >> x;
+			// REVISED: a bool is read from "true"/"false" first, then as a number (see Caster::getFromStringT)
+			sstr >> std::boolalpha >> x;
+			if (sstr.fail()){
+				sstr.clear();
+				sstr.seekg(0);
+				x = T();
+				sstr >> std::noboolalpha >> x;
+			}
 			return x;
 		}
 		else
@@ -633,7 +640,14 @@ public:
 		if (isCharArrayString()){ // 2024/04
 			std::stringstream sstr(getCharArray());
 			T c;
-			sstr >> c;
+			// REVISED: a bool is read from "true"/"false" first (boolalpha), as bool values are converted to such strings.
+			// Earlier, "true" was not understood and compared as false.
+			sstr >> std::boolalpha >> c;
+			if (sstr.fail()){ // not a word: for bool, try the numeric form "1" or "0" (for other types, repeat harmlessly)
+				sstr.clear();
+				sstr.seekg(0);
+				sstr >> std::noboolalpha >> c;
+			}
 			return (c == x);
 		}
 		else {

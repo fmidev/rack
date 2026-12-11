@@ -139,7 +139,7 @@ documentation of `Variable` (`\htmlinclude VariableT-ctors-Variable.html`). The 
 | `doc/`       | a link to the Doxygen input directory (`../../doxygen`); the published files      |
 
 The tests never write to `reference/` or `doc/`. `Variables-example` generates the HTML tables to `out/` and
-compares the constructor tables byte by byte with `reference/` (and the reference with `doc/`, if it exists), so an
+compares the constructor and assignment tables byte by byte with `reference/` (and the reference with `doc/`, if it exists), so an
 unintended change in the HTML output, or in the behaviour of the Variable classes, is detected.
 When the change is intentional: review `out/`, then
 
@@ -148,8 +148,9 @@ make certify-html   # out/ -> reference/
 make doc-files      # reference/ -> doc/ (overwrites the published files; keep a copy)
 ```
 
-The assignment tables (`VariableT-assign-*.html`) are not certified yet: the committed documentation differs from the
-current output (see the comment in `Variables-example.cpp`); only their generation is checked.
+The assignment tables (`VariableT-assign-*.html`) are certified like the constructor tables. The certified version differs from
+the earlier documentation: a bool is shown as "true"/"false" (not "1"/"0") in a string cell, and the row of `void * nullptr`
+is a single cell (the variable becomes empty, type void) instead of a junk cell for each type.
 Handle these files with care: they appear in the published documentation. The directory `doxygen/` (repository root)
 is tracked only as an empty directory (a `.gitignore`); its contents are generated and may be emptied before the tests,
 so `reference/` is the tracked, certified copy. Without `doc/` the comparison to the documentation is skipped.
