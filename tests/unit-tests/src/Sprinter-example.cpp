@@ -87,10 +87,15 @@ void run_tests(){
 	// Layouts
 	const std::map<std::string, unsigned short> m = {{"A",1}, {"b", 23}, {"c", 456}};
 	DRAIN_TEST("default: map", expectEqual, drain::sprinter(m).str(), "{\"A\":1,\"b\":23,\"c\":456}");
-	// BUG (known): the fourth argument of sprinter(m, "|,|", "{,}", "<:>", "''"), meant for quoting keys,
-	// is not applied; the output has no quotes. The test below records the current (faulty) behaviour.
-	// Expected would be quoted keys, like {'A':1,...} -- update the reference when fixed.
+	// The fourth argument of sprinter(m, "|,|", "{,}", "<:>", "''") is for string values, not for keys, so it does not show here:
+	// the values of m are numbers. Keys have a layout of their own, the fifth argument.
 	DRAIN_TEST("custom chars: map", expectEqual, drain::sprinter(m, "|,|", "{,}", "<:>", "''").str(), "{<A:1>,<b:23>,<c:456>}");
+	DRAIN_TEST("custom chars: map, quoted keys", expectEqual, drain::sprinter(m, "|,|", "{,}", "<:>", "''", "\"\"").str(), "{<\"A\":1>,<\"b\":23>,<\"c\":456>}");
+	{
+		const std::map<std::string, std::string> ms = {{"A","x"}, {"b","y"}};
+		DRAIN_TEST("custom chars: map of strings, quoted values", expectEqual, drain::sprinter(ms, "|,|", "{,}", "<:>", "''").str(), "{<A:'x'>,<b:'y'>}");
+		DRAIN_TEST("custom chars: map of strings, quoted keys and values", expectEqual, drain::sprinter(ms, "|,|", "{,}", "<:>", "''", "``").str(), "{<`A`:'x'>,<`b`:'y'>}");
+	}
 	test("emptyLayout: map", drain::Sprinter::emptyLayout, m, "A1b23c456");
 	test("plainLayout: map", drain::Sprinter::plainLayout, m, "A,1,b,23,c,456");
 	test("defaultLayout: map", drain::Sprinter::defaultLayout, m, "{(A,1),(b,23),(c,456)}");

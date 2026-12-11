@@ -635,10 +635,21 @@ std::ostream & operator<<(std::ostream & ostr, const Sprintlet<T,L> & sp){
 
 // Short cut (constructor wrappers)
 
+/// Creates a Sprintlet with a layout given as character strings.
+/**
+ *  \param arrayChars  - prefix, separator and suffix of arrays, for example "[,]"
+ *  \param mapChars    - prefix, separator and suffix of maps, for example "{,}"
+ *  \param pairChars   - prefix, separator and suffix of (key,value) pairs, for example "(:)"
+ *  \param stringChars - prefix and suffix of string values (not keys), for example "\"\""
+ *  \param keyChars    - prefix and suffix of keys (of pairs and maps); by default no quotes, see SprinterLayout::keyChars
+ *
+ *  Notice that \c stringChars is not applied to keys. Keys are handled separately, because JavaScript objects
+ *  have keys without quotes, while JSON requires them (see Sprinter::jsLayout and Sprinter::jsonLayout).
+ */
 template <class T>
 inline
-Sprintlet<T> sprinter(const T & x, const char *arrayCaps, const char *mapCaps="{,}", const char *pairCaps="(:)", const char *stringCaps="\""){
-	return Sprintlet<T>(x, SprinterLayout(arrayCaps,mapCaps,pairCaps,stringCaps)); // copy const
+Sprintlet<T> sprinter(const T & x, const char *arrayChars, const char *mapChars="{,}", const char *pairChars="(:)", const char *stringChars="\"", const char *keyChars=nullptr){
+	return Sprintlet<T>(x, SprinterLayout(arrayChars,mapChars,pairChars,stringChars,keyChars)); // copy const
 }
 
 // SprinterLayout
