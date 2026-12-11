@@ -185,9 +185,14 @@ void run_tests(){
 
 	trace.clear();
 	runCommandLine(bank, "--echo");
-	// NOTE (current behaviour): a command given without its argument at the end of the command line
-	// gets a warning ("argument missing") and an empty value; the value of the source is not used.
+	// By design: a command given without its argument at the end of the command line is handled like an explicit empty
+	// argument ('--echo ""'), see Command::setParameters(): a string is cleared, a bool is set false, and for
+	// other types the empty argument is skipped with a warning, so the value of the source remains (see '--add' below).
 	DRAIN_TEST("run: command without arguments gets an empty value", expectEqual, trace.front(), "CmdExampleEcho:");
+
+	trace.clear();
+	runCommandLine(bank, "--add");
+	DRAIN_TEST("run: numeric command without arguments keeps the source values", expectEqual, trace.front(), "CmdExampleAdd:10,2.5");
 
 	trace.clear();
 	runCommandLine(bank, "-e short");
