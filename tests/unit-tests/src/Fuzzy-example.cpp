@@ -195,10 +195,11 @@ int main(int argc, char **argv){
 	fuzzies.add(stepInv);
 
 	//  Peak-like
-	// NOTE: the order of the arguments of FuzzyTriangle is (start, end, peak); here peak > end, probably not intended.
-	FuzzyTriangle<double> triangle(location - width, location, location + 2.0*width);
+	// REVISED: the order of the arguments of FuzzyTriangle is (start, end, peak). Earlier the peak was beyond the end,
+	// which the class silently replaced with the midpoint.
+	FuzzyTriangle<double> triangle(location - width, location + width, location);
 	fuzzies.add(triangle);
-	FuzzyTriangle<double> triangleInv(location + 2.0*width, location, location - width);
+	FuzzyTriangle<double> triangleInv(location + width, location - width, location);
 	fuzzies.add(triangleInv);
 
 	/// Smooth
