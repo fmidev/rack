@@ -86,10 +86,11 @@ out:
 
 # Retrieve open data of the Finnish Meteorological Institute
 
-
+cache:
+	ln -s ../cache
 
 # Ensure directory for downloaded maps
-mapcache:
+mapcache: cache
 	mkdir --parents cache/mapcache
 	ln -sf cache/mapcache .
 
@@ -99,6 +100,7 @@ mapcache-clear:
 
 # Retrieve maps for env-directories (soft file links 'map-*.png')
 maps-get-all: mapcache
+#for i in env/*/; do ln -s ../mapcache $i; done
 	for i in `find env/*/ -type l -iname 'map-*.png'`; do \
 	echo $${i}; python3.12 -m rack.maps `readlink $${i}`; \
 	echo; \
@@ -108,6 +110,10 @@ maps-get-all: mapcache
 # Prepare the map for each environment
 maps-get-new: mapcache out/
 	DIR=$${PWD}; for i in env/composite-*/; do cd $${i}; make maps-clean maps-all; cd $${DIR}/; done
+
+# Optional
+mapcache-links:
+	@for i in env/*/; do ln -sv ../mapcache $i; done
 
 
 

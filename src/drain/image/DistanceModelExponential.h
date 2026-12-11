@@ -44,12 +44,20 @@ namespace drain
 namespace image
 {
 
-// FIX: use \f$...\f$ instead of \$ for LaTeX math blocks; \log and \sqrt are LaTeX, not Doxygen commands.
+/// Exponentially decreasing intensities.
 /**
- *  In this model, the diagonal decay is computed as
- *  \f$ d_d = \log - \sqrt { \log^2 d_x + \log^2 d_x } \f$
- *  because
- *  \f$ d_d = \log - \sqrt { \log^2 d_x + \log^2 d_x } \f$
+ *  The radius \f$ r \f$ is given so that it matches the radius of the linear model: the linear model reaches zero at \f$ r \f$
+ *  and has the value 0.5 at \f$ r/2 \f$ (the "half-width"). Correspondingly, the exponential model has the value 0.5 at the
+ *  distance \f$ r/2 \f$, that is, the decay per pixel is
+ *  \f$ a = 2^{-2/r} \f$ and the value at distance \f$ d \f$ is \f$ a^d = 2^{-2d/r} \f$ .
+ *  (Hence, the half-life is \f$ r/2 \f$ , not \f$ r \f$ . Unlike in the linear model, the value never reaches zero.)
+ *
+ *  In diagonal directions, the decay is computed from the logarithms of the horizontal and vertical decays:
+ *  \f$ c(d_x,d_y) = \exp\left( -\sqrt{ (d_x \ln a_h)^2 + (d_y \ln a_v)^2 } \right) \f$
+ *  which equals \f$ a^{\sqrt{d_x^2 + d_y^2}} \f$ if \f$ a_h = a_v = a \f$ , that is,
+ *  the decay depends on the Euclidean distance.
+ *
+ *  Special radii: negative = infinite (no decay, \f$ a = 1 \f$ ), zero = peak (no spreading, \f$ a = 0 \f$ ).
  */
 class DistanceModelExponential : public DistanceModel {
 

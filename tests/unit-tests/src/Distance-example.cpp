@@ -112,8 +112,8 @@ void run_tests(){
 		DRAIN_TEST("linear 16-conn: knight move (-1,-2) coeff", expectTrue, near(nb[0].coeff, 190.066f, 1e-2f));
 	}
 
-	// Exponential: observed coefficient = 2^(-2*distance/radius), that is, the half-life is half of the radius
-	// (to be checked against the documentation of DistanceModelExponential)
+	// Exponential: coefficient = 2^(-2*distance/radius), that is, the half-life is half of the radius,
+	// by design: to match the half-width of the linear model (see DistanceModelExponential).
 	{
 		drain::image::DistanceNeighbourhood nb = chain(modelExp, "4-CONNECTED");
 		DRAIN_TEST("exponential 4-conn: elements", expectEqual, nb.size(), 2);
