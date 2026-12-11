@@ -931,6 +931,11 @@ protected:
 
 
 	/// Stores the pointer and its storage type F.
+	/**
+	 *  Only scalars of basic types and std::string are accepted. By design, a std::vector can not be linked: a Castable
+	 *  points to the memory address of the first element of a C style array, but that address may change when the vector
+	 *  is resized. Use a UniTuple (or a pointer, type and count) for a fixed-size array.
+	 */
 	template <class F>
 	void setPtr(F &p){
 		if ((!std::is_arithmetic<F>::value) && (typeid(F)!=typeid(std::string))){
@@ -973,7 +978,10 @@ protected:
 	template <class F, size_t N>
 	void setPtr(UniTuple<F,N> & tuple){
 		setPtr(tuple.begin(), typeid(F), N);
-		fillArray = true; // (?)  if a scalar is assigned, assign to all elements
+		// By design: a scalar assigned to a tuple is assigned to all of its elements. Rack relies on this: for example a
+		// command line argument "--cMaxEcho 500" sets both elements of a range linked as a tuple (see MaxEchoOp, RainRateDPOp,
+		// Sampler, DistanceModel). Without it (the default of other arrays) only the first element is assigned.
+		fillArray = true;
 	}
 
 
@@ -1040,7 +1048,7 @@ protected:
 		if (inputSeparator && (sstr.tellp() > 0)){
 			sstr << inputSeparator;
 		}
-		sstr << x;
+		sstr << std::boolalpha << x; // REVISED: boolalpha, a bool is appended as "true" or "false" (earlier "1" or "0")
 
 		std::string  s = sstr.str();
 
@@ -1101,7 +1109,7 @@ protected:
 	template <class T>
 	void assignToCharArray(const T & s){
 		std::stringstream sstr;
-		sstr << s;
+		sstr << std::boolalpha << s; // REVISED: boolalpha, a bool is assigned as "true" or "false" (earlier "1" or "0")
 		assignToCharArray(sstr.str());
 	}
 
@@ -1134,6 +1142,9 @@ protected:
 		}
 
 		// TODO: what if non-empty but fixed?
+		// NOTE (known, left as is): a fixed-size target (like a linked tuple) does not grow: requestSize() above fails
+		// silently, and the input is assigned to the last element, so the previous value of that element is lost.
+		// Consider raising an error or a warning here, because appending to a fixed array is probably a mistake.
 
 		caster.put(getPtr(getElementCount()-1), s);
 

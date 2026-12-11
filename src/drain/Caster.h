@@ -167,7 +167,8 @@ public:
 	void put(void *p, const T & x) const {
 		if (typeIsSet()){
 			std::stringstream sstr;
-			sstr << x;
+			// REVISED: boolalpha: a bool is converted to "true" or "false" (earlier "1" or "0"), as elsewhere (Sprinter, get<std::string>())
+			sstr << std::boolalpha << x;
 			//std::cerr << "Caster::put(p, T x): stringstream conversion: " << x << "=>" << sstr.str() << std::endl;
 			put(p, sstr.str());
 		}
@@ -338,7 +339,7 @@ protected:
 	static inline
 	void putToStringT(void *p, const T &x) {
 		std::stringstream sstr;
-		sstr << x;
+		sstr << std::boolalpha << x; // REVISED: a bool gives "true" or "false" (earlier "1" or "0")
 		*(std::string*)p = sstr.str();
 	}
 

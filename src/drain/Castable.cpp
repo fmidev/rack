@@ -220,6 +220,9 @@ std::string Castable::toStr() const {
 	else { // "default"
 		std::stringstream sstr;
 		//toStream(sstr);
+		// NOTE (known, left as is): the output separator of this object is NOT used, but ',' of plainLayout, unlike with
+		// "os << castable". Using it would change the output for every array linked through a ReferenceMap (the map sets
+		// its arraySeparator ':' to the linked elements), for example parameter ranges would be shown as "0.1:4.7", not "0.1,4.7".
 		Sprinter::toStream(sstr, *this, Sprinter::plainLayout);
 		return sstr.str();
 	}

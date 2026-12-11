@@ -196,8 +196,8 @@ void run_tests(){
 	caster.put("Hello, world!");
 	DRAIN_TEST("string <- char array", expectEqual, s, "Hello, world!");
 	caster.put(true);
-	// NOTE: unlike with a bool target (get<string>() gives "true"), a bool put to a string gives "1"
-	DRAIN_TEST("string <- bool", expectEqual, s, "1");
+	// REVISED: a bool put to a string gives "true", like get<string>() of a bool target (earlier "1")
+	DRAIN_TEST("string <- bool", expectEqual, s, "true");
 
 	// Caster linked to another Caster
 	double d = 0.1234;

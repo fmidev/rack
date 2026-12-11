@@ -219,12 +219,15 @@ void run_tests(){
 		std::stringstream sstr;
 		sstr << c;
 		DRAIN_TEST("tuple: custom separator in stream output", expectEqual, sstr.str(), "1:2:3");
-		// QUIRK: toStr() and the conversion to std::string ignore the output separator (always ',')
+		// QUIRK (known, left as is): toStr() and the conversion to std::string ignore the output separator (always ',').
+		// Honouring it would change the output of all the arrays linked through a ReferenceMap (arraySeparator ':').
 		DRAIN_TEST("tuple: custom separator, toStr() unchanged", expectEqual, c.toStr(), "1,2,3");
+		DRAIN_TEST("tuple: custom separator, string conversion unchanged", expectEqual, std::string(c), "1,2,3");
 		c.setSeparator(0);
 		sstr.str("");
 		sstr << c;
 		DRAIN_TEST("tuple: no separator in stream output", expectEqual, sstr.str(), "123");
+		DRAIN_TEST("tuple: no separator, toStr() unchanged", expectEqual, c.toStr(), "1,2,3");
 	}
 
 	// Range tuple
@@ -234,11 +237,11 @@ void run_tests(){
 		DRAIN_TEST("tuple: output", expectEqual, cr.toStr(), "12,34");
 		DRAIN_TEST("tuple: elements", expectEqual, cr.getElementCount(), 2);
 		cr = 123;
-		// NOTE: unlike with a linked std::vector-like array (first element only), a scalar fills all the elements of a tuple
+		// By design: a scalar assigned to a tuple fills all the elements (Rack commands rely on it)
 		DRAIN_TEST("tuple: scalar assigned to all elements", expectEqual, cr.toStr(), "123,123");
 		cr << 5 << 6;
 		DRAIN_TEST("tuple: append (shown, no change in size)", expectEqual, cr.getElementCount(), 2);
-		// Appending to a fixed-size array does not grow it: each input is assigned to the last element, so only 6 remains
+		// Appending to a fixed-size array does not grow it (and raises no error, left as is): each input is assigned to the last element, so only 6 remains
 		DRAIN_TEST("tuple: append, resulting values", expectEqual, cr.toStr(), "123,6");
 	}
 

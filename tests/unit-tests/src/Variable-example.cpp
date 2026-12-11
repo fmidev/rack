@@ -148,6 +148,16 @@ void run_tests(){
 		drain::Variable s(typeid(std::string));
 		s = 12;
 		DRAIN_TEST("string from int", expectEqual, s.toStr(), "12");
+		// REVISED: a bool is converted to "true" or "false" (earlier "1" or "0"), in assigning and appending
+		s = true;
+		DRAIN_TEST("string from bool", expectEqual, s.toStr(), "true");
+		s.clear();
+		s << false << true;
+		DRAIN_TEST("string, bools appended", expectEqual, s.toStr(), "false,true");
+		drain::Variable cs;
+		cs.setType(typeid(std::string));
+		cs = std::string("x");
+		DRAIN_TEST("string from string", expectEqual, cs.toStr(), "x");
 	}
 }
 
