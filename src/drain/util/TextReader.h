@@ -78,7 +78,7 @@ public:
 
 	/// Read stream until a char not in \c skipChars or end-of-file is encountered.
 	/**
-	 *  \return – the last char skipped, else null char.
+	 *  \return – the last char skipped, else null char (if no char was skipped).
 	 */
 	static
 	char skipChars(std::istream & istr, const std::string skipChars); //  = " \t\n\r"

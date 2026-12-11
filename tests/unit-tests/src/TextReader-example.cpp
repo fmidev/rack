@@ -103,8 +103,8 @@ void run_tests(){
 		c = drain::TextReader::scanSegment(sstr, ",}", out);
 		sstr.get();
 		c = drain::TextReader::scanSegment(sstr, ",}", out);
-		// NOTE: at end-of-file the previous char is returned (documented: null char)
-		DRAIN_TEST("scanSegment: end of file returns the previous char", expectEqual, c, 'i');
+		// REVISED: at end-of-file the null char is returned (as documented); earlier the previous char
+		DRAIN_TEST("scanSegment: end of file returns null char", expectEqual, (int)c, 0);
 		DRAIN_TEST("scanSegment: rest read", expectEqual, out.str(), "defghi");
 		{
 			std::stringstream escaped("a\\,b\\\"c,d");
@@ -132,14 +132,13 @@ void run_tests(){
 	{
 		std::stringstream sstr("  \t\n  x y");
 		char c = drain::TextReader::skipWhiteSpace(sstr);
-		// NOTE: documented to return the last skipped char, but always returns the null char: the
-		// statement "return c" is commented out in skipChars(), and at end-of-file the loop also ends with peek()==EOF
-		DRAIN_TEST("skipWhiteSpace: return value", expectEqual, (int)c, 0);
+		// REVISED: returns the last skipped char (earlier always the null char)
+		DRAIN_TEST("skipWhiteSpace: return value", expectEqual, c, ' '); // the last skipped
 		DRAIN_TEST("skipWhiteSpace: stops at non-white", expectEqual, (char)sstr.peek(), 'x');
 		std::stringstream sstr2("xyz");
 		DRAIN_TEST("skipWhiteSpace: nothing to skip gives null", expectEqual, (int)drain::TextReader::skipWhiteSpace(sstr2), 0);
 		std::stringstream onlyWhite("  \n");
-		DRAIN_TEST("skipWhiteSpace: until end-of-file, return value", expectEqual, (int)drain::TextReader::skipWhiteSpace(onlyWhite), 0);
+		DRAIN_TEST("skipWhiteSpace: until end-of-file, return value", expectEqual, (int)drain::TextReader::skipWhiteSpace(onlyWhite), (int)'\n'); // white space until the end of file
 		std::stringstream sstr3("--=a");
 		drain::TextReader::skipChars(sstr3, "-=");
 		DRAIN_TEST("skipChars: custom chars", expectEqual, (char)sstr3.peek(), 'a');

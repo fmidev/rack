@@ -56,7 +56,7 @@ char TextReader::skipChars(std::istream & istr, const std::string chars){
 		if (chars.find(istr.peek()) != std::string::npos)
 			c = istr.get(); // Skip that char and continue
 		else
-			return '\0'; //c;
+			return c; // REVISED: the last skipped char (null, if none). Earlier: always null char ('return c' was commented out).
 	}
 
 	return c;
@@ -75,7 +75,7 @@ char TextReader::scanSegment(std::istream & istr, const std::string & endChars, 
 
 		c = istr.peek(); // No EOF triggered until this!
 		if (istr.eof())
-			return cPrev; // previous
+			return '\0'; // REVISED: null char at end-of-file, as documented. Earlier, the previous char (never an end char, so not mixed up with one)
 
 
 		// Handle escape - skip detecting endChars
@@ -85,7 +85,7 @@ char TextReader::scanSegment(std::istream & istr, const std::string & endChars, 
 			if (!istr){ // or eof?
 				//mout.warn("str=" , ostr.str() );
 				mout.warn("premature end-of-file after escape char '\\' (", c, ")"); // , str=" << ostr.str()
-				return cPrev;
+				return '\0'; // REVISED, like at the end-of-file above
 			}
 
 			c = istr.get();
