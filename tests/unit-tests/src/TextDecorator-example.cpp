@@ -88,13 +88,17 @@ void run_tests(){
 		DRAIN_TEST("begin(string): replaces the settings", expectEqual, sstr.str(), "\033[36m");
 	}
 	{
-		// KNOWN BUG: the colour is a single value, but appendCodes() splits it to bit flags (valuesToList).
-		// Colours with a value that is not a power of two (RED=3, YELLOW=5, BLUE=6, PURPLE=7, WHITE=9) give extra codes:
-		// RED = BLACK(30) + GRAY(37) + RED(31). Update when fixed (expected: 31).
-		std::stringstream sstr;
-		d.set(drain::TextStyle::RED);
-		d.begin(sstr);
-		DRAIN_TEST("red: extra codes (known bug)", expectEqual, sstr.str(), "\033[30;37;31m");
+		// REVISED: the colour is a single value (not bit flags). Earlier, RED gave "30;37;31" (BLACK+GRAY+RED).
+		const std::pair<drain::TextStyle::Colour,const char *> colours[] = {
+			{drain::TextStyle::BLACK, "30"}, {drain::TextStyle::GRAY, "37"}, {drain::TextStyle::RED, "31"},
+			{drain::TextStyle::GREEN, "32"}, {drain::TextStyle::YELLOW, "33"}, {drain::TextStyle::BLUE, "34"},
+			{drain::TextStyle::PURPLE, "35"}, {drain::TextStyle::CYAN, "36"}, {drain::TextStyle::WHITE, "97"}};
+		for (const auto & c: colours){
+			std::stringstream sstr;
+			d.set(c.first);
+			d.begin(sstr);
+			DRAIN_TEST(std::string("single colour code ") + c.second, expectEqual, sstr.str(), std::string("\033[") + c.second + "m");
+		}
 	}
 	{
 		d.reset();

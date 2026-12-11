@@ -261,6 +261,15 @@ public:
 	static
 	void appendCodes(const EnumFlagger<F> & styleFlags, std::list<int> & codes);
 
+	/// Single-valued flaggers (colour, line): the value is one enum, not a bit vector.
+	/**
+	 *  Enum values of colours (BLACK=1, GRAY=2, RED=3, ...) overlap as bits, so they must not be resolved as flags:
+	 *  RED would be output also as BLACK and GRAY.
+	 */
+	template <typename E>
+	static
+	void appendCodes(const EnumFlagger<SingleFlagger<E> > & flagger, std::list<int> & codes);
+
 
 protected:
 
@@ -288,6 +297,14 @@ void TextDecoratorVt100::appendCodes(const EnumFlagger<F> & styleFlags, std::lis
 
 	}
 
+}
+
+
+template <typename E>
+void TextDecoratorVt100::appendCodes(const EnumFlagger<SingleFlagger<E> > & flagger, std::list<int> & codes){
+	if (flagger.value != 0){ // DEFAULT_COLOR, NO_LINE: nothing to output
+		codes.push_back(TextStyleVT100::getIntCode(static_cast<E>(flagger.value)));
+	}
 }
 
 
