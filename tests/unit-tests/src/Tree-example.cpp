@@ -102,7 +102,62 @@ std::string dumpExample(){
 	return sstr.str();
 }
 
+/// Adding, counting, finding and erasing children with duplicate keys.
+template <class TREE>
+void testMultipleKeys(const std::string & name, bool MULTI){
+	typedef typename TREE::path_t path_t;
+
+	TREE t;
+	t.addChild("a") = "first";
+	t.addChild("b") = "other";
+	t.addChild("a") = "second";
+	const int expected = MULTI ? 2 : 1;
+	DRAIN_TEST(name + ": children with key 'a'", expectEqual, t.hasChildren("a"), expected);
+	DRAIN_TEST(name + ": children with key 'b'", expectEqual, t.hasChildren("b"), 1);
+	DRAIN_TEST(name + ": children with key 'x'", expectEqual, t.hasChildren("x"), 0);
+	DRAIN_TEST(name + ": total children", expectEqual, t.getChildren().size(), 1 + expected);
+	DRAIN_TEST(name + ": hasChild", expectTrue, t.hasChild("a"));
+	// the first child of the key is returned by []
+	DRAIN_TEST(name + ": [a] data", expectEqual, t["a"].data, MULTI ? "first" : "second");
+
+	// Erasing removes all the children with the key
+	t.erase(path_t("a"));
+	DRAIN_TEST(name + ": erased all 'a'", expectEqual, t.hasChildren("a"), 0);
+	DRAIN_TEST(name + ": other kept", expectEqual, t.hasChildren("b"), 1);
+
+	// A deeper path
+	TREE u;
+	u.addChild("x").addChild("k") = "1";
+	u["x"].addChild("k") = "2";
+	u["x"].addChild("m") = "3";
+	u.erase(path_t("x/k"));
+	DRAIN_TEST(name + ": deep erase, all 'k'", expectEqual, u["x"].hasChildren("k"), 0);
+	DRAIN_TEST(name + ": deep erase, sibling kept", expectEqual, u["x"].hasChildren("m"), 1);
+
+	// swap() exchanges the children; swapData() (formerly never compilable) is instantiated here
+	{
+		TREE w1, w2;
+		w1.addChild("only1");
+		w2.addChild("only2");
+		w1.swap(w2);
+		DRAIN_TEST(name + ": swap: children exchanged", expectTrue, w1.hasChild("only2") && w2.hasChild("only1"));
+	}
+
+	// prependChild: first position in unordered trees
+	TREE v;
+	v.addChild("p");
+	v.prependChild("q");
+	DRAIN_TEST(name + ": prepended child exists", expectEqual, v.hasChildren("q"), 1);
+	v.prependChild("q");
+	DRAIN_TEST(name + ": prepend existing key", expectEqual, v.hasChildren("q"), expected);
+}
+
 void run_tests(){
+
+	testMultipleKeys<drain::UnorderedMultiTree<std::string,false> >("UnorderedMultiTree", true);
+	testMultipleKeys<drain::UnorderedTree<std::string,false> >("UnorderedTree", false);
+	testMultipleKeys<drain::OrderedMultiTree<std::string,false> >("OrderedMultiTree", true);
+	testMultipleKeys<drain::OrderedTree<std::string,false> >("OrderedTree", false);
 
 	const std::string um  = dumpExample<drain::UnorderedMultiTree<std::string,false> >();
 	const std::string u   = dumpExample<drain::UnorderedTree<std::string,false> >();
@@ -139,17 +194,18 @@ void run_tests(){
 	DRAIN_TEST("OrderedTree: order body < head", expectTrue, o.find("body") < o.find("head"));
 	DRAIN_TEST("OrderedTree: order b < p", expectTrue, o.find("──b ") < o.find("──p "));
 	DRAIN_TEST("OrderedTree: order div < h1", expectTrue, o.find("div") < o.find("h1"));
-	// NOTE: despite the name, OrderedMultiTree does NOT retain duplicate keys: the output is identical to OrderedTree
-	// (one h1, one p). Update when fixed (expected 2 and 3, as in UnorderedMultiTree).
-	DRAIN_TEST("OrderedMultiTree: h1 once (!)", expectEqual, count(om, "h1 "), 1);
-	DRAIN_TEST("OrderedMultiTree: same as OrderedTree (!)", expectEqual, om, o);
+	// REVISED: OrderedMultiTree retains duplicate keys (earlier it behaved like OrderedTree)
+	DRAIN_TEST("OrderedMultiTree: h1 twice", expectEqual, count(om, "h1 "), 2);
+	DRAIN_TEST("OrderedMultiTree: p three times", expectEqual, count(om, "──p "), 3);
+	DRAIN_TEST("OrderedMultiTree: differs from OrderedTree", expectTrue, om != o);
+	DRAIN_TEST("OrderedMultiTree: order body < head", expectTrue, om.find("body") < om.find("head"));
 
 	// JSON-like (second template argument true): a node has either data or children, so data of a parent is not printed
 	DRAIN_TEST("JSON-like multi: h1 twice", expectEqual, count(umj, "h1"), 2);
 	DRAIN_TEST("JSON-like multi: parent data not shown", expectEqual, umj.find("Introduction"), std::string::npos);
 	DRAIN_TEST("JSON-like multi: leaf data shown", expectTrue, umj.find("──title Example") != std::string::npos);
 	DRAIN_TEST("JSON-like unique: h1 once", expectEqual, count(uj, "h1"), 1);
-	DRAIN_TEST("JSON-like ordered multi: same as unique (!)", expectEqual, omj, oj);
+	DRAIN_TEST("JSON-like ordered multi: h1 twice", expectEqual, count(omj, "h1"), 2);
 	DRAIN_TEST("JSON-like ordered: order body < head", expectTrue, oj.find("body") < oj.find("head"));
 
 	// Paths

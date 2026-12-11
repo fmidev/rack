@@ -256,6 +256,10 @@ public:
 	}
 
 	/// True, if this tree type can contain children with a same key (path element).
+	/**
+	 *  Compile-time information, mirroring the macro DRAIN_TREE_MULTI (defined while this variant is being compiled).
+	 *  The implementations of this class use the macros directly (#ifdef), because the container interfaces differ.
+	 */
 	static inline
 	bool isMultiple(){
 		#ifdef DRAIN_TREE_MULTI
@@ -265,7 +269,10 @@ public:
 		#endif
 	}
 
-	/// True, if the keys of the children of a node are stored in an ordered structure (that is, std::map).s
+	/// True, if the keys of the children of a node are stored in an ordered structure (that is, std::map or std::multimap).
+	/**
+	 *  Compile-time information, mirroring the macro DRAIN_TREE_ORDERED .
+	 */
 	static inline
 	bool isOrdered(){
 		#ifdef DRAIN_TREE_ORDERED
@@ -563,7 +570,7 @@ public:
 
 			#ifdef DRAIN_TREE_ORDERED  // map
 
-			// TODO: generalize "find" for find first, etc
+			// Erases all the children with the key (a multimap may have several).
 			parent.children.erase(*pit);
 
 			#else
@@ -572,11 +579,13 @@ public:
 			// REVISED: the children of the parent (the owner of the leaf) are searched. Earlier, 'children' of this node
 			// were searched: erasing deeper than the first level did nothing, and, if the leaf key happened to match
 			// a first-level key, an iterator of the wrong container was passed to parent.children.erase() (undefined behaviour).
-			for (auto it = parent.children.begin(); it != parent.children.end(); ++it){
+			// REVISED: also a multiple tree: all the children with the key are erased (like with the multimap, above).
+			for (auto it = parent.children.begin(); it != parent.children.end(); ){
 				if (it->first == *pit){
-					// drain::Logger(__FILE__, __LINE__, __FUNCTION__).attention("deleting child: ", *pit);
-					parent.children.erase(it);
-					return;
+					it = parent.children.erase(it);
+				}
+				else {
+					++it;
 				}
 			}
 
@@ -626,18 +635,12 @@ public:
 	virtual inline
 	int hasChildren(const key_t &key) const {
 
-		#ifdef DRAIN_TREE_ORDERED  // map
+		#ifdef DRAIN_TREE_ORDERED  // map or multimap
 
-		if (!isMultiple()){
-			return (children.find(key) == children.end()) ? 0 : 1;
-		}
-		// no-break for OrderedMultipleTree
+		// Native (log N) search: 0 or 1 for a map, and the number of equal keys for a multimap
+		return children.count(key);
 
-		#endif
-
-		// OrderedMultipleTree (passed through from the above #ifdef-#endif)
-		// OrderedMultipleTree
-		// UnorderedMultipleTree
+		#else // list: brute-force search
 
 		size_t count = 0;
 		for (const auto & entry: children){
@@ -646,6 +649,8 @@ public:
 			}
 		}
 		return count;
+
+		#endif
 
 	};
 
@@ -739,11 +744,8 @@ public:
 	 *   If UNORDERED and not MULTIPLE, reuse existing nodes.
 	 *   Behaviour of this function varies as follows:
 	 *
-	 *   - OrderedTree: create a child, if nonexistent.
-	 *   - UnorderedTree, MULTIPLE:  always add a child.
-	 *   - UnorderedTree, not MULTIPLE: create a child, if nonexistent
-	 *
-	 *   This implementation, OrderedTree has always unique keys for children.
+	 *   - OrderedTree, UnorderedTree: create a child, if nonexistent.
+	 *   - OrderedMultiTree, UnorderedMultiTree: always add a child.
 	 *
 	 */
 	tree_t & addChild(const key_t & key){ // 2026/01 : explicit arg
@@ -760,28 +762,38 @@ public:
 		}
 
 		#ifdef DRAIN_TREE_ORDERED
-		// Always unique ( ==non-multiple)
+
+		#ifndef DRAIN_TREE_MULTI
+		// Unique keys: return the child if it exists
 		iterator it = children.find(key);
 		if (it != children.end()){
 			return it->second;
 		}
-		else {
-			tree_t & child = children.insert(children.begin(), pair_t(key, tree_t()))->second;
-			initChild(child);
-			return child;
-		}
+		#endif
+
+		// REVISED: a multimap (OrderedMultiTree) always adds a child. Earlier, the existing child was returned also
+		// for the multiple tree, hence OrderedMultiTree behaved like OrderedTree.
+		#ifdef DRAIN_TREE_MULTI
+		// NOTE: no position hint: with a hint (begin()), a multimap would place the new child *before* the existing ones
+		// of the same key, reversing their order; without a hint, children with equal keys remain in the order of adding.
+		iterator child_it = children.insert(pair_t(key, tree_t()));
+		#else
+		iterator child_it = children.insert(children.begin(), pair_t(key, tree_t()));
+		#endif
+		tree_t & child = child_it->second;
+		initChild(child);
+		return child;
 
 		#else
 
-		// If not MULTIPLE, return the child if it exists
-		if (!isMultiple()){
-			for (auto & entry: children){
-				// Brute-force search
-				if (entry.first == key){
-					return entry.second;
-				}
+		#ifndef DRAIN_TREE_MULTI
+		// Unique keys: return the child if it exists (brute-force search)
+		for (auto & entry: children){
+			if (entry.first == key){
+				return entry.second;
 			}
 		}
+		#endif
 
 		// Add a child.
 		children.push_back(pair_t(key, tree_t()));
@@ -844,13 +856,13 @@ public:
 		}
 
 		// Try searching first. So, does not reposition (delete and prepend) if exists.
-		if (!isMultiple()){
-			for (auto & entry: children){
-				if (entry.first == key){
-					return entry.second;
-				}
+		#ifndef DRAIN_TREE_MULTI
+		for (auto & entry: children){
+			if (entry.first == key){
+				return entry.second;
 			}
 		}
+		#endif
 
 		// Add:
 		children.push_front(pair_t(key, tree_t()));
@@ -913,7 +925,7 @@ public:
 
 	/// User should redefine (implement) this function for applied node types.
 	void swapData(node_data_t &node){
-		if (!(dataEmpty() && dataEmpty(node.empty))) {
+		if (!(dataEmpty() && dataEmpty(node))) { // REVISED: was dataEmpty(node.empty), which never compiled
 			Logger(__FILE__, __FUNCTION__).unimplemented(TypeName<DRAIN_TREE_NAME>::str(),
 					": node data exists but is not swapped");
 		}
@@ -1124,7 +1136,7 @@ void DRAIN_TREE_NAME<T,EXCLUSIVE, P>::generateKey(const DRAIN_TREE_NAME<T,EXCLUS
 	key = k.str();
 }
 
-#define DRAIN_TREE_NODE_SWAP(tree_t) template <> inline void tree_t::swapData(tree_t::node_data_t & node){ data.swap(node)); }
+#define DRAIN_TREE_NODE_SWAP(tree_t) template <> inline void tree_t::swapData(tree_t::node_data_t & node){ data.swap(node); }
 
 
 
