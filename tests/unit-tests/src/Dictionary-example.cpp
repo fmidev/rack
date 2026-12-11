@@ -75,8 +75,14 @@ void run_tests(){
 	DRAIN_TEST("getValue", expectEqual, dict.getValue("orange"), 123);
 	DRAIN_TEST("getKey", expectEqual, dict.getKey(4567), "apple");
 	DRAIN_TEST("operator[]", expectEqual, dict["apple"], 4567);
-	// BUG (library): operator()(const V &) is declared to return const V& but returns getKey() (a K): it compiles only if K == V.
-	// Not tested here; should return const K &.
+	// REVISED: operator()(const V &) returns the key (const K &); earlier the declared return type was const V &
+	DRAIN_TEST("operator(): key of a value", expectEqual, dict(123), "orange");
+	{
+		// REVISED: getValues(list) takes a list of values (earlier a list of keys)
+		dict_t::valuelist_t values;
+		dict.getValues(values);
+		DRAIN_TEST("getValues(list)", expectEqual, drain::sprinter(values).str(), "[123,4567]");
+	}
 	DRAIN_TEST("hasKey", expectTrue, dict.hasKey("apple"));
 	DRAIN_TEST("hasKey: missing", expectFalse, dict.hasKey("pear"));
 	DRAIN_TEST("hasValue", expectTrue, dict.hasValue(123));

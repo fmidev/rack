@@ -74,6 +74,12 @@ public:
 
 	Dictionary() : separator(','){};
 
+	/// Copy constructor copies only the separator, NOT the entries.
+	/**
+	 *  NOTE (known, not changed): unlike the assignment operator (that of std::list, which copies the entries) and
+	 *  unlike the usual semantics of copy constructors.
+	 *  Pinned in unit-tests/src/Dictionary-example.cpp.
+	 */
 	Dictionary(const Dictionary & d) : separator(d.separator){};
 
 	Dictionary(std::initializer_list<entry_t> d) : std::list<entry_t>(d), separator(','){
@@ -109,7 +115,10 @@ public:
 		return getValue(key);
 	}
 
-	const V & operator()(const V & value) const {
+	/// Returns the (first) key associated with the value.
+	// REVISED: the return type was const V & , but getKey() returns const K & (compiled only if K and V were of the same type,
+	// or, worse, returned a reference to a temporary if K was merely convertible to V).
+	const K & operator()(const V & value) const {
 		return getKey(value);
 	}
 
@@ -218,7 +227,8 @@ public:
 		return valueList;
 	}
 
-	void getValues(keylist_t & l) const {
+	// REVISED: the parameter type was keylist_t (a list of keys), although values are appended.
+	void getValues(valuelist_t & l) const {
 		for (const entry_t & entry: *this){
 			l.push_back(entry.second);
 		}

@@ -221,6 +221,12 @@ public:
 	ReferenceMap(char separator=',') : SmartMap<Reference>(separator){}; //, STRICTLY_CLOSED, keys(orderedKeyList), units(unitMap)
 
 	/// Copy constructor copies only the separators; does not copy the items. \see copy()
+	/**
+	 *  NOTE (known, not changed): this is unlike the assignment operator, which copies the items, and unlike the usual
+	 *  semantics of copy constructors. A ReferenceMap holds references to external objects, so a copy of the items would
+	 *  refer to the same targets; use copyStruct() to create the references of a copy of the target structure.
+	 *  Pinned in unit-tests/src/ReferenceMap-example.cpp.
+	 */
 	inline
 	ReferenceMap(const ReferenceMap & rmap): SmartMap<Reference>(rmap.separator, rmap.arraySeparator){
 	};
