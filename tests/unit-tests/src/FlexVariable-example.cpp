@@ -111,8 +111,9 @@ void run_tests(){
 	DRAIN_TEST("linked vector: fillArray sets all", expectEqual, (dstVec2[0] == 6.0f) && (dstVec2[2] == 6.0f), true);
 	flex.fillArray = false;
 
-	// NOTE (to be decided): setType() and setSize() of a linked FlexibleVariable throw nothing (setType() logs a warning). The variable silently
+	// By design: setType() is the forcing variant. On a linked FlexibleVariable it throws nothing but logs a warning: the variable
 	// gets detached from the target and turns to an internal (Variable mode) one; the target is left intact.
+	// To keep the link, requestType() is used (see below).
 	{
 		float target = 456.789;
 		FlexibleVariable f2;
@@ -122,6 +123,16 @@ void run_tests(){
 		DRAIN_TEST("linked + setType: target untouched", expectEqual, target, 456.789f);
 		f2 = 5;
 		DRAIN_TEST("linked + setType: assignment no more goes to target", expectEqual, target, 456.789f);
+	}
+	{
+		float target = 456.789;
+		FlexibleVariable f3;
+		f3.link(target);
+		f3.requestType(typeid(int));
+		DRAIN_TEST("linked + requestType: stays linked", expectTrue, f3.isLinking());
+		DRAIN_TEST("linked + requestType: type of the target", expectTrue, f3.getType() == typeid(float));
+		f3 = 5;
+		DRAIN_TEST("linked + requestType: assignment goes to target", expectEqual, target, 5.0f);
 	}
 
 	// Original variable untouched by relinking

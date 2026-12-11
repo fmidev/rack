@@ -155,6 +155,11 @@ public:
 	/// Sets basic type or void.
 	/**
 	 *   Also std::string is accepted, but handled as request of \c char array.
+	 *
+	 *   This is the forcing variant: the variable is reset() first. If the variable is linked to an external target
+	 *   (FlexibleVariable), it gets detached from it and becomes an own (internal) variable of the given type; the target
+	 *   keeps its value. A warning is issued. To keep the link, use requestType() (and requestSize()) of FlexibleVariable:
+	 *   they only check or adapt the type of the target and never detach.
 	 */
 	virtual
 	void setType(const std::type_info & t) override ;
