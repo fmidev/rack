@@ -134,9 +134,28 @@ void run_tests(){
 
 	drain::Range<double> reijo(123.4, 567.89);
 	DRAIN_TEST("Range: min", expectEqual, reijo.min, 123.4);
+	// By design, the order is not enforced: min > max is allowed. For example, the direction of a fuzzy step (slope)
+	// is communicated by the order of its range.
 	reijo.set(122.28819, 21.2217);
-	DRAIN_TEST("Range.set: min (not ordered)", expectEqual, reijo.min, 122.28819);
-	DRAIN_TEST("Range.set: max (not ordered)", expectEqual, reijo.max, 21.2217);
+	DRAIN_TEST("Range.set: min (not ordered, by design)", expectEqual, reijo.min, 122.28819);
+	DRAIN_TEST("Range.set: max (not ordered, by design)", expectEqual, reijo.max, 21.2217);
+	// The same elements with other names; getMin() and getMax() give the true extremes
+	DRAIN_TEST("Range: start is min", expectEqual, reijo.start, 122.28819);
+	DRAIN_TEST("Range: stop is max", expectEqual, reijo.stop, 21.2217);
+	DRAIN_TEST("Range: getMin", expectEqual, reijo.getMin(), 21.2217);
+	DRAIN_TEST("Range: getMax", expectEqual, reijo.getMax(), 122.28819);
+	reijo.start = 5.0;
+	DRAIN_TEST("Range: start aliases min", expectEqual, reijo.min, 5.0);
+	reijo.max = 7.0;
+	DRAIN_TEST("Range: max aliases stop", expectEqual, reijo.stop, 7.0);
+	{
+		drain::Range<double> copy(reijo);
+		copy.stop = 9.0;
+		DRAIN_TEST("Range copy: start", expectEqual, copy.start, 5.0);
+		DRAIN_TEST("Range copy: stop alias of max", expectEqual, copy.max, 9.0);
+		DRAIN_TEST("Range copy: original untouched", expectEqual, reijo.max, 7.0);
+	}
+	reijo.set(122.28819, 21.2217);
 	check(reijo, "Range");
 
 	drain::Point2D<int> location(120, 340);

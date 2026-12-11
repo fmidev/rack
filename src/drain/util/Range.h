@@ -42,40 +42,62 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 //
 //#include <utility>
 
+#include <algorithm>
+
 #include <drain/UniTuple.h>
 
 namespace drain {
 
 
 
+/// A pair of values: the first (start, min) and the second (stop, max) one.
+/**
+ *  The order is not enforced: min <= max is not required. By design, an inverse range (min > max) is allowed;
+ *  for example, the direction of change of a fuzzy step (slope) is communicated by the order of its range.
+ *
+ *  DOUBLE NAMING: the same two elements are accessible with two pairs of names (references to the same values):
+ *  - \c min and \c max : the original (legacy) names, widely used. They are misleading for an inverse range,
+ *    because then \c min is greater than \c max .
+ *  - \c start and \c stop : the names that do not suggest ordering. Preferred in new code, especially if the
+ *    direction matters. Not \c end , because that would hide UniTuple::end() (an iterator), and not \c begin  either.
+ *    (Compare Python: slice(start, stop).)
+ *  The functions getMin() and getMax() return the true minimum and maximum, whichever the order of the elements is.
+ */
 template <class T>
 class Range : public UniTuple<T,2> {
 public:
 
+	/// The first element. Legacy name of \c start .
 	T & min;
+	/// The second element. Legacy name of \c stop .
 	T & max;
+
+	/// The first element: the beginning of the range, or the starting point of a change. Same as \c min .
+	T & start;
+	/// The second element: the end of the range, or the final point of a change. Same as \c max .
+	T & stop;
 
 	/// Default constructor.
 	Range(T min=T(), T max=T()) :
-		UniTuple<T,2>(min, max), min((*this)[0]), max((*this)[1]) {
+		UniTuple<T,2>(min, max), min((*this)[0]), max((*this)[1]), start((*this)[0]), stop((*this)[1]) {
 	};
 
 	/// Copy constructor.
 	Range(const Range<T> & r) :
-		UniTuple<T,2>(r.tuple()), min((*this)[0]), max((*this)[1]) {
+		UniTuple<T,2>(r.tuple()), min((*this)[0]), max((*this)[1]), start((*this)[0]), stop((*this)[1]) {
 	};
 
 	/// Copy constructor variants
 	template <class T2>
 	Range(const Range<T2> & r) :
-		UniTuple<T,2>(r.tuple()), min((*this)[0]), max((*this)[1]) {
+		UniTuple<T,2>(r.tuple()), min((*this)[0]), max((*this)[1]), start((*this)[0]), stop((*this)[1]) {
 	}
 
 	// Reference (parasite)
 	template <size_t N>
 	Range(drain::UniTuple<T,N> & tuple, size_t i) :
 		drain::UniTuple<T,2>(tuple, i), // start in new pos!
-		min(this->next()),max(this->next()){
+		min(this->next()),max(this->next()), start(this->min), stop(this->max){
 	}
 
 
@@ -99,6 +121,18 @@ public:
 		this->set(x, x);
 		return *this;
 	};
+
+	/// Returns the smaller of the elements, whichever is the first.
+	inline
+	T getMin() const {
+		return std::min(this->min, this->max);
+	}
+
+	/// Returns the greater of the elements, whichever is the first.
+	inline
+	T getMax() const {
+		return std::max(this->min, this->max);
+	}
 
 	inline
 	bool empty() const {
