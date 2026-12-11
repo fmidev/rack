@@ -33,7 +33,7 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 #define __RACK_API__
 
 #include <drain/Version.h>
-#define RACK_VERSION drain::Version<>(22,2)
+#define RACK_VERSION drain::Version<>(22,2,0, "beta")
 #define RACK_STAMP "Rack_fmi.fi"
 
 
