@@ -19,6 +19,9 @@ include ../Makefile.unit
 # Rack source directories compiled into the library (main/ with its main() is excluded)
 RACK_DIRS    := data hi5 radar
 RACK_SOURCES := $(foreach d,$(RACK_DIRS),$(wildcard src/$(d)/*.cpp))
+# Product operators tested here, with the base classes they need
+RACK_PRODUCTS := CappiOp CumulativeProductOp PolarProductOp ProductBase
+RACK_SOURCES += $(patsubst %, src/product/%.cpp, $(RACK_PRODUCTS))
 RACK_OBJECTS := $(patsubst src/%.cpp, bin/%.o, $(RACK_SOURCES))
 
 $(RACK_LIBRARY): $(RACK_OBJECTS)
@@ -36,4 +39,4 @@ $(DRAIN_LIBRARY):
 clean:
 	-rm -rf out
 	-rm -f bin/*-example $(RACK_LIBRARY)
-	-rm -rf $(addprefix bin/,$(RACK_DIRS))
+	-rm -rf $(addprefix bin/,$(RACK_DIRS) product)
