@@ -65,6 +65,12 @@ public:
 
 	bool COMPUTE_HGHT = false;
 
+	/// Height scale [m] for lowering the quality of \c undetect seen only by high beams; 0 disables.
+	/**
+	 *  See getUndetectCoeff() and gateUndetectQuality().
+	 */
+	double undetectHalfHeight = 0.0;
+
 	/// Pseudo-CAPPI: the constant altitude planar position indicator.
 	/**
 	 *  \param altitude - altitude of the horizontal intersection
@@ -81,6 +87,18 @@ public:
 
 	void processData(const Data<PolarSrc> & data, RadarAccumulator<Accumulator,PolarODIM> & accumulator) const override;
 
+	/// Computes the product as CumulativeProductOp does, then applies gateUndetectQuality() if undetectHalfHeight > 0.
+	void computeSingleProduct(const DataSetMap<PolarSrc> & srcSweeps, DataSet<PolarDst> & dstProduct) const override;
+
+	/// Relative quality of \c undetect observed by a beam \c dh metres above the CAPPI altitude.
+	/**
+	 *  \param dh - height of the beam centre above the altitude [m]; zero or below gives 1.
+	 *  \param halfHeight - height at which the coefficient is 0.5 [m]; zero or below gives 1 (disabled).
+	 *  \return \f$ 2^{-(dh/halfHeight)^2} \f$ for positive arguments, otherwise 1.
+	 */
+	static
+	double getUndetectCoeff(double dh, double halfHeight);
+
 	virtual inline
 	const std::string & getOutputQuantity(const std::string & inputQuantity = "") const override {
 		static const std::string HGHT("HGHT");
@@ -92,7 +110,21 @@ public:
 		}
 	}
 
+protected:
 
+	/// Lowers the quality of \c undetect bins where even the lowest beam is above the altitude.
+	/**
+	 *  For each range bin, \c dh is the height of the lowest elevation's beam centre above the altitude.
+	 *  The quality of bins marked \c undetect is multiplied by getUndetectCoeff(dh, undetectHalfHeight).
+	 *  So is the quality of bins at or below the detection threshold of DataCoder, which re-encoding
+	 *  turns into \c undetect (with 8-bit DBZH, the lowest code above \c undetect ).
+	 *  Data values and the quality of other bins are not changed.
+	 *
+	 *  This is applied to the finished product, not to each sweep in processData():
+	 *  lowering the weight of \c undetect within the sweep average would let echoes of higher beams
+	 *  replace a lower beam's \c undetect, changing the product value itself.
+	 */
+	void gateUndetectQuality(const DataSetMap<PolarSrc> & srcSweeps, DataSet<PolarDst> & dstProduct) const;
 
 };
 
