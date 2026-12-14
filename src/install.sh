@@ -23,13 +23,15 @@ prefix=${prefix:-"/usr/local"}
 echo "# Copying executable 'rack' to ${prefix}/bin/"
 
 mkdir -v --parents ${prefix}/bin
-cp -vi ./rack "${prefix}/bin/${RACK_LATEST}" && pushd ${prefix}/bin; ln -s "${RACK_LATEST}" rack || ln -si "${RACK_LATEST}" rack; popd
-
-if [ $? != 0 ]; then
+if ! cp -vi ./rack "${prefix}/bin/${RACK_LATEST}"; then
     echo "# Copy failed"
     ls -ld ${prefix}/bin/
     exit 1
 fi
+
+pushd ${prefix}/bin
+ln -s "${RACK_LATEST}" rack || ln -si "${RACK_LATEST}" rack || echo "# Link 'rack' not changed"
+popd
 
 INSTALL_SCRIPTS='Y'
 read -e  -i "$INSTALL_SCRIPTS" -p "  Install rack shell scripts as well? " INSTALL_SCRIPTS
