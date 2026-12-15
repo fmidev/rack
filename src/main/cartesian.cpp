@@ -417,49 +417,49 @@ CartesianModule::CartesianModule(drain::CommandBank & bank) : module_t(bank) {
 
 //#define DRAIN_CMD_INSTALL(prefix, cmd) drain::Command & cmd = install<prefix##cmd>
 
-	DRAIN_CMD_INSTALL(Cartesian,Create)('c');
-	DRAIN_CMD_INSTALL(Composite,CreateTile)();
-	DRAIN_CMD_INSTALL(Composite,Add)();
-	DRAIN_CMD_INSTALL(Composite,AddWeighted)();
+	DRAIN_CMD_INSTALL_PREFIX(Cartesian,Create)('c');
+	DRAIN_CMD_INSTALL_PREFIX(Composite,CreateTile)();
+	DRAIN_CMD_INSTALL_PREFIX(Composite,Add)();
+	DRAIN_CMD_INSTALL_PREFIX(Composite,AddWeighted)();
 	linkRelatedCommands(Create, Add, AddWeighted);
 	linkRelatedCommands(Create, CreateTile);
 
-	DRAIN_CMD_INSTALL(Composite,DefaultQuality)();
+	DRAIN_CMD_INSTALL_PREFIX(Composite,DefaultQuality)();
 	linkRelatedCommands(DefaultQuality, AddWeighted);
 
-	DRAIN_CMD_INSTALL(Cartesian,BBox)();
-	DRAIN_CMD_INSTALL(Cartesian,BBoxReset)();
-	DRAIN_CMD_INSTALL(Cartesian,BBoxTest)();
-	DRAIN_CMD_INSTALL(Cartesian,BBoxTile)();
+	DRAIN_CMD_INSTALL_PREFIX(Cartesian,BBox)();
+	DRAIN_CMD_INSTALL_PREFIX(Cartesian,BBoxReset)();
+	DRAIN_CMD_INSTALL_PREFIX(Cartesian,BBoxTest)();
+	DRAIN_CMD_INSTALL_PREFIX(Cartesian,BBoxTile)();
 	linkRelatedCommands(BBox, BBoxTile, CreateTile);
 	linkRelatedCommands(BBox, BBoxTest);
 
-	DRAIN_CMD_INSTALL(Cartesian,Extract)();
+	DRAIN_CMD_INSTALL_PREFIX(Cartesian,Extract)();
 	linkRelatedCommands(Add, AddWeighted, Extract);
 
-	DRAIN_CMD_INSTALL(Cartesian,Init)();
-	DRAIN_CMD_INSTALL(Composite,Method)();
+	DRAIN_CMD_INSTALL_PREFIX(Cartesian,Init)();
+	DRAIN_CMD_INSTALL_PREFIX(Composite,Method)();
 	linkRelatedCommands(Method, Add);
 
-	DRAIN_CMD_INSTALL(Cartesian,Plot)();
-	DRAIN_CMD_INSTALL(Cartesian,PlotFile)();
+	DRAIN_CMD_INSTALL_PREFIX(Cartesian,Plot)();
+	DRAIN_CMD_INSTALL_PREFIX(Cartesian,PlotFile)();
 	linkRelatedCommands(Plot, PlotFile);
 
-	DRAIN_CMD_INSTALL(Cartesian,Proj)();   // shared
-	DRAIN_CMD_INSTALL(Cartesian,Reset)();
-	DRAIN_CMD_INSTALL(Cartesian,Size)();
+	DRAIN_CMD_INSTALL_PREFIX(Cartesian,Proj)();   // shared
+	DRAIN_CMD_INSTALL_PREFIX(Cartesian,Reset)();
+	DRAIN_CMD_INSTALL_PREFIX(Cartesian,Size)();
 	linkRelatedCommands(BBox, Proj, Reset, Size);
 
 	linkRelatedCommands(Init,Reset);
 	linkRelatedCommands(BBoxReset,Reset);
 	linkRelatedCommands(Method,Reset);
 
-	DRAIN_CMD_INSTALL(Cartesian,Range)();
+	DRAIN_CMD_INSTALL_PREFIX(Cartesian,Range)();
 	linkRelatedCommands(Range, Size);
 
-	DRAIN_CMD_INSTALL(Cartesian,Time)();
-	DRAIN_CMD_INSTALL(Composite,TimeDecay)(); // Yes, both
-	DRAIN_CMD_INSTALL(Composite,DecayTime)(); // Yes, both
+	DRAIN_CMD_INSTALL_PREFIX(Cartesian,Time)();
+	DRAIN_CMD_INSTALL_PREFIX(Composite,TimeDecay)(); // Yes, both
+	DRAIN_CMD_INSTALL_PREFIX(Composite,DecayTime)(); // Yes, both
 	linkRelatedCommands(Time, TimeDecay, DecayTime);
 
 	install<CartesianCreateLookup>();

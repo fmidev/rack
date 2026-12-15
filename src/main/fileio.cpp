@@ -287,6 +287,7 @@ public:
  */
 
 
+
 // Cf. InputPrefix
 class CmdOutputPrefix : public drain::SimpleCommand<std::string>, protected PrefixChecker {
 	//class CmdOutputPrefix : public drain::BasicCommand {
@@ -300,6 +301,50 @@ public:
 	void exec() const {
 		check(value);
 		getContext<RackContext>().outputPrefix = value;
+	}
+};
+
+/// Path prefix string for subsequent input files.
+/**
+ *  \see rack::CmdInput
+ *  \see rack::CmdInputSelect
+ */
+class CmdInputPrefix : public drain::SimpleCommand<std::string>, protected PrefixChecker {
+
+public:
+
+	inline
+	CmdInputPrefix() : drain::SimpleCommand<std::string>(__FUNCTION__, "Path prefix for input files."){
+		//RackContext & ctx = getContext<RackContext>(); // DO NOT LINK, dynamic context!
+		//getParameters().link("path", getResources().inputPrefix = "");
+	};
+
+	inline
+	void exec() const {
+		check(value);
+		getContext<RackContext>().inputPrefix = value;
+	}
+};
+
+/// Path prefix string for subsequent input files.
+/**
+ *  \see rack::CmdInput
+ *  \see rack::CmdInputSelect
+ */
+class CmdPathPrefix : public drain::SimpleCommand<std::string>, protected PrefixChecker {
+
+public:
+
+	inline
+	CmdPathPrefix() : drain::SimpleCommand<std::string>(__FUNCTION__, "Path prefix for both input and output files."){
+	};
+
+	inline
+	void exec() const {
+		check(value);
+		RackContext & ctx = getContext<RackContext>();
+		ctx.inputPrefix  = value;
+		ctx.outputPrefix = value;
 	}
 };
 
@@ -1224,26 +1269,35 @@ FileModule::FileModule(drain::CommandBank & bank) : module_t(bank) { // :(){ // 
 
 	install<CmdInputFile>('i').addSection(TRIGGER);
 
-	//CmdOutputFile mika;
-	install<CmdOutputFile>('o');
-	install<CmdOutputTree>('t');
-	// install<CmdOutputPanel>();
+	DRAIN_CMD_INSTALL(OutputFile)('o');
+	DRAIN_CMD_INSTALL(OutputTree)('t');
+	// install<CmdOutputFile>('o');
+	// install<CmdOutputTree>('t');
+	// install<CmdOutputRawImages>('O').addSection(IMAGES);
+	DRAIN_CMD_INSTALL(OutputRawImages)('O').addSection(IMAGES);
 
-	install<CmdInputPrefix>();
-	install<CmdInputSelect>();
-	install<CmdOutputPrefix>();
-	install<CmdOutputRawImages>('O').addSection(IMAGES);
-	install<CmdOutputConf>();
+	// install<CmdOutputConf>();
 
-	// install<CmdFormat>(); // rack version, with presets
-	// install<CmdFormatOut>();
 	install<drain::CmdFormatFile<RackContext> >();
 
-	DRAIN_CMD_INSTALL(Cmd,Format)();
-	DRAIN_CMD_INSTALL(Cmd,FormatOut)();
+	DRAIN_CMD_INSTALL(InputPrefix)();
+	DRAIN_CMD_INSTALL(OutputPrefix)();
+	DRAIN_CMD_INSTALL(PathPrefix)();
+	linkRelatedCommands(InputPrefix, OutputPrefix, PathPrefix);
+	linkRelatedCommands(OutputPrefix, OutputFile);
+
+	DRAIN_CMD_INSTALL(OutputConf)();
+	linkRelatedCommands(OutputConf, OutputFile);
+
+	linkRelatedCommands(OutputFile, OutputRawImages);
+	linkRelatedCommands(OutputFile, OutputTree);
+
+	linkRelatedCommands(InputPrefix, OutputPrefix, PathPrefix);
+	DRAIN_CMD_INSTALL(Format)();
+	DRAIN_CMD_INSTALL(FormatOut)();
 	linkRelatedCommands(Format,FormatOut);
 
-	DRAIN_CMD_INSTALL(Cmd,ImageSampler)("sample");
+	DRAIN_CMD_INSTALL(ImageSampler)("sample");
 	ImageSampler.linkRelated("format");
 	// ImageSampler.relatedCommands.insert("format");
 

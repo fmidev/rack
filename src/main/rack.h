@@ -33,7 +33,7 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 #define __RACK_API__
 
 #include <drain/Version.h>
-#define RACK_VERSION drain::Version<>(22,2,0, "beta")
+#define RACK_VERSION drain::Version<>(22,2,0)
 #define RACK_STAMP "Rack_fmi.fi"
 
 
@@ -61,6 +61,9 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
  *  - drain::Test
  *  Release 22.1.6
  *  - More tests
+ *  Version 22.2.0
+ *  --pathPrefix = --inputPrefix + --outputPrefix
+ *  - DRAIN_CMD_INSTALL
  *
  *  Version 21.0
  *  - HDF5 output: write chunk size; set Conventions only if unset

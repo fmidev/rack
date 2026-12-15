@@ -2774,9 +2774,9 @@ MainModule::MainModule(){ //
 	drain::CmdHelp help(cmdBank);
 	install(help, 'h');
 	// install<CmdHelpExample>();
-	// DRAIN_CMD_INSTALL(drain::Cmd, Help)('h');
-	DRAIN_CMD_INSTALL(Cmd, HelpExample)();
-	DRAIN_CMD_INSTALL(Cmd, HelpTable)();
+	// DRAIN_CMD_INSTALL_PREFIX(drain::Cmd,Help)('h');
+	DRAIN_CMD_INSTALL(HelpExample)();
+	DRAIN_CMD_INSTALL(HelpTable)();
 	linkRelatedCommands(help, HelpExample, HelpTable);
 
 	drain::CmdLog log(cmdBank);
@@ -2787,30 +2787,30 @@ MainModule::MainModule(){ //
 
 	drain::CmdExecFile execFile(cmdBank);
 	install(execFile);
-	//DRAIN_CMD_INSTALL(drain::Cmd,ExecFile)(cmdBank);
+	//DRAIN_CMD_INSTALL_PREFIX(drain::Cmd,ExecFile)(cmdBank);
 
-	DRAIN_CMD_INSTALL(drain::Cmd, ForEach)();
-	DRAIN_CMD_INSTALL(drain::Cmd, ScriptFile)();
+	DRAIN_CMD_INSTALL_PREFIX(drain::Cmd,ForEach)();
+	DRAIN_CMD_INSTALL_PREFIX(drain::Cmd,ScriptFile)();
 	ScriptFile.section = HIDDEN;
 
-	//DRAIN_CMD_INSTALL(drain::Cmd, ForEach)();
+	//DRAIN_CMD_INSTALL_PREFIX(drain::Cmd,ForEach)();
 
-	DRAIN_CMD_INSTALL(drain::Cmd,ExecScript)('X');
+	DRAIN_CMD_INSTALL_PREFIX(drain::Cmd,ExecScript)('X');
 	linkRelatedCommands(script, execFile, ExecScript, ForEach);
 	linkRelatedSection(script, drain::Static::get<drain::TriggerSection>());
 
 
 	// Independent commands
-	DRAIN_CMD_INSTALL(Cmd,Select)('s');
-	DRAIN_CMD_INSTALL(Cmd,SelectQuantity)('Q');
-	DRAIN_CMD_INSTALL(Cmd,SelectObject)();
+	DRAIN_CMD_INSTALL(Select)('s');
+	DRAIN_CMD_INSTALL(SelectQuantity)('Q');
+	DRAIN_CMD_INSTALL(SelectObject)();
 	linkRelatedCommands(Select, SelectQuantity, SelectObject);
 
-	//DRAIN_CMD_INSTALL(Cmd,SelectArea)();
+	//DRAIN_CMD_INSTALL(SelectArea)();
 	//linkRelatedCommands(Select, SelectArea);
 
-	DRAIN_CMD_INSTALL(Cmd,Set)();
-	DRAIN_CMD_INSTALL(drain::Cmd,Status)();
+	DRAIN_CMD_INSTALL(Set)();
+	DRAIN_CMD_INSTALL_PREFIX(drain::Cmd,Status)();
 	// install<CmdSet>();
 	//install<drain::CmdStatus>();
 	linkRelatedCommands(Set, Status);
@@ -2854,8 +2854,8 @@ MainModule::MainModule(){ //
 
 	install<CmdQuantityConf>();
 	// install<CmdCreateDefaultQuality>();
-	DRAIN_CMD_INSTALL(Cmd,CreateDefaultQuality)();
-	DRAIN_CMD_INSTALL(Cmd,ModifyQuality)();
+	DRAIN_CMD_INSTALL(CreateDefaultQuality)();
+	DRAIN_CMD_INSTALL(ModifyQuality)();
 	linkRelatedCommands(CreateDefaultQuality, ModifyQuality);
 }
 
@@ -3092,7 +3092,7 @@ HiddenModule::HiddenModule(){ //
 	install<CmdUpdateVariables>();
 
 	install<CmdPolarSelect>();
-	//DRAIN_CMD_INSTALL(Cmd,SelectArea)();
+	//DRAIN_CMD_INSTALL(SelectArea)();
 	// install<CmdSelectArea>();
 	// install<CmdTrigger>();
 	// install<CmdEcho>(); consider CmdRemark

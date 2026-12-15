@@ -947,18 +947,18 @@ GraphicsModule::GraphicsModule(){ // : CommandSection("science"){
 
 	const drain::bank_section_t HIDDEN = drain::Static::get<drain::HiddenSection>().index;
 
-	DRAIN_CMD_INSTALL(Cmd, Align)();
-	DRAIN_CMD_INSTALL(Cmd, Layout)();
+	DRAIN_CMD_INSTALL(Align)();
+	DRAIN_CMD_INSTALL(Layout)();
 	linkRelatedCommands(Align, Layout);
 
-	DRAIN_CMD_INSTALL(Cmd, LinkImage)();
+	DRAIN_CMD_INSTALL(LinkImage)();
 	linkRelatedCommands(Align, LinkImage);
 
 	install<CmdFontSizes>();
-	DRAIN_CMD_INSTALL(Cmd, GroupTitle)();
-	DRAIN_CMD_INSTALL(Cmd, GroupId)();
-	DRAIN_CMD_INSTALL(Cmd, Title)();
-	DRAIN_CMD_INSTALL(Cmd, TitleHeights)();
+	DRAIN_CMD_INSTALL(GroupTitle)();
+	DRAIN_CMD_INSTALL(GroupId)();
+	DRAIN_CMD_INSTALL(Title)();
+	DRAIN_CMD_INSTALL(TitleHeights)();
 	// install<CmdTitleHeights>();
 	linkRelatedCommands(Title, GroupTitle, TitleHeights);
 
@@ -971,25 +971,25 @@ GraphicsModule::GraphicsModule(){ // : CommandSection("science"){
 	install<CmdPanelTest>().section = HIDDEN;  // addSection(i);
 	install<CmdStyle>();
 
-	DRAIN_CMD_INSTALL(Cmd, RadarDot)();
-	// DRAIN_CMD_INSTALL(Cmd, RadarDotTest)(); // .section = HIDDEN;
-	DRAIN_CMD_INSTALL(Cmd, RadarGrid)();
-	DRAIN_CMD_INSTALL(Cmd, RadarSector)();
-	DRAIN_CMD_INSTALL(Cmd, RadarLabel)();
-	// DRAIN_CMD_INSTALL(Cmd, RadarMarker)();
-	DRAIN_CMD_INSTALL(Cmd, RadarRay)();
+	DRAIN_CMD_INSTALL(RadarDot)();
+	// DRAIN_CMD_INSTALL(RadarDotTest)(); // .section = HIDDEN;
+	DRAIN_CMD_INSTALL(RadarGrid)();
+	DRAIN_CMD_INSTALL(RadarSector)();
+	DRAIN_CMD_INSTALL(RadarLabel)();
+	// DRAIN_CMD_INSTALL(RadarMarker)();
+	DRAIN_CMD_INSTALL(RadarRay)();
 	linkRelatedCommands(RadarDot, RadarGrid, RadarRay, RadarSector, RadarLabel); // RadarMarker,
 	// linkRelatedCommands(RadarDot, RadarDotTest);
 
 
-	DRAIN_CMD_INSTALL(Cmd, Dot)();
+	DRAIN_CMD_INSTALL(Dot)();
 	linkRelatedCommands(RadarDot,Dot);
 
-	DRAIN_CMD_INSTALL(Cmd, Rect)();
+	DRAIN_CMD_INSTALL(Rect)();
 	linkRelatedCommands(Rect,Dot);
 	// TODO: marker!
 
-	// DRAIN_CMD_INSTALL(Cmd, Coords)(); // .section = HIDDEN;
+	// DRAIN_CMD_INSTALL(Coords)(); // .section = HIDDEN;
 	install<CmdCoords>().section = HIDDEN;
 	install<CmdData>().section   = HIDDEN;
 	install<CmdTestData>().section = HIDDEN;

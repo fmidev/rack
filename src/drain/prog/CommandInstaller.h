@@ -251,8 +251,14 @@ public:
 }  // drain::
 
 
-/// Usage: inside a Module:  DRAIN_CMD_INSTALL(Cmd, Verbose)('v');
-#define DRAIN_CMD_INSTALL(prefix, cmd) drain::Command & cmd = install<prefix##cmd>
+/// Usage: inside a Module:  DRAIN_CMD_INSTALL(Verbose)('v');  // installs class Cmd::Verbose as reference "Verbose"
+#define DRAIN_CMD_INSTALL(cmd) drain::Command & cmd = install<Cmd##cmd>
+
+/// Like DRAIN_CMD_INSTALL, but with an explicit class name prefix, if other than "Cmd". Usage: DRAIN_CMD_INSTALL_PREFIX(Cartesian, Create)('c');
+#define DRAIN_CMD_INSTALL_PREFIX(prefix, cmd) drain::Command & cmd = install<prefix##cmd>
+
+/// Previous, general 2-param version (first argument was practically always "Cmd"); see DRAIN_CMD_INSTALL_PREFIX
+// #define DRAIN_CMD_INSTALL(prefix, cmd) drain::Command & cmd = install<prefix##cmd>
 
 
 #endif

@@ -1447,16 +1447,16 @@ ImageModule::ImageModule(drain::CommandBank & bank) : module_t(bank) {
 	/// Legacy commands with plain names
 	//  drain::CommandInstaller<0,ImageSection> installer(drain::getCommandBank());
 	install<CmdImage>();
-	DRAIN_CMD_INSTALL(Cmd, Palette)();
-	DRAIN_CMD_INSTALL(Cmd, PaletteDefault)('P');
+	DRAIN_CMD_INSTALL(Palette)();
+	DRAIN_CMD_INSTALL(PaletteDefault)('P');
 	linkRelatedCommands(Palette, PaletteDefault);
 	//install<CmdPalette>();
 	//install<CmdPaletteDefault>('P');
-	DRAIN_CMD_INSTALL(Cmd, ImageAlpha)();
-	DRAIN_CMD_INSTALL(Cmd, ImageTransp)();
+	DRAIN_CMD_INSTALL(ImageAlpha)();
+	DRAIN_CMD_INSTALL(ImageTransp)();
 	linkRelatedCommands(Palette, ImageAlpha, ImageTransp);
 
-	DRAIN_CMD_INSTALL(Cmd, PaletteRefine)();
+	DRAIN_CMD_INSTALL(PaletteRefine)();
 	linkRelatedCommands(Palette, PaletteRefine);
 
 	// install<CmdImageAlpha>();
@@ -1472,14 +1472,14 @@ ImageModule::ImageModule(drain::CommandBank & bank) : module_t(bank) {
 	install<CmdImageFlatten>();
 
 	install<CmdInputPalette>("paletteIn"); // deprecating
-	DRAIN_CMD_INSTALL(Cmd, InputPalette)();
+	DRAIN_CMD_INSTALL(InputPalette)();
 	// install<CmdInputPalette>(); // last, and visible
 	// install<CmdOutputPalette>("paletteOut");
 	// markDeprecating<CmdPaletteOut>();
-	// DRAIN_CMD_INSTALL(Cmd,PaletteOut)();
+	// DRAIN_CMD_INSTALL(PaletteOut)();
 	// install<Deprecator<CmdOutputPalette> >();
-	// DRAIN_CMD_INSTALL(Cmd,OutputPalette)();
-	DRAIN_CMD_INSTALL(Cmd, OutputPalette)();
+	// DRAIN_CMD_INSTALL(OutputPalette)();
+	DRAIN_CMD_INSTALL(OutputPalette)();
 	// install<CmdOutputPalette>(); // last, and visible
 	linkRelatedCommands(InputPalette, OutputPalette, Palette, PaletteDefault);
 

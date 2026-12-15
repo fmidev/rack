@@ -82,7 +82,6 @@ public:
 /**
  *  \see rack::CmdInput
  *  \see rack::CmdInputSelect
- */
 class CmdInputPrefix : public drain::SimpleCommand<std::string>, protected PrefixChecker {
 
 public:
@@ -99,6 +98,7 @@ public:
 		getContext<RackContext>().inputPrefix = value;
 	}
 };
+ */
 
 
 
