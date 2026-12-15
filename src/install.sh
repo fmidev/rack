@@ -4,7 +4,8 @@
 # VERSION=$( $TARGET --version | head -1 )
 # VERSION=$( fgrep __RACK_VERSION__ main/rack.h | cut -d' ' -f 3 | tr -d '"' )
 # VERSION=$( fgrep RACK_VERSION main/rack.h | tr '(),' '\t\t.' | cut -f2 )
-VERSION=$( fgrep RACK_VERSION main/rack.h | tr '(,)' '|.|' | tr -d \'\" | cut -d'|' -f 2)
+# Spaces are removed: Version<>(22,2,0, "beta") gives 22.2.0.beta
+VERSION=$( fgrep RACK_VERSION main/rack.h | tr '(,)' '|.|' | tr -d \'\"' ' | cut -d'|' -f 2)
 RACK_LATEST="rack-${VERSION}"
 
 
@@ -22,13 +23,15 @@ prefix=${prefix:-"/usr/local"}
 echo "# Copying executable 'rack' to ${prefix}/bin/"
 
 mkdir -v --parents ${prefix}/bin
-cp -vi ./rack ${prefix}/bin/${RACK_LATEST} && pushd ${prefix}/bin; ln -s ${RACK_LATEST} rack || ln -si ${RACK_LATEST} rack; popd
-
-if [ $? != 0 ]; then
+if ! cp -vi ./rack "${prefix}/bin/${RACK_LATEST}"; then
     echo "# Copy failed"
     ls -ld ${prefix}/bin/
     exit 1
 fi
+
+pushd ${prefix}/bin
+ln -s "${RACK_LATEST}" rack || ln -si "${RACK_LATEST}" rack || echo "# Link 'rack' not changed"
+popd
 
 INSTALL_SCRIPTS='Y'
 read -e  -i "$INSTALL_SCRIPTS" -p "  Install rack shell scripts as well? " INSTALL_SCRIPTS
