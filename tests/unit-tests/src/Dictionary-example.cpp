@@ -92,22 +92,8 @@ void run_tests(){
 	DRAIN_TEST("lenient getValue: missing key", expectEqual, dict.getValue("pear"), 0);
 	DRAIN_TEST("lenient getKey: missing value", expectEqual, dict.getKey(999), "");
 	{
-		bool thrown = false;
-		try {
-			dict.getValue("pear", false);
-		}
-		catch (const std::exception &e){
-			thrown = true;
-		}
-		DRAIN_TEST("strict getValue: missing key throws", expectTrue, thrown);
-		thrown = false;
-		try {
-			dict.getKey(999, false);
-		}
-		catch (const std::exception &e){
-			thrown = true;
-		}
-		DRAIN_TEST("strict getKey: missing value throws", expectTrue, thrown);
+		DRAIN_TEST_EXCEPTION("strict getValue: missing key throws", dict.getValue("pear", false));
+		DRAIN_TEST_EXCEPTION("strict getKey: missing value throws", dict.getKey(999, false));
 	}
 
 	// Insertion order is preserved

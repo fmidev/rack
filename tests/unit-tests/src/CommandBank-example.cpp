@@ -204,18 +204,12 @@ void run_tests(){
 
 	// Unknown commands
 	{
-		bool thrown = false;
-		try {
+		DRAIN_TEST_EXCEPTION("unknown command: exception",
 			Context ctx;
 			Script script;
 			bank.scriptify("--nosuch 1", script);
 			Program prog(ctx);
-			bank.append(script, prog);
-		}
-		catch (const std::exception & e){
-			thrown = true;
-		}
-		DRAIN_TEST("unknown command: exception", expectTrue, thrown);
+			bank.append(script, prog));
 	}
 
 	// Help text of a command

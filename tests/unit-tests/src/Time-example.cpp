@@ -88,14 +88,7 @@ void run_tests(){
 
 	// Invalid input
 	{
-		bool thrown = false;
-		try {
-			drain::Time time("not a time", "%Y%m%d%H%M%S");
-		}
-		catch (const std::exception & e){
-			thrown = true;
-		}
-		DRAIN_TEST("invalid input: exception (strict mode)", expectTrue, thrown);
+		DRAIN_TEST_EXCEPTION("invalid input: exception (strict mode)", drain::Time time("not a time", "%Y%m%d%H%M%S"));
 	}
 }
 

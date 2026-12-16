@@ -281,23 +281,10 @@ void run_tests_palette(){
 		DRAIN_TEST("code: ending",           expectEqual, palette.getValueByCode("in"), 16.0);
 		DRAIN_TEST("code: entry",            expectEqual, palette.getEntryByCode("hail").second.label, "hail");
 
-		bool thrown = false;
-		try {
-			palette.getEntryByCode("zzz", false);
-		}
-		catch (const std::exception & e){
-			thrown = true;
-		}
-		DRAIN_TEST("code: unknown, strict: exception", expectTrue, thrown);
+		DRAIN_TEST_EXCEPTION("code: unknown, strict: exception", palette.getEntryByCode("zzz", false));
 
-		thrown = false;
-		try {
-			palette.getEntryByCode("rain", false); // partial match not accepted in strict mode
-		}
-		catch (const std::exception & e){
-			thrown = true;
-		}
-		DRAIN_TEST("code: partial match, strict: exception", expectTrue, thrown);
+		// partial match not accepted in strict mode
+		DRAIN_TEST_EXCEPTION("code: partial match, strict: exception", palette.getEntryByCode("rain", false));
 	}
 
 	// Retrieving entries by value

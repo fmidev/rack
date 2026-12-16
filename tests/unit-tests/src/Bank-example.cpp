@@ -142,32 +142,11 @@ void run_tests(){
 
 	// Missing entries
 	{
-		bool thrown = false;
-		try {
-			bank.get("missing");
-		}
-		catch (const std::runtime_error & e){
-			thrown = true;
-		}
-		DRAIN_TEST("get: missing key throws", expectTrue, thrown);
+		DRAIN_TEST_EXCEPTION("get: missing key throws", bank.get("missing"));
 
-		thrown = false;
-		try {
-			bank.clone("missing");
-		}
-		catch (const std::runtime_error & e){
-			thrown = true;
-		}
-		DRAIN_TEST("clone: missing key throws", expectTrue, thrown);
+		DRAIN_TEST_EXCEPTION("clone: missing key throws", bank.clone("missing"));
 
-		thrown = false;
-		try {
-			bank.getCloner("missing");
-		}
-		catch (const std::runtime_error & e){
-			thrown = true;
-		}
-		DRAIN_TEST("getCloner: missing key throws", expectTrue, thrown);
+		DRAIN_TEST_EXCEPTION("getCloner: missing key throws", bank.getCloner("missing"));
 	}
 
 	// Output: key:value of the source for each entry

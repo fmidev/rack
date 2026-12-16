@@ -50,18 +50,6 @@ void info(const drain::Castable & c){
 /**
  *   FlexVariable combines behaviour of Variable and Referencer: it is like a Variable that can be relinked to an external variable.
  */
-/// Returns true if the function throws an exception.
-template <class F>
-bool throws(F func){
-	try {
-		func();
-	}
-	catch (const std::exception &e) {
-		return true;
-	}
-	return false;
-}
-
 /// Checks of the two modes of FlexibleVariable: own memory (Variable mode) and linked external memory (Reference mode).
 void run_tests(){
 

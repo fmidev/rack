@@ -123,15 +123,9 @@ void run_tests(){
 	{
 		// Suppress the HDF5 library's own error stack dump
 		H5Eset_auto(H5E_DEFAULT, NULL, NULL);
-		bool thrown = false;
-		try {
+		DRAIN_TEST_EXCEPTION("missing file: exception",
 			Hi5Tree missing;
-			hi5::Reader::readFile("no-such-file.h5", missing);
-		}
-		catch (const std::exception & e){
-			thrown = true;
-		}
-		DRAIN_TEST("missing file: exception", expectTrue, thrown);
+			hi5::Reader::readFile("no-such-file.h5", missing));
 	}
 }
 

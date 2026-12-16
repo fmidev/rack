@@ -157,6 +157,14 @@ void run_tests(){
 			what = e.what();
 		}
 		DRAIN_TEST("error: exception raised", expectEqual, what, "File:func: boom");
+
+		// Same with the exception macros; the Logger stays usable after the exception
+		DRAIN_TEST_EXCEPTION("error: exception", drain::Logger mout(log, "File.cpp", "func"); mout.error("boom"));
+		DRAIN_TEST_EXCEPTION("critical: exception", drain::Logger mout(log, "File.cpp", "func"); mout.critical("fatal"));
+		DRAIN_TEST_NO_EXCEPTION("warn: no exception", drain::Logger mout(log, "File.cpp", "func"); mout.warn("just a warning"));
+		// Errors throw only if the verbosity is above LOG_ERR: the level of the message is then not an "exception" but a message
+		log.setVerbosity(LOG_ERR);
+		DRAIN_TEST_NO_EXCEPTION("error at verbosity ERR: no exception", drain::Logger mout(log, "File.cpp", "func"); mout.error("quiet"));
 	}
 
 	// Status dictionary
@@ -274,7 +282,14 @@ int main(int argc, const char **argv){
 		mout.attention("Attention, please...!");
 		mout.deprecating("This will removed");
 		//mout.error("Now something really wrong");
-		mout.error("Mäki");
+		mout.error("Mäki"); // throws: the rest of this block is skipped
+	} catch (const std::exception & e) {
+		std::cerr << "Yes, I caught the exception: " << e.what() << std::endl;
+		std::cerr << "\033[0m"; // TODO drain::TextStyleVT100;ostr ;
+	}
+
+	// An error throws an exception, so the lines after it were never reached. Hence a block of its own for critical().
+	try {
 		mout.critical("Mindblowing fatal failure");
 	} catch (const std::exception & e) {
 		std::cerr << "Yes, I caught the exception: " << e.what() << std::endl;

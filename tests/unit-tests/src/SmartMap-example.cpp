@@ -208,14 +208,7 @@ void run_tests(){
 	DRAIN_TEST("rmap: positional i", expectEqual, i, 2);
 	DRAIN_TEST("rmap: positional f", expectEqual, f, 0.25f);
 	{
-		bool thrown = false;
-		try {
-			rmap.setValues("nonexistent=1");
-		}
-		catch (const std::exception &e){
-			thrown = true;
-		}
-		DRAIN_TEST("rmap: unknown key rejected (strict)", expectTrue, thrown);
+		DRAIN_TEST_EXCEPTION("rmap: unknown key rejected (strict)", rmap.setValues("nonexistent=1"));
 	}
 	vmap.updateValues("i=9");
 	DRAIN_TEST("vmap: updateValues existing", expectEqual, (int)vmap["i"], 9);

@@ -143,14 +143,7 @@ void run_tests(){
 		DRAIN_TEST("drop: existing", expectTrue, cloner.drop(entry.first));
 		DRAIN_TEST("drop: count decreases", expectEqual, cloner.count(), 1);
 
-		bool thrown = false;
-		try {
-			cloner.getCloned(entry.first);
-		}
-		catch (const std::runtime_error & e){
-			thrown = true;
-		}
-		DRAIN_TEST("dropped entry: exception", expectTrue, thrown);
+		DRAIN_TEST_EXCEPTION("dropped entry: exception", cloner.getCloned(entry.first));
 
 		// Dropping a missing entry prints a note and returns false
 		DRAIN_TEST("drop: missing", expectFalse, cloner.drop(entry.first));

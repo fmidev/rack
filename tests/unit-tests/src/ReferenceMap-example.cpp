@@ -138,14 +138,7 @@ void run_tests(){
 	r.setValues("i=5,s=Test");
 	DRAIN_TEST("setValues: i", expectEqual, i, 5);
 	DRAIN_TEST("setValues: s", expectEqual, s, "Test");
-	bool thrown = false;
-	try {
-		r.setValues("unknown=1");
-	}
-	catch (const std::exception &e){
-		thrown = true;
-	}
-	DRAIN_TEST("setValues: unknown key", expectTrue, thrown);
+	DRAIN_TEST_EXCEPTION("setValues: unknown key", r.setValues("unknown=1"));
 }
 
 int main(int argc, char **argv){

@@ -184,14 +184,7 @@ void run_tests(){
 	DRAIN_CHECK(expectEqual, drain::TextStyleVT100::getIntCode(TS::BOLD), 1);
 	DRAIN_CHECK(expectEqual, drain::TextStyleVT100::getIntCode(TS::UNDERLINE), 4);
 	{
-		bool thrown = false;
-		try {
-			drain::TextStyleVT100::getIntCode(static_cast<TS::Colour>(99));
-		}
-		catch (const std::runtime_error & e) {
-			thrown = true;
-		}
-		DRAIN_TEST("Unknown colour code: exception", expectTrue, thrown);
+		DRAIN_TEST_EXCEPTION("Unknown colour code: exception", drain::TextStyleVT100::getIntCode(static_cast<TS::Colour>(99)));
 	}
 
 }

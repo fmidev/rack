@@ -55,14 +55,7 @@ void run_tests(){
 	// Invalid expression: throws, and leaves the object empty
 	{
 		RegExp r("a+");
-		bool thrown = false;
-		try {
-			r.setExpression("(unclosed");
-		}
-		catch (const std::runtime_error & e) {
-			thrown = true;
-		}
-		DRAIN_TEST("Syntax error: exception", expectTrue, thrown);
+		DRAIN_TEST_EXCEPTION("Syntax error: exception", r.setExpression("(unclosed"));
 		DRAIN_TEST("Syntax error: expression cleared", expectTrue, r.empty());
 	}
 

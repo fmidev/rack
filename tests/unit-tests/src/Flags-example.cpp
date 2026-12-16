@@ -273,19 +273,6 @@ void test_flagger(T & flagger){
 }
 
 
-/// Returns true, if the function raises an error (Logger throws std::runtime_error when verbosity is above LOG_ERR).
-template <typename F>
-bool raisesError(F func){
-	try {
-		func();
-	}
-	catch (const std::runtime_error & e) {
-		return true;
-	}
-	return false;
-}
-
-
 /// Assigning flags using keys and numeric strings, like in command line arguments.
 void test_string_assignment(){
 
@@ -306,8 +293,8 @@ void test_string_assignment(){
 		role.set(std::string(""));
 		DRAIN_TEST("Single: empty string leaves value intact", expectEqual, role.getValue(), Role::OTHER);
 
-		DRAIN_TEST("Single: combination of keys is an error", expectTrue, raisesError([&](){ role.set(std::string("USER,GROUP")); }));
-		DRAIN_TEST("Single: number not in dict is an error",  expectTrue, raisesError([&](){ role.set(std::string("3")); }));
+		DRAIN_TEST_EXCEPTION("Single: combination of keys is an error", role.set(std::string("USER,GROUP")));
+		DRAIN_TEST_EXCEPTION("Single: number not in dict is an error", role.set(std::string("3")));
 	}
 
 	// Multi-valued: keys and numbers combined with bitwise OR
@@ -336,8 +323,8 @@ void test_string_assignment(){
 		role.set(std::string("0"));
 		DRAIN_TEST("Multi: '0' resets", expectFalse, role);
 
-		DRAIN_TEST("Multi: unknown key is an error", expectTrue, raisesError([&](){ role.set(std::string("FOO")); }));
-		DRAIN_TEST("Multi: '|' is not a separator",  expectTrue, raisesError([&](){ role.set(std::string("USER|GROUP")); }));
+		DRAIN_TEST_EXCEPTION("Multi: unknown key is an error", role.set(std::string("FOO")));
+		DRAIN_TEST_EXCEPTION("Multi: '|' is not a separator", role.set(std::string("USER|GROUP")));
 	}
 
 	// Numeric strings are accepted only as a whole, with optional surrounding spaces
@@ -355,14 +342,14 @@ void test_string_assignment(){
 		RoleFlagger single;
 		single.set(Role::OTHER);
 		for (const std::string & key: badKeys){
-			DRAIN_TEST("Single: bad key '" + key + "' raises an error", expectTrue, raisesError([&](){ single.set(key); }));
+			DRAIN_TEST_EXCEPTION("Single: bad key '" + key + "' raises an error", single.set(key));
 			DRAIN_TEST("Single: bad key '" + key + "' leaves value", expectEqual, single.getValue(), Role::OTHER);
 		}
 
 		MultiRoleFlagger multi;
 		multi.set(Role::USER, Role::OTHER);
 		for (const std::string & key: {"USER,FOO", "3abc", "-1", "USER,3abc"}){
-			DRAIN_TEST("Multi: bad key '" + key + "' raises an error", expectTrue, raisesError([&](){ multi.set(key); }));
+			DRAIN_TEST_EXCEPTION("Multi: bad key '" + key + "' raises an error", multi.set(key));
 			DRAIN_TEST("Multi: bad key '" + key + "' leaves value", expectEqual, multi.getValue(), 5);
 		}
 	}
@@ -533,7 +520,7 @@ void test_int_flaggers(){
 		DRAIN_TEST("Int single: numeric string", expectEqual, mode.getValue(), Mode::SPACE);
 		DRAIN_CHECK(expectEqual, mode.str(), "SPACE");
 
-		DRAIN_TEST("Int single: number not in dict is an error", expectTrue, raisesError([&](){ mode.set(std::string("3")); }));
+		DRAIN_TEST_EXCEPTION("Int single: number not in dict is an error", mode.set(std::string("3")));
 	}
 
 	{
@@ -588,7 +575,7 @@ void test_flag_resolver(){
 	DRAIN_TEST("getIntValue: keys",         expectEqual, FlagResolver::getIntValue(dict, "A,C"), 5);
 	DRAIN_TEST("getIntValue: key and number", expectEqual, FlagResolver::getIntValue(dict, "A,8"), 9);
 	DRAIN_TEST("getIntValue: empty",        expectEqual, FlagResolver::getIntValue(dict, ""), 0);
-	DRAIN_TEST("getIntValue: unknown key is an error", expectTrue, raisesError([&](){ FlagResolver::getIntValue(dict, "X"); }));
+	DRAIN_TEST_EXCEPTION("getIntValue: unknown key is an error", FlagResolver::getIntValue(dict, "X"));
 
 	DRAIN_TEST("getKeys: default separator", expectEqual, FlagResolver::getKeys(dict, 5), "A,C");
 	DRAIN_TEST("getKeys: custom separator",  expectEqual, FlagResolver::getKeys(dict, 5, '|'), "A|C");

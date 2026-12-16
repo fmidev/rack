@@ -98,18 +98,6 @@ struct Ex3 {
 };
 
 
-/// Returns true if the function throws an exception.
-template <class F>
-bool throws(F func){
-	try {
-		func();
-	}
-	catch (const std::exception &e) {
-		return true;
-	}
-	return false;
-}
-
 void run_tests(){
 
 	typedef drain::PseudoTuple<Ex1,short int> tuple1sint;
@@ -139,13 +127,10 @@ void run_tests(){
 	DRAIN_TEST("Ex3: last", expectEqual, t3uchar[2], 'c');
 
 	// Struct of a wrong size
-	DRAIN_TEST("empty struct with N=1 is rejected", expectTrue, throws([](){
+	DRAIN_TEST_EXCEPTION("empty struct with N=1 is rejected",
 		struct empty {};
-		drain::PseudoTuple<empty,int,1> errorTuple;
-	}));
-	DRAIN_TEST("struct Ex2 with N=4 is rejected", expectTrue, throws([](){
-		drain::PseudoTuple<Ex2,int,4> errorTuple;
-	}));
+		drain::PseudoTuple<empty,int,1> errorTuple);
+	DRAIN_TEST_EXCEPTION("struct Ex2 with N=4 is rejected", drain::PseudoTuple<Ex2,int,4> errorTuple);
 }
 
 int main(int argc, char **argv){
