@@ -28,7 +28,7 @@ can be run standalone or through this top-level Makefile.
 | ---------------------------------- | ------------------------------------------ |
 | [static-tests](./static-tests/)    | C++ source analysis (no compilation)       |
 | [unit-tests](./unit-tests/)        | C++ `drain` library: essential, general classes |
-| [unit-tests-rack](./unit-tests-rack/) | C++ Rack-specific classes (ODIM, HDF5, quantities) |
+| [unit-tests-rack](./unit-tests-rack/) | C++ Rack-specific classes (ODIM, HDF5, quantities, products) |
 | [unit-tests-extra](./unit-tests-extra/) | C++ experimental / not yet streamlined programs (not in the routine run) |
 | [image-tests](./image-tests/)      | Image operator output (pending)            |
 | [cli-tests](./cli-tests/)          | Command-line examples from the manual      |
@@ -57,8 +57,8 @@ output strings; syntax checking (`xmllint`) of complete output files is done in 
 ### unit-tests-rack
 
 The same convention for the classes that are specific to weather radar data: ODIM paths and metadata,
-quantities and encodings, HDF5 reading and writing. Links the `drain` library of `unit-tests` and
-a Rack core library built from `src/data`, `src/hi5` and `src/radar`.
+quantities and encodings, HDF5 reading and writing, and some product operators. Links the `drain` library
+of `unit-tests` and a Rack core library built from `src/data`, `src/hi5`, `src/radar` and selected `src/product` sources.
 Test data comes from `data/static` (variable `TEST_DATA`), the same files that cli-tests use.
 See [unit-tests-rack/README.md](./unit-tests-rack/README.md).
 

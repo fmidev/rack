@@ -2,8 +2,8 @@ Unit Tests: Rack-specific classes
 =================================
 
 Example/test programs for the classes of Rack that are specific to weather radar data:
-ODIM paths and metadata, quantities and encodings, and HDF5 input/output
-(`src/data/`, `src/hi5/`, `src/radar/`; namespace `rack`).
+ODIM paths and metadata, quantities and encodings, HDF5 input/output, and some product operators
+(`src/data/`, `src/hi5/`, `src/radar/`, `src/product/`; namespace `rack`).
 General-purpose classes (namespace `drain`) are tested in [../unit-tests](../unit-tests/README.md),
 and experimental programs in [../unit-tests-extra](../unit-tests-extra/README.md).
 
@@ -28,6 +28,7 @@ Current programs
 | `ODIM-example`        | `rack::PolarODIM`, `DataTools`         | ODIM metadata collected from a tree                |
 | `ODIMPath-example`    | `rack::ODIMPath`, `ODIMPathMatcher`    | ODIM path elements, paths and matchers             |
 | `Quantity-example`    | `ValueScaling`, `EncodingODIM`, `Quantity`, `QuantityMap` | Scaling, encodings and default quantities |
+| `CappiOp-example`     | `rack::CappiOp`                        | Pseudo CAPPI: quality of `undetect` lowered by beam height (`undetectHalfHeight`) |
 
 
 Usage
@@ -51,9 +52,10 @@ Build details
   are symbolic links to the main source tree, so the includes are written as in Rack itself
   (`#include "data/ODIM.h"`).
 * `libdrain.a` is built in [../unit-tests](../unit-tests/) and shared.
-  `bin/librack-core.a` is built here from `src/data`, `src/hi5` and `src/radar`. The `src/main` and `src/product`
-  directories (commands, products) are linked but not yet compiled into the library: tests of
-  commands would need them. Add them to `RACK_DIRS` in the Makefile if needed, except `main/main.cpp`
+  `bin/librack-core.a` is built here from `src/data`, `src/hi5` and `src/radar`, plus the product operators
+  listed in `RACK_PRODUCTS` in the Makefile (from `src/product`). The `src/main` directory (commands) is
+  linked but not yet compiled into the library: tests of commands would need it. Add directories to
+  `RACK_DIRS`, or operators to `RACK_PRODUCTS`, in the Makefile if needed, except `main/main.cpp`
   that contains `main()`.
 * HDF5 flags are in the Makefile (`EXTRA_CCFLAGS`, `EXTRA_LDFLAGS`); adjust if HDF5 is installed elsewhere.
 * The Makefile does not track header changes: after editing a header, run `make clean`.

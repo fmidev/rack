@@ -28,6 +28,10 @@ Part of Rack development has been done in the BALTRAD projects part-financed
 by the European Union (European Regional Development Fund and European
 Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 */
+#include <algorithm>
+#include <cmath>
+#include <limits>
+
 #include "CappiOp.h"
 // #include <drain/image/File.h>
 
@@ -70,6 +74,7 @@ CappiOp::CappiOp(double altitude, bool aboveSeaLevel, double beamWidth, double w
 	parameters.link("weightMin", this->weightMin = weightMin, "-0.1|0...1");
 	parameters.link("accumulationMethod", this->accumulationMethod = accumulationMethod, "string");
 	parameters.link("height", this->COMPUTE_HGHT = false, "true|false");
+	parameters.link("undetectHalfHeight", this->undetectHalfHeight = 0.0, "metres");
 	//parameters.link("weightExponent", this->weightExponent = weightExponent, "scalar");
 
 	//dataSelector.setQuantities("^DBZH$");
@@ -85,7 +90,7 @@ CappiOp::CappiOp(double altitude, bool aboveSeaLevel, double beamWidth, double w
 
 };
 
-CappiOp::CappiOp(const CappiOp &op) : CumulativeProductOp(op), altitude(op.altitude), beamWidth(op.beamWidth), weightMin(op.weightMin) {
+CappiOp::CappiOp(const CappiOp &op) : CumulativeProductOp(op), altitude(op.altitude), beamWidth(op.beamWidth), weightMin(op.weightMin), undetectHalfHeight(op.undetectHalfHeight) {
 	// parameters.copyStruct(op.getParameters(), op, *this);
 };
 
@@ -351,6 +356,97 @@ void CappiOp::processData(const Data<PolarSrc> & sweep, RadarAccumulator<Accumul
 	drain::image::FilePng::write(sweep.data, filename.str());
 	drain::image::FilePng::write(accumulator.data, "acc.png");
 	*/
+}
+
+
+double CappiOp::getUndetectCoeff(double dh, double halfHeight){
+	if ((dh <= 0.0) || (halfHeight <= 0.0)){
+		return 1.0;
+	}
+	const double x = dh / halfHeight;
+	return pow(2.0, -x*x);
+}
+
+
+void CappiOp::computeSingleProduct(const DataSetMap<PolarSrc> & srcSweeps, DataSet<PolarDst> & dstProduct) const {
+
+	CumulativeProductOp::computeSingleProduct(srcSweeps, dstProduct);
+
+	if ((undetectHalfHeight > 0.0) && !COMPUTE_HGHT){
+		gateUndetectQuality(srcSweeps, dstProduct);
+	}
+
+}
+
+
+void CappiOp::gateUndetectQuality(const DataSetMap<PolarSrc> & srcSweeps, DataSet<PolarDst> & dstProduct) const {
+
+	drain::Logger mout(__FILE__, __FUNCTION__);
+
+	if (srcSweeps.empty()){
+		return; // CumulativeProductOp::computeSingleProduct() has warned already.
+	}
+
+	// The product data, found as in CumulativeProductOp::computeSingleProduct()
+	const Data<PolarSrc> & srcData = srcSweeps.begin()->second.getData(dataSelector.getQuantitySelector());
+	Data<PolarDst> & dstData = dstProduct.getData(getOutputQuantity(srcData.odim.quantity));
+	PlainData<PolarDst> & dstQuality = dstData.getQualityData();
+
+	if (dstData.data.isEmpty() || dstQuality.data.isEmpty() || dstData.odim.angles.empty()){
+		mout.warn("no product data, quality or elevation angles: undetectHalfHeight=", undetectHalfHeight, " not applied");
+		return;
+	}
+
+	// Elevation angles of the sweeps actually used, collected by CumulativeProductOp::computeSingleProduct()
+	const double elangleLowest = *std::min_element(dstData.odim.angles.begin(), dstData.odim.angles.end());
+	const double etaLowest = drain::DEG2RAD * elangleLowest;
+
+	// Altitude above the radar site, as in processData()
+	double altitudeFinal = aboveSeaLevel ? (altitude - srcData.odim.height) : altitude;
+	altitudeFinal = std::max(0.0, altitudeFinal);
+
+	mout.info("lowering the quality of undetect by the height of the lowest beam (", elangleLowest, " deg) above ",
+			altitudeFinal, " m: undetectHalfHeight=", undetectHalfHeight, " m");
+
+	// Bins treated as undetect: the undetect code, and values at or below the detection threshold
+	// that DataCoder::encode() uses. Re-encoding (e.g. in Cartesian conversion) turns the latter
+	// into undetect; with 8-bit DBZH (gain 0.5, offset -32) this is the lowest code above undetect,
+	// produced where the sweep average is dominated by undetect.
+	const DataCoder coder(dstData.odim, dstQuality.odim);
+	const double detectionThreshold = coder.getParameters().get("detectionThreshold", -std::numeric_limits<double>::max());
+
+	const double undetect = dstData.odim.undetect;
+	const double nodata   = dstData.odim.nodata;
+	const double qualityNodata   = dstQuality.odim.nodata;
+	const double qualityUndetect = dstQuality.odim.undetect;
+
+	for (size_t i = 0; i < dstData.data.getWidth(); ++i) {
+
+		const double dh = Geometry::heightFromEtaBeta(etaLowest, dstData.odim.getGroundAngle(i)) - altitudeFinal;
+		const double coeff = getUndetectCoeff(dh, undetectHalfHeight);
+		if (coeff == 1.0){
+			continue;
+		}
+
+		for (size_t j = 0; j < dstData.data.getHeight(); ++j) {
+
+			const double value = dstData.data.get<double>(i,j);
+			if (value == nodata){
+				continue;
+			}
+			if ((value != undetect) && (dstData.odim.scaleForward(value) > detectionThreshold)){
+				continue;
+			}
+
+			const double q = dstQuality.data.get<double>(i,j);
+			if ((q == qualityNodata) || (q == qualityUndetect)){
+				continue;
+			}
+
+			dstQuality.data.putScaled(i, j, coeff * dstQuality.data.getScaled(i,j));
+		}
+	}
+
 }
 
 }

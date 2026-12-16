@@ -3610,7 +3610,8 @@ class Rack(rack.prog.Register):
         beamWidth:float=1,
         weightMin:float=-0.1,
         accumulationMethod:str='WAVG:1:8:-40',
-        height:bool=False):
+        height:bool=False,
+        undetectHalfHeight:float=0):
         """ Constant-altitude planar position indicator
 
         Parameters
@@ -3627,6 +3628,8 @@ class Rack(rack.prog.Register):
           string
         height:bool
           true|false
+        undetectHalfHeight:float
+          metres
 
         """
 
