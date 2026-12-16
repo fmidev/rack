@@ -53,8 +53,11 @@ MAKE_EXTENSIONS = {"hlp", "hlp.md", "cut"}
 DEFAULT_MISMATCH_ACTION: str = "ask"
 
 # Where linkFile-captured scripts are written, so Doxygen's EXAMPLE_PATH/HTML_EXTRA_FILES
-# (see Doxyfile) can serve them as plain \linkfile{...} download links.
-LINK_FILE_DIR = Path("..", "tests", "out")
+# (see Doxyfile) can serve them as plain \linkfile{...} download links. Relative to the
+# invocation cwd, like every other output path here (e.g. save_example_rack()'s "out") -
+# NOT "../tests/out", which only ever worked by accident when doxymoron happened to be run
+# from a directory literally named "tests" (".." then back into "tests/out" = itself).
+LINK_FILE_DIR = Path("out")
 
 # Default configuration for external commands used by doxymoron.
 # Override individual keys by passing --config file.json (JSON format).
