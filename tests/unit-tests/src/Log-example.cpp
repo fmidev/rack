@@ -58,6 +58,9 @@ void fnc1(drain::Log & log, int n = 1000){
 /// Messages written to a stringstream: filtering by verbosity, the format, exceptions.
 void run_tests(){
 
+	// The expected texts are plain: no colours, even if the log is a terminal (see drain/util/Test.h, TestLogStyle).
+	drain::Log::USE_VT100 = false;
+
 	{
 		std::stringstream sstr;
 		drain::Log log(sstr, LOG_NOTICE);

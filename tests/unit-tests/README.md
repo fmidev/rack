@@ -22,6 +22,20 @@ src/NAME-example.cpp  →  bin/NAME-example
 
 `NAME` is (mostly) the name of the corresponding `drain::` class.
 
+Test macros (`drain/util/Test.h`)
+---------------------------------
+
+```cpp
+DRAIN_TEST("title", expectEqual, value, reference);   // also expectNotEqual, expectTrue, expectFalse
+DRAIN_TEST_EXCEPTION("title", v.at(10));              // passes if the code throws a std::exception
+DRAIN_TEST_NO_EXCEPTION("title", v.at(1));            // passes if the code does not throw
+```
+
+The code of `DRAIN_TEST_EXCEPTION` may contain commas and several statements; it is wrapped in a lambda and run inside
+try-catch, which is why it needs a macro: as an ordinary argument it would be evaluated (and throw) before the test starts.
+The errors of `Logger::error()` are exceptions as well. A failed test throws, which stops the program (rc ≠ 0).
+Output is coloured (VT100) if the log is a terminal; programs comparing log text should set `drain::Log::USE_VT100 = false`.
+
 Current programs
 ----------------
 
@@ -74,6 +88,7 @@ The compiled binaries are in directory `bin/`.
 | `Histogram-example`    | `drain::Histogram`       | Bins, container and image statistics |
 | `Fuzzy-example`        | `drain::FuzzyStep`, `Triangle`, `Bell`, ... | Fuzzy functions at characteristic points |
 | `Log-example`          | `drain::Log`, `Logger`   | Verbosity filtering, formats, exceptions |
+| `Test-example`         | `drain::Test`            | The test macros themselves, incl. `DRAIN_TEST_EXCEPTION` |
 | `JSONreader-example`   | `drain::JSONreader`      | Reading values and arrays from JSON text |
 | `Serializer-example`   | `drain::PythonSerializer` | Python-syntax output of containers |
 | `StringMatcher-example` | `drain::StringMatcher`, `StringMatcherList` | Literal and regExp matching |

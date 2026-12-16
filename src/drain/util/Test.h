@@ -50,6 +50,13 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 #define DRAIN_TEST_2(title, func, value, reference) do { std::cerr << title << '\n'; drain::Test::func(value, reference); std::cerr << '\n'; } while (0)
 #define DRAIN_TEST(title, func, ...) DRAIN_CHECK_SELECT(__VA_ARGS__, DRAIN_TEST_2, DRAIN_TEST_1)(title, func, __VA_ARGS__)
 
+// Code that should (or should not) throw an exception. The code is any statement(s) or expression, also with commas:
+//   DRAIN_TEST_EXCEPTION("negative index", v.at(-1));
+//   DRAIN_TEST_NO_EXCEPTION("valid index", v.at(0));
+// The code is wrapped in a lambda capturing local variables by reference, hence it is evaluated inside try-catch.
+#define DRAIN_TEST_EXCEPTION(title, ...)    do { std::cerr << title << '\n'; drain::Test::expectException([&](){ __VA_ARGS__; }, #__VA_ARGS__); std::cerr << '\n'; } while (0)
+#define DRAIN_TEST_NO_EXCEPTION(title, ...) do { std::cerr << title << '\n'; drain::Test::expectNoException([&](){ __VA_ARGS__; }, #__VA_ARGS__); std::cerr << '\n'; } while (0)
+
 // Special version for testing equality using string presentations
 #define DRAIN_TEST_SSTR(title, value, reference) do { std::cerr << title << '\n'; \
 	drain::Test::expectEqual(drain::sprinter(value).str(), reference, #value); \
@@ -57,6 +64,7 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 
 #include <sstream>
 #include <string>
+#include <stdexcept>
 #include <cstdlib>
 #include <unistd.h> // isatty
 
@@ -179,22 +187,51 @@ public:
 		}
 	}
 
+	/// Succeeds if calling \c code throws a std::exception (also the exceptions of Logger::error() are such).
 	/**
-	 *  \param value - returned by a function
+	 *  \param code - a callable object (typically a lambda) containing the code to be tested; evaluated here, inside try-catch.
+	 *  \param codeExpr - source text of the code (set by DRAIN_TEST_EXCEPTION)
+	 *
+	 *  Notice that the code cannot be given as an argument value like in expectEqual(): the argument would be evaluated
+	 *  (and throw) before this function is called. Use macro DRAIN_TEST_EXCEPTION, which wraps the code in a lambda.
 	 */
-	template <class T>
+	template <class F>
 	static
-	void expectException(const T & value){
+	void expectException(F code, const char *codeExpr = ""){
 		Logger mout(__FILE__, __FUNCTION__);
+		mout.test("exception expected: ", codeExpr);
 		try {
-			// TODO: ?
+			code();
 		}
 		catch (const std::exception & e) {
+			mout.ok(PASSED, ", exception: ", e.what());
 			return;
 		}
+		catch (...) {
+			mout.ok(PASSED, ", exception of non-std type");
+			return;
+		}
+		mout.error("no exception raised by: ", codeExpr);
+	}
 
-		mout.error("Value ", value, " raised no exception");
-
+	/// Succeeds if calling \c code does not throw (any exception is reported as a failure).
+	template <class F>
+	static
+	void expectNoException(F code, const char *codeExpr = ""){
+		Logger mout(__FILE__, __FUNCTION__);
+		mout.test("no exception expected: ", codeExpr);
+		try {
+			code();
+		}
+		catch (const std::exception & e) {
+			mout.error("exception raised by: ", codeExpr, ": ", e.what());
+			return;
+		}
+		catch (...) {
+			mout.error("exception of non-std type raised by: ", codeExpr);
+			return;
+		}
+		mout.ok(PASSED);
 	}
 
 
