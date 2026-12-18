@@ -41,6 +41,14 @@ doc-clean:
 doc: $(DOXYFILE)
 #	echo PROJECT_NAME='&nbsp;' >> $^
 	doxygen $^
+# Doxygen's HTML_EXTRA_FILES does not actually copy a directory's contents in this version
+# (1.9.8) - it only walks it (visible as "Searching for files in directory ..." in the log),
+# so \linkhtml{...} targets (full HTML pages + their sibling asset directories, written under
+# tests/out/html-pages/ - see Doxyfile.ini) must be copied here instead.
+	@if [ -d tests/out/html-pages ]; then \
+		mkdir -p $(DOXYROOT)/$(PROJECT_NAME)/html/html-pages; \
+		cp -ru tests/out/html-pages/. $(DOXYROOT)/$(PROJECT_NAME)/html/html-pages/; \
+	fi
 	@echo "consider: git-doc-refresh.sh doc/*/html/ docs/"
 
 
