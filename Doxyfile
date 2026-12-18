@@ -1373,7 +1373,12 @@ HTML_EXTRA_STYLESHEET  = rack.css
 # files will be copied as-is; there are no commands or markers available.
 # This tag requires that the tag GENERATE_HTML is set to YES.
 
-HTML_EXTRA_FILES       = ./tests/out/composite-fi_rack.sh.txt
+HTML_EXTRA_FILES       = ./tests/out/composite-fi_direct_rack.py.txt \
+                         ./tests/out/composite-fi_direct_py.sh.txt \
+                         ./tests/out/composite-fi_tiles_rack.py.txt \
+                         ./tests/out/composite-fi_tiles_py.sh.txt \
+                         ./tests/out/composite-fi_tiled_rack.py.txt \
+                         ./tests/out/composite-fi_tiled_py.sh.txt
 
 # The HTML_COLORSTYLE tag can be used to specify if the generated HTML output
 # should be rendered with a dark or light theme.

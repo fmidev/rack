@@ -412,7 +412,7 @@ python3 -m rack.composite --SCHEME TILE --GEOCONF WRAPTEST --PPROD pCappi,1000 -
   isMore [shape="point", label=""];
    
   close [ label="<i>Extraction | --cExtract "];
-  save  [ label="<i>Saving composite | --outputFile ", color="forestgreen", URL="\ref fileiopage];
+  save  [ label="<i>Saving composite | --outputFile ", color="forestgreen", URL="\ref fileiopage" ];
   
 	
   init:i -> filein:i -> add:i -> isMore ;
