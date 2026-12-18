@@ -49,8 +49,8 @@ server_conf = {
         
     }
 
-GEO_CONF_PATH_SYNTAX  = "mapconf/geo-{key}" # (default path syntax for geoconf files)
-SERVER_CONF_PATH_SYNTAX  = "mapconf/server-{key}" # (default path syntax for geoconf files)
+GEO_CONF_PATH_SYNTAX  = "geoconf/geo-{key}" # (default path syntax for geoconf files)
+SERVER_CONF_PATH_SYNTAX  = "geoconf/server-{key}" # (default path syntax for geoconf files)
 #MAP_CACHE_PATH_SYNTAX = "./mapcache/{mapServer}/{CRS}/BBOX={BBOX}_LAYERS={layers}_SIZE={WIDTH},{HEIGHT}_STYLES={styles}.png" # (default path syntax for cached map files)
 MAP_CACHE_PATH_SYNTAX = "./mapcache/{CRS}/BBOX={BBOX}_LAYERS={layers}_SIZE={WIDTH},{HEIGHT}_STYLES={styles}.png" # (default path syntax for cached map files)
 
@@ -351,11 +351,11 @@ def extract_wms_error(text):
 def suggest_server_conf(server: str): # -> dict:
     """No server conf found for `server`, neither built in nor as a file.
 
-    Create a template file at mapconf/server-<server>.json by copying the
+    Create a template file at geoconf/server-<server>.json by copying the
     first entry of rack.maps.server_conf, so there's a starting point to edit.
     """
     #SERVER_CONF_PATH_SYNTAX
-    #filepath = pathlib.Path(f'mapconf/server-{server}.json')
+    #filepath = pathlib.Path(f'geoconf/server-{server}.json')
     filepath = pathlib.Path(SERVER_CONF_PATH_SYNTAX.format(key=server)+'.json')
     template_name, template = next(iter(server_conf.items()))
     conf = dict(template)
@@ -398,8 +398,8 @@ def get_server_conf(server:str="", layers:str="", epsg:int=None) -> dict:
             # Not a built-in server: look for a file-based conf next.
             # (Built directly, not via path_syntax: resolve_path only auto-applies
             # path_syntax for ALL-CAPS-style keys, and server names are lowercase.)
-            # filename = f'mapconf/server-{server}'
-            # filename = pathlib.Path(f'mapconf/server-{server}.json')
+            # filename = f'geoconf/server-{server}'
+            # filename = pathlib.Path(f'geoconf/server-{server}.json')
             filename = pathlib.Path(SERVER_CONF_PATH_SYNTAX.format(key=server))
 
             v = rack.config.read(filename, formats=['.json', '.cnf'], lenient=True)
@@ -941,7 +941,7 @@ def main():
     known_args, _ = parser.parse_known_args(argv)
     geoconf_key = None
     if known_args.GEOCONF:
-        geoconf_key, geoconf_path = rack.config.resolve_path(known_args.GEOCONF, "mapconf/geo-{key}")
+        geoconf_key, geoconf_path = rack.config.resolve_path(known_args.GEOCONF, "geoconf/geo-{key}")
         conf = rack.config.read(geoconf_path)
         logger.debug(f"Setting parser defaults: {conf}")
         parser.set_defaults(**conf)

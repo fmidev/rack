@@ -197,7 +197,7 @@ def add_arguments(parser: argparse.ArgumentParser) -> argparse.ArgumentParser:
         "--mapServer",
         default=None, 
         metavar="default",
-        help="Read mapconf/server-<server>.cnf.") 
+        help="Read geoconf/server-<server>.cnf.") 
 
     parser.add_argument(
         "--mapLayers",
@@ -355,7 +355,7 @@ def read_default_args(parser):
     # final_args = parser.parse_args()
     # return final_args
 
-GEOCONF_PATH_SYNTAX = "mapconf/geo-{key}"
+GEOCONF_PATH_SYNTAX = "geoconf/geo-{key}"
 
 
 
@@ -482,7 +482,7 @@ def handle_geoconf(args, Rack: rack.core.Rack):
         serverConf = {} 
         if args.mapServer:
             
-            #key, path = rack.config.resolve_path(args.mapServer, "mapconf/server-{key}.cnf")
+            #key, path = rack.config.resolve_path(args.mapServer, "geoconf/server-{key}.cnf")
             logger.info(f"Reading config for server: {args.mapServer}")
             serverConf = rack.maps.get_server_conf(args.mapServer)
             #server_conf = rack.config.read(path, formats=['.cnf', '.json'], lenient=False)

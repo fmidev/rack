@@ -156,7 +156,7 @@ composer.set(SCHEME='TILE')
 
 composer.set(OUTFILE='tiles/tile-${NOD}.h5')
 
-# Look for mapconf/geo-FINLAND.{json,cnf}
+# Look for geoconf/geo-FINLAND.{json,cnf}
 composer.set(GEOCONF='FINLAND')
 
 
