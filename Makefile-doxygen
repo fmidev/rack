@@ -42,13 +42,23 @@ doc: $(DOXYFILE)
 #	echo PROJECT_NAME='&nbsp;' >> $^
 	doxygen $^
 # Doxygen's HTML_EXTRA_FILES does not actually copy a directory's contents in this version
-# (1.9.8) - it only walks it (visible as "Searching for files in directory ..." in the log),
-# so \linkhtml{...} targets (full HTML pages + their sibling asset directories, written under
-# tests/out/html-pages/ - see Doxyfile.ini) must be copied here instead.
+# (1.9.8) - it only walks it (visible as "Searching for files in directory ..." in the log) -
+# and lists single files, not symlinks or globs, so every \linkfile{...}/\linkhtml{...} target
+# would otherwise need an explicit, hand-maintained entry there (easy to forget or let go
+# stale - see git history). Both are instead transported here, with no Doxyfile.ini entry
+# needed per file/page - just write new ones under tests/out/ as usual:
+#  - \linkhtml{...}: a full HTML page + its sibling asset directory, written under
+#    tests/out/html-pages/ - copy that whole tree as-is.
+#  - \linkfile{...}: doxymoron always serves these as a "name.txt" symlink next to the real
+#    file (see _ensure_txt_symlink() in doxymoron.py) - genuine test-output .txt files (content
+#    diffs) are always regular files, never symlinks, so "is this a symlink" reliably tells a
+#    \linkfile artifact apart from real test content. `cp` (without -d/-P) follows a symlink and
+#    copies the real file's content, which is what Doxygen should serve.
 	@if [ -d tests/out/html-pages ]; then \
 		mkdir -p $(DOXYROOT)/$(PROJECT_NAME)/html/html-pages; \
 		cp -ru tests/out/html-pages/. $(DOXYROOT)/$(PROJECT_NAME)/html/html-pages/; \
 	fi
+	@[ -d tests/out ] && find tests/out -maxdepth 1 -name '*.txt' -type l -exec cp -u {} $(DOXYROOT)/$(PROJECT_NAME)/html/ \; || true
 	@echo "consider: git-doc-refresh.sh doc/*/html/ docs/"
 
 
