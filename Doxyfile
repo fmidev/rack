@@ -289,7 +289,8 @@ ALIASES                = "exec{1}=" \
                          "cliconf{1}=" \
                          "pyconf{1}=" \
                          "stop{1}=" \
-                         "linkfile{1}=\htmlonly <a href=\"\1.txt\" target=\"\1\" rel=\"noopener\">\1</a> \endhtmlonly"
+                         "linkfile{1}=\htmlonly <a href=\"\1.txt\" target=\"\1\" rel=\"noopener\">\1</a> \endhtmlonly" \
+                         "linkhtml{1}=\htmlonly <a href=\"\1\" target=\"\1\" rel=\"noopener\">\1</a> \endhtmlonly"
 
 # Set the OPTIMIZE_OUTPUT_FOR_C tag to YES if your project consists of C sources
 # only. Doxygen will then generate output that is more tailored for C. For
@@ -1372,7 +1373,8 @@ HTML_EXTRA_STYLESHEET  = rack.css
 # files will be copied as-is; there are no commands or markers available.
 # This tag requires that the tag GENERATE_HTML is set to YES.
 
-HTML_EXTRA_FILES       = ./tests/out/composite-fi_rack.sh.txt
+HTML_EXTRA_FILES       = ./tests/out/composite-fi_rack.sh.txt \
+                         ./tests/out/html-pages
 
 # The HTML_COLORSTYLE tag can be used to specify if the generated HTML output
 # should be rendered with a dark or light theme.

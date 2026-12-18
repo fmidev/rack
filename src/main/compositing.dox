@@ -20,7 +20,8 @@ A single-radar Cartesian image is created simply with \c --cCreate (abbr. \c -c 
       "--encoding S -o out/cartesian-default-S.png"
   ],
   "tests": {
-     "out/cartesian-default-C.png": true
+     "out/cartesian-default-C.png": true,
+     "out/cartesian-default-S.png": true
   }
 }
 \~
@@ -29,17 +30,77 @@ A single-radar Cartesian image is created simply with \c --cCreate (abbr. \c -c 
 rack volume.h5 --cCreate -o cartesian.h5
 \endcode
 
-\~conf{.sh}
-{
-}
-\~
 
+
+\~remark
 \image html  cart-single-radar.png  "A single-radar Cartesian image produced directly with --cCreate." 
 \image latex cart-single-radar.png  "A single-radar Cartesian image produced directly with --cCreate." 
+\~
+
+
 
 By default, the first data in the input volume – \c /dataset1/data1 – is used.
 This can be changed with \c --select , which has several options:
 \include{doc} select.hlp.md
+
+The following example computes a pseudo CAPPI image and stores it in several formats:
+\code{.sh}
+rack volume.h5 \
+  --select quantity=DBZH,prf=SINGLE --pCappi 500 \
+  --cSize 350 --cProj EPSG:3067 --cCreate \
+  --outputPrefix $PWD/out/ \
+  --encoding S -o cartesian-cappi.tif \
+  --encoding C -o cartesian-cappi.png \
+  --encoding C -o cartesian-cappi.pgm \
+  -o cartesian-cappi.txt \
+  -o cartesian-cappi.tre \
+  -o html-pages/cartesian-cappi.html
+\endcode
+
+The produced HTML file can be viewed here: \linkhtml{html-pages/cartesian-cappi.html}
+
+If a polar product has been computed – like pseudo CAPPI above – its (main) output quantity is the default for any subsequent commands
+processing data, but this can be likewise overridden with \c --select .
+
+
+
+The following example produces a handy panel with a legend:
+
+\~conf{.sh}
+{
+  "prepend_args": "--cSize 350"
+}
+\~
+
+\code{.sh}
+rack volume.h5 --select quantity=DBZH,prf=SINGLE,order=ELANGLE:MIN --cCreate \
+  --outputPrefix $PWD/out/ \
+  --encoding C -o cartesian.png \
+  --palette default -o cartesian-rgb.png \
+  --outputPalette palette.svg \
+  -o cartesian-panel.svg
+\endcode
+
+\image html  cartesian-panel.svg.png  "A single-radar Cartesian images produced with --cCreate." 
+
+
+
+\~stop
+\~
+
+
+
+The default settings of Cartesian transformation are collected below as command line options.
+
+| Option                 | Parameters                 | Default                     |
+| ---------------------- | -------------------------- | --------------------------- | 
+| \c --cProj             | EPSG code, proj string, or "AEQD" | \c "AEQD" (Azimuthal Equidistant centered at the radar) |
+| \c --cBBox             | xLL,yLL,xUR,yUR            | Matched to the radar range  | 
+| \c --cSize             | width[,height]             | \c "500,500"                | 
+| \c --cMethod           | compositing method         | \c "MAXIMUM"                |
+| \c --select            | path,quantity,...          | \c "path=dataset1/data1"    |
+
+
 
 The following command loops through for quantities and displays them as an image panel:
 
@@ -58,7 +119,7 @@ The following command loops through for quantities and displays them as an image
 \code{.sh}
 rack --outputPrefix $PWD/out/ \
     --forEach i=DBZH,VRADH,ZDR,RHOHV \
-        --script '--select quantity=${i} -c -P -o cartesian-${i}.png' \
+        --script '--select quantity=${i} --cCreate --palette default -o cartesian-${i}.png' \
     volume.h5 \
     -o quantities-panel.svg
 \endcode
@@ -100,18 +161,6 @@ rack --outputPrefix $PWD/out/ \
 For more details on using \c --forEach and \c --script commands, see \ref scriptspage .
 
 
-Further, if a polar product has been computed, its (main) output quantity is automatically used
-but can be likewise overridden with \c --select .
-
-The default settings of Cartesian transformation are collected below as command line options.
-
-| Option                 | Parameters                 | Default                     |
-| ---------------------- | -------------------------- | --------------------------- | 
-| \c --cProj             | EPSG code, proj string, or "AEQD" | \c "AEQD" (Azimuthal Equidistant centered at the radar) |
-| \c --cBBox             | xLL,yLL,xUR,yUR            | Matched to the radar range  | 
-| \c --cSize             | width,height               | \c "500,500"                | 
-| \c --cMethod           | compositing method         | \c "MAXIMUM"                |
-| \c --select            | path,quantity,...          | \c "path=dataset1/data1"    |
 
 In \b Rack , any single-radar Cartesian image is technically a "single-radar composite". 
 
@@ -239,6 +288,8 @@ is actually a shorthand of <tt>--cAdd --cExtract 'DATA,WEIGHT'</tt> .
 
 \~remark
 stop
+Essentially, \c --cCreate initialises memory array for a Cartesian image, projects data from a radar to the array, and extracts
+the product to a 
 \~
 
 

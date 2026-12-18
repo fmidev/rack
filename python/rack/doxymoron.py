@@ -217,9 +217,13 @@ class PyConf(BaseConf):
 # Recognizes \example and \include etc. commands
 SINGLE_LINE_CMD_RE = re.compile(r"^\\(?P<cmd>example|include|section|subsection)(?:\{[^}]*\})?\s*(?P<arg>.+)?$")
 
-# Recognizes \linkfile{...} (see ALIASES in Doxyfile): a link-only sibling of \include,
-# naming the same kind of generated/example file but not embedding it inline.
-LINKFILE_CMD_RE = re.compile(r"^\\linkfile\{(?P<arg>[^}]*)\}\s*$")
+# Recognizes \linkfile{...} and \linkhtml{...} (see ALIASES in Doxyfile): link-only siblings
+# of \include, naming the same kind of generated/example file but not embedding it inline.
+# \linkfile serves "name.ext.txt" (forces the browser to show source rather than, say, run a
+# .sh or .py file); \linkhtml serves the named file as-is, for a real HTML page to open directly
+# (e.g. the "exploded" HTML+sibling-directory bundle rack.*'s HTML writer produces) - see
+# LINK_FILE_DIR and the "linkhtml" handling in main().
+LINKFILE_CMD_RE = re.compile(r"\\(?P<cmd>linkfile|linkhtml)\{(?P<arg>[^}]*)\}")
 
 # Recognizes code block: \code ... \endcode and extensions like \~conf{...} ... \~. The kind is captured in "kind" (code, ~conf, ~exec, ~stop).
 # BLOCK_START_RE = re.compile(r"^\\~(?:(?P<kind>[a-z]+))(?:\{(?P<arg>[^}]*)\})?\s*$")
@@ -280,12 +284,14 @@ def scan_dox(path: Path) -> Iterable[Tuple[str, object, int]]:
             i += 1
             continue
 
-        # Detect \linkfile{...}
-        m = LINKFILE_CMD_RE.match(line.strip())
+        # Detect \linkfile{...} / \linkhtml{...} - anywhere in the line, since it is often
+        # embedded in a prose sentence rather than standing alone (unlike \~conf/\code blocks).
+        m = LINKFILE_CMD_RE.search(line)
         if m:
+            cmd = m.group("cmd")
             arg = m.group("arg")
-            yield ("linkfile", arg.strip(), i + 1)
-            logger.debug(f"line {i}: handling  linkfile({arg})")
+            yield (cmd, arg.strip(), i + 1)
+            logger.debug(f"line {i}: handling  {cmd}({arg})")
             i += 1
             continue
 
@@ -1154,6 +1160,23 @@ def main() -> int:
             # logger.debug(json.JSONEncoder(indent=2).encode(conf))
             logger.debug(f"{Emoji.SUCCESS.value} parsed")
             # print(json.str(), file=sys.stderr)
+
+        elif key == "linkhtml":
+            # \linkhtml{path/name.html} links an already-produced "exploded" HTML page (rack's
+            # HTML writer: name.html plus a sibling name/ directory of referenced images) as-is -
+            # unlike \linkfile, it is never a source file to capture from an upcoming block, so
+            # just check the bunch is actually there (same LINK_FILE_DIR the rendered page will
+            # be served from relative to, matching HTML_EXTRA_FILES in the Doxyfile).
+            html_path = Path(LINK_FILE_DIR, str(obj))
+            if not html_path.is_file():
+                logger.warning(f"{Emoji.WARNING.value}  linkhtml target missing: {html_path}")
+            else:
+                asset_dir = html_path.with_suffix("")
+                if asset_dir.is_dir():
+                    n = sum(1 for _ in asset_dir.rglob("*") if _.is_file())
+                    logger.info(f"{Emoji.SUCCESS.value}  linkhtml: {html_path} (+ {n} file(s) in {asset_dir})")
+                else:
+                    logger.info(f"{Emoji.SUCCESS.value}  linkhtml: {html_path} (no sibling asset directory)")
 
         elif key in {"example", "include", "linkfile"}:
             # Handle example command, e.g. by running the example script and capturing its output
