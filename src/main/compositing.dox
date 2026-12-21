@@ -43,12 +43,24 @@ By default, the first data in the input volume – \c /dataset1/data1 – is use
 This can be changed with \c --select , which has several options:
 \include{doc} select.hlp.md
 
-The following example computes a pseudo CAPPI image and stores it in several formats:
+The following example computes a pseudo CAPPI image and stores it in several formats. Notice that in Rack, the meteorological products are
+computed in polar coordinates, hence must be explicitly converted to a Cartesian image. 
+
+\~conf{.sh}
+{
+  "tests": {
+     "out/cartesian-cappi.h5":  true,
+     "out/cartesian-cappi.tif": true
+  }
+}
+\~
+
 \code{.sh}
 rack volume.h5 \
   --select quantity=DBZH,prf=SINGLE --pCappi 500 \
   --cSize 350 --cProj EPSG:3067 --cCreate \
   --outputPrefix $PWD/out/ \
+  -o cartesian-cappi.h5 \
   --encoding S -o cartesian-cappi.tif \
   --encoding C -o cartesian-cappi.png \
   --encoding C -o cartesian-cappi.pgm \
@@ -74,7 +86,7 @@ The following example produces a handy panel with a legend:
 
 \code{.sh}
 rack volume.h5 --select quantity=DBZH,prf=SINGLE,order=ELANGLE:MIN --cCreate \
-  --outputPrefix $PWD/out/ \
+  --outputPrefix $PWD/out/ --gStyle .IMAGE_BORDER='stroke:lightblue;stroke-width:2px' \
   --encoding C -o cartesian.png \
   --palette default -o cartesian-rgb.png \
   --outputPalette palette.svg \

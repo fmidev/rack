@@ -45,20 +45,6 @@ namespace rack
 using namespace drain::image;
 
 
-// r = radians
-/*
-double CappiOp::beamPowerGauss(double r) const {
-	// e^x = ½ => x = ln(1/2) = - ln(2)
-	// e^(-x²) = ½ => -x = ln(1/sqrt(2)) = -ln(sqrt2) =
-	//x = ln(sqrt2)
-	const double coeff = log(sqrt(2.0));
-	double b = drain::DEG2RAD*beam.width;
-	return exp(- (r*r) * coeff/(b*b));
-
-	//return exp(- (d*d) * coeff/(width*width));
-
-}
-*/
 CappiOp::CappiOp(double altitude, bool aboveSeaLevel, double beamWidth, double weightMin, std::string accumulationMethod) :
 	CumulativeProductOp(__FUNCTION__, "Constant-altitude planar position indicator", accumulationMethod)
 {
@@ -146,7 +132,7 @@ void CappiOp::processData(const Data<PolarSrc> & sweep, RadarAccumulator<Accumul
 	// Optional! Used only if height=true (odim.quantity=HGHT)
 	// DataCoder heightCoder(odim, sweepQuality.odim);
 	// mout.attention("heightCoder: ", accumulator.odim);
-	//mout.attention("heightCoder: ", accumulator.odim);
+	// mout.attention("heightCoder: ", accumulator.odim);
 	// DataCoder heightCoder(accumulator.odim, sweepQuality.odim);
 	// mout.experimental("hey");
 
@@ -207,10 +193,11 @@ void CappiOp::processData(const Data<PolarSrc> & sweep, RadarAccumulator<Accumul
 		// Virtual elevation angle of the bin
 		etaBin = Geometry::etaFromBetaH(beta, altitudeFinal);
 
-		//beamWeight = 1.0;
+		// DEBUGGING
+		// beamWeight = 1.0;
 		// if ((i&16) == 0)
 		//	beamWeight = beamPower( etaBin - eta );
-		//else
+		// else
 
 		beamWeight = beam.getBeamPowerRad(etaBin - eta);
 		//beamWeight = beamPowerGauss(etaBin - eta);
@@ -242,7 +229,7 @@ void CappiOp::processData(const Data<PolarSrc> & sweep, RadarAccumulator<Accumul
 		*/
 
 		// TODO: derive iStart and iEnd instead.
-		//if ((binDistance >= sweep.odim.rstart) && (iSweep < sweep.odim.geometry.width)){
+		// if ((binDistance >= sweep.odim.rstart) && (iSweep < sweep.odim.geometry.width)){
 
 		if (!COMPUTE_HGHT){
 
