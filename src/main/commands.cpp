@@ -736,6 +736,39 @@ public:
 
 };
 
+// TODO: in headers?
+class CmdListFunctors : public drain::BasicCommand {
+
+public:
+
+	inline
+	CmdListFunctors() : drain::BasicCommand(__FUNCTION__, "List basic functors"){
+	}
+
+	inline
+	CmdListFunctors(const CmdListFunctors & cmd) : drain::BasicCommand(cmd){
+	}
+
+	void exec() const {
+
+		RackContext & ctx = getContext<RackContext>();
+		drain::Logger mout(ctx.log, __FILE__, __FUNCTION__);
+
+		const drain::FunctorBank & functorBank = drain::getFunctorBank();
+
+		for (const auto & entry: functorBank.getMap()){
+			const drain::UnaryFunctor & f =  entry.second->getSource();
+			//mout.advice(entry.first, '\t', f.getName(), ' ', f.getParameters(), '\t', f.getDescription());
+			std::cout << "'" << entry.first << "'" << '\t';
+			if (f.getName() != entry.first){
+				std::cout << " (" << f.getName() << ")";
+			}
+			std::cout << ' ' << f.getDescription() << '\n';
+			std::cout << '\t' << f.getParameters() << std::endl;
+		}
+	}
+
+};
 
 class CmdModifyQuality : public drain::BasicCommand {
 
@@ -2856,7 +2889,9 @@ MainModule::MainModule(){ //
 	// install<CmdCreateDefaultQuality>();
 	DRAIN_CMD_INSTALL(CreateDefaultQuality)();
 	DRAIN_CMD_INSTALL(ModifyQuality)();
+	DRAIN_CMD_INSTALL(ListFunctors)();
 	linkRelatedCommands(CreateDefaultQuality, ModifyQuality);
+	linkRelatedCommands(ListFunctors, ModifyQuality);
 }
 
 class CmdInputFilter : public drain::SimpleCommand<std::string> {
@@ -3098,8 +3133,13 @@ HiddenModule::HiddenModule(){ //
 	// install<CmdEcho>(); consider CmdRemark
 	// install<CmdSelectOld>();
 
+}
+
+/*
+TestModule::TestModule(){
 
 }
+*/
 
 
 } // namespace rack

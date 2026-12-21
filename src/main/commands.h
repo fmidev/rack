@@ -52,6 +52,16 @@ public:
 
 };
 
+/*
+class TestModule : public drain::CommandModule<0,drain::TestSection> {
+
+public:
+
+	TestModule();
+
+};
+*/
+
 
 } // rack::
 
