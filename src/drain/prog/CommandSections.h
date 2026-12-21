@@ -138,6 +138,13 @@ struct TriggerSection : public CommandSection {
 
 
 
+struct TestSection : public CommandSection {
+
+	inline
+	TestSection(): CommandSection("test"){
+	};
+
+};
 
 
 

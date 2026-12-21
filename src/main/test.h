@@ -39,7 +39,7 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 namespace rack {
 
 
-class TestModule : public drain::CommandModule<0,drain::HiddenSection> { // : public drain::CommandSection {
+class TestModule : public drain::CommandModule<0,drain::TestSection> {
 
 public:
 

@@ -36,8 +36,10 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 #include <drain/prog/Command.h>
 #include <drain/prog/CommandInstaller.h>
 #include <drain/prog/CommandBank.h>
+#include <drain/util/FunctorBank.h>
 
 #include "resources.h"
+#include "radar/Geometry.h"
 #include "test.h"
 
 namespace rack {
@@ -145,16 +147,173 @@ public:
 	}
 };
 
+/** Creates 'volume' data artificial data.
+ *  - The elevation angles are obtained as a parameter
+ *  - The quantity and encoding are copied from ctx.targetEncoding (--encoding)
+ *  - A functor will be applied to create "data" to the bins.
+ *
+ *  By default, each 'sweep' contains only a single beam (nrays=1), by default consisting of (maximally) 500 bins (nbins).
+ *  By default each bin is 500 m long (rscale).
+ *
+ *  If the trailing part of the 'beam' exceeds 15 kms height, it will be cut appropriately: the bin count is rounded
+ *  up to nearest (larger) 10 bins. The exceeding bins are filled with 'nodata' marker.
+ *
+*/
+class CmdCreateTestVolume : public drain::BasicCommand {
+
+public:
+
+	std::string elangles = "0.5:1:1.5";
+	// std::string quantity = "DBZH";
+	std::string functor  = "FuzzyBell:1500";
+	/// Beam height limit [m] above the antenna
+	double maxHeight = 15000.0;
+
+	CmdCreateTestVolume() : drain::BasicCommand(__FUNCTION__, "Create single-beam 'volume' data. Use --encoding for quantity, type, gain, offset, nbins, nrays, rscale.") {
+		getParameters().link("elangles", elangles, "list of elevation angles (deg), separated by ':'");
+		// getParameters().link("quantity", quantity);
+		getParameters().link("functor" , functor, "functor[:params], applied to beam height (m) above the antenna");
+		getParameters().link("maxHeight", maxHeight, "m");
+	}
+
+	CmdCreateTestVolume(const CmdCreateTestVolume & cmd) : drain::BasicCommand(cmd) {
+		getParameters().copyStruct(cmd.getParameters(), cmd, *this);
+	}
+
+	virtual
+	void exec() const override {
+
+		RackContext & ctx = getContext<RackContext>();
+		drain::Logger mout(ctx.log, __FUNCTION__, getName());
+
+		std::vector<double> elangles;
+		drain::StringTools::split(this->elangles, elangles, ':');
+		if (elangles.empty()){
+			mout.warn(*this);
+			mout.error("No elevation angles set");
+			return;
+		}
+
+		const drain::FunctorBank & functorBank = drain::getFunctorBank();
+		std::string ftor;
+		std::string ftorArgs;
+		drain::StringTools::split2(this->functor, ftor, ftorArgs, ':');
+		if (!functorBank.has(ftor)){
+			mout.advice(functorBank);
+			mout.error("No such functor: '", ftor, "' extracted from: ", functor);
+			return;
+		}
+
+		drain::LocalCloner<drain::UnaryFunctor> localBank(functorBank);
+
+		drain::UnaryFunctor & functor = localBank.getCloned(ftor);
+
+		functor.setParameters(ftorArgs, '=', ':');
+		mout.special(this->functor, " -> ", DRAIN_LOG(ftor), ":", DRAIN_LOG(ftorArgs), " -> ", DRAIN_LOG(functor));
+
+		mout.attention(functor);
+
+		// Defaults, overridden by --encoding (quantity, type, gain, offset, nbins, nrays, rscale,...)
+		PolarODIM odim;
+		odim.object   = "PVOL";
+		odim.source   = "NOD:test";
+		odim.quantity = "DBZH";
+		odim.rscale   = 500.0;
+		odim.setGeometry(500, 1);
+		odim.setTime(drain::Time(time(NULL)));
+		odim.startdate = odim.date;
+		odim.starttime = odim.time;
+		odim.enddate   = odim.date;
+		odim.endtime   = odim.time;
+		// Quantity-specific defaults and storage type/scaling, as in ProductBase.
+		odim.completeEncoding(ctx.targetEncoding);
+		// Geometry (nbins, nrays, rscale): not handled by completeEncoding(), but supported as in RadarAccumulator::setTargetEncoding().
+		odim.addShortKeys();
+		odim.updateValues(ctx.targetEncoding);
+		ctx.targetEncoding.clear(); // consume
+		odim.setSpecials();
+		mout.info("encoding: ", EncodingODIM(odim));
+
+		if ((odim.area.width <= 0) || (odim.area.height <= 0) || (odim.rscale <= 0.0)){
+			mout.warn(EncodingODIM(odim));
+			mout.error("nbins, nrays and rscale must be positive");
+			return;
+		}
+		const int nbins = odim.area.width;
+		const int nrays = odim.area.height;
+
+		typedef drain::typeLimiter<double> Limiter;
+		const Limiter::value_t limit = drain::Type::call<Limiter>(odim.type);
+
+		Hi5Tree & dst = ctx.getHi5(RackContext::CURRENT|RackContext::POLAR|RackContext::INPUT);
+		dst.clear(); // a new volume
+
+		int index = 0;
+		for (const double & e: elangles){
+
+			const double eta = e * drain::DEG2RAD;
+
+			// Bin count: up to the first bin exceeding maxHeight, rounded up to next 10 bins.
+			int nbinsBeam = nbins;
+			for (int i = 0; i < nbins; ++i){
+				if (Geometry::heightFromEtaGround(eta, odim.getBinDistance(i)) > maxHeight){
+					nbinsBeam = std::min(nbins, 10*((i + 9)/10));
+					break;
+				}
+			}
+			nbinsBeam = std::max(nbinsBeam, 1);
+
+			// Scope: destructors update /dataset<n>/what, where, how from the ODIM
+			{
+				DataSet<PolarDst> dstProduct(dst[Hi5Tree::path_elem_t(Hi5Tree::path_elem_t::DATASET,++index)]);
+
+				Data<PolarDst> & data = dstProduct.getData(odim.quantity);
+				data.odim.updateFromMap(odim);
+				data.odim.quantity = odim.quantity;
+				data.odim.elangle  = e;
+				data.odim.product  = "SCAN";
+				data.copyEncoding(odim);
+				data.setGeometry(nbinsBeam, nrays);
+
+				for (int i = 0; i < nbinsBeam; ++i){
+					const double h = Geometry::heightFromEtaGround(eta, data.odim.getBinDistance(i));
+					double code = data.odim.nodata;
+					if (h <= maxHeight){
+						const double y = functor(h);
+						if (!std::isnan(y)){
+							code = limit(data.odim.scaling.inv(y));
+						}
+					}
+					for (int j = 0; j < nrays; ++j){
+						data.data.put(i, j, code);
+					}
+				}
+				mout.info("dataset", index, ": elangle=", e, " nbins=", nbinsBeam);
+			}
+		}
+
+		// Root: /what, /where, /how
+		ODIM::updateH5AttributeGroups<ODIMPathElem::ROOT>(odim, dst);
+		DataTools::updateInternalAttributes(dst);
+
+	}
+
+};
+
+
+
+
 TestModule::TestModule(){ // : CommandSection("science"){
 
 	//	#ifndef RACK_DEBUG...
-
-	//ScienceCmdWrapper<>::setSectionTitle("science");
+	// ScienceCmdWrapper<>::setSectionTitle("science");
 	// drain::Flagger::ivalue_t section = drain::Static::get<TestSection>().index;
 	// drain::CommandBank & cmdBank = drain::getCommandBank();
 
-	install<CmdTestTree>(); // .section = section;
-	install<CmdTestSelect>(); // .section = section;
+	install<CmdTestTree>();     // .section = section;
+	install<CmdTestSelect>();   // .section = section;
+	install<CmdCreateTestVolume>();
+
 
 	//drain::BeanRefCommand<FreezingLevel> freezingLevel(RainRateOp::freezingLevel);
 	// cmdBank.addExternal(freezingLevel).section = section;
