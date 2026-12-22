@@ -770,6 +770,46 @@ public:
 
 };
 
+/// Sets the functor for the next command that supports one (like --select and --encoding, affects the next command only by convention).
+/**
+ *  Stores the setup string in ctx.functor, "name" or "name:arg1:arg2:...". The setup is validated here
+ *  (functor name and arguments), so that errors are detected early; the actual functor is created on demand
+ *  with RackContext::getFunctor(). An empty setup clears the functor, ie. "not issued".
+ */
+class CmdFunctor : public drain::SimpleCommand<std::string> {
+
+public:
+
+	CmdFunctor() : drain::SimpleCommand<std::string>(__FUNCTION__, "Functor for the next command that supports one (see --listFunctors)", "functor", "", "name[:arg1:arg2...]"){
+	}
+
+	CmdFunctor(const CmdFunctor & cmd) : drain::SimpleCommand<std::string>(cmd){
+		getParameters().copyStruct(cmd.getParameters(), cmd, *this);
+	}
+
+	void exec() const override {
+
+		RackContext & ctx = getContext<RackContext>();
+		drain::Logger mout(ctx.log, __FILE__, __FUNCTION__);
+
+		if (!value.empty()){
+			try {
+				drain::LocalCloner<drain::UnaryFunctor> localBank(drain::getFunctorBank());
+				const drain::UnaryFunctor & f = ctx.getFunctor(localBank, value); // validation only
+				mout.special<LOG_DEBUG>(value, " -> ", f);
+			}
+			catch (const std::exception & e){
+				mout.error("Invalid functor setup '", value, "': ", e.what());
+				return;
+			}
+		}
+
+		ctx.functor = value;
+	}
+
+};
+
+
 class CmdModifyQuality : public drain::BasicCommand {
 
 	std::string functorName;
@@ -2890,6 +2930,8 @@ MainModule::MainModule(){ //
 	DRAIN_CMD_INSTALL(CreateDefaultQuality)();
 	DRAIN_CMD_INSTALL(ModifyQuality)();
 	DRAIN_CMD_INSTALL(ListFunctors)();
+	DRAIN_CMD_INSTALL(Functor)();
+	linkRelatedCommands(Functor, ListFunctors);
 	linkRelatedCommands(CreateDefaultQuality, ModifyQuality);
 	linkRelatedCommands(ListFunctors, ModifyQuality);
 }

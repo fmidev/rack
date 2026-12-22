@@ -55,6 +55,7 @@ const drain::Enum<ProductConf::OutputDataVerbosity>::dict_t  drain::Enum<Product
 ProductConf::ProductConf(const ProductConf & conf) :
 				dataSelector(conf.dataSelector),
 				targetEncoding(conf.targetEncoding),
+				functor(conf.functor),
 				appendResults(conf.appendResults),
 				outputDataVerbosity(conf.outputDataVerbosity){
 	// dataSelector.updateBean();  ctr calls updateBean()!

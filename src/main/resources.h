@@ -40,6 +40,7 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 #include <drain/imageops/ImageModifierPack.h>
 // #include <drain/imageops/PaletteOp.h>
 #include <drain/prog/CommandBankUtils.h>
+#include <drain/util/FunctorBank.h>
 #include <drain/util/Rectangle.h>
 #include <drain/util/StatusFlags.h>
 #include <drain/util/TreeOrdered.h>
@@ -90,6 +91,17 @@ public:
 	RackContext & getSharedContext(){
 		return drain::SuperContextual<RackContext>::baseCtx();
 	}
+
+	/// Creates a functor from a setup string, "name" or "name:arg1:arg2:..." , by default from \c --functor (ctx.functor).
+	/**
+	 *  The functor is cloned to \c localBank which owns it and must outlive the returned reference.
+	 *  Throws std::runtime_error if the name is unknown or the arguments are invalid.
+	 *  Commands should check \c !ctx.functor.empty() first, to see if --functor was issued explicitly.
+	 *
+	 *  \param localBank - owner of the cloned functor
+	 *  \param setup - functor setup; if empty, ctx.functor is used.
+	 */
+	drain::UnaryFunctor & getFunctor(drain::LocalCloner<drain::UnaryFunctor> & localBank, const std::string & setup = "") const;
 
 	// Consider validVariableRE as general init parameter?
 	static

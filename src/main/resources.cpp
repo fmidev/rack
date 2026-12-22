@@ -412,6 +412,25 @@ ODIMPath RackContext::findImage(const DataSelector & imageSelector){ // RackCont
 
 }
 
+drain::UnaryFunctor & RackContext::getFunctor(drain::LocalCloner<drain::UnaryFunctor> & localBank, const std::string & setup) const {
+
+	const std::string & s = setup.empty() ? this->functor : setup;
+
+	std::string name;
+	std::string args;
+	drain::StringTools::split2(s, name, args, ':');
+
+	const drain::FunctorBank & functorBank = drain::getFunctorBank();
+	if (!functorBank.has(name)){
+		throw std::runtime_error(std::string("No such functor: '") + name + "' extracted from: " + s + " (see --listFunctors)");
+	}
+
+	drain::UnaryFunctor & f = localBank.getCloned(name);
+	f.setParameters(args, '=', ':'); // may throw
+	return f;
+}
+
+
 // PREPARE current
 const drain::image::Image & RackContext::updateCurrentImage(){ //RackContext & ctx,
 

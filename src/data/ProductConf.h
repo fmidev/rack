@@ -81,6 +81,13 @@ public:
 	/// How the (main) output is encoded
 	std::string targetEncoding;
 
+	/// Functor (name and parameters, "name:arg1:arg2...") for the next command that supports it. Set by \c --functor .
+	/**
+	 *  Stored as a string, parsed on demand (see RackContext::getFunctor()).
+	 *  Empty means: not issued (explicitly) on command line; a command may then apply its own default.
+	 */
+	std::string functor;
+
 	/// If set, appends outputs in an hdf5 structure instead of overwriting. \see CmdAppend .
 	/**
 	 *   - empty: overwrite
