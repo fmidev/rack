@@ -220,6 +220,9 @@ The corresponding relative weight is set with \c --undetectWeight \c \<value\> .
 The value 0.0...1.0 describes the significance of the value relative to a "true" detected measurement value.
 The value is zero by default, which in compositing means that the location is marked as processed 
 (a counter is incremented) but the value is not accumulated.
+The weight is multiplied by the quality of the bin, so it can also vary within an input:
+for example, \c --pCappi lowers the quality of \c undetect where even the lowest beam is far above the
+requested altitude, if its parameter \c undetectHalfHeight is set (see \ref cappiUndetect).
 
 
 

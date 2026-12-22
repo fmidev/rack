@@ -75,6 +75,69 @@ As a default setting, the relative quality of \c undetect bins is lower than tha
 this affects e.g. creation of radar image composites. 
 The relative quality can be changed with \c --undetectWeight command. 
 
+\subsubsection cappiUndetect  Quality of undetect observed only by high beams
+
+Far from the radar, even the lowest beam passes high above the requested altitude.
+There, \c undetect may only mean that the beam overshoots shallow or light precipitation.
+In a composite, such \c undetect dilutes the echoes measured by radars whose beams are lower.
+
+Parameter \c undetectHalfHeight (metres) lowers the quality of \c undetect bins as a function of
+the height \f$ \Delta h \f$ of the lowest beam centre above the requested altitude:
+
+\f[ q' = q \cdot 2^{-(\Delta h / H)^2}, \f]
+
+where \f$ q \f$ is the quality of the bin and \f$ H \f$ is \c undetectHalfHeight .
+At \f$ \Delta h = H \f$ the quality is halved, at \f$ 2H \f$ it is 1/16.
+Where the lowest beam is at or below the altitude, \f$ \Delta h \f$ is zero and nothing changes,
+so \c undetect from a low beam keeps suppressing precipitation that evaporates before reaching the ground.
+Bins at the lowest detectable value of the encoding count as \c undetect too, as re-encoding turns them into \c undetect
+(with 8-bit \c DBZH , gain 0.5 and offset -32, the code just above \c undetect ).
+Data values, and the quality of other bins, are not changed.
+The default, 0, disables the adjustment.
+
+For example, with \c undetectHalfHeight=300 , a 0.3 degree beam from a radar at 180 metres above sea level,
+and altitude 600 metres above sea level, \c undetect keeps its quality up to about 60 km, half of it at 75 km
+and about 2% at 100 km. The quality fields below show the effect:
+
+\~conf{.sh}
+{
+  "shell": true,
+  "workdir": "env/default",
+  "prepend_args": [ "--outputPrefix $PWD/out/" ]
+}
+\~
+
+\code{.sh}
+rack volume.h5 --pCappi 600 -c -Q QIND -o cappi-600-QIND.png
+\endcode
+
+\~conf{.sh}
+{
+  "shell": true,
+  "workdir": "env/default",
+  "prepend_args": [ "--outputPrefix $PWD/out/" ]
+}
+\~
+
+\code{.sh}
+rack volume.h5 --pCappi 600,undetectHalfHeight=300 -c -Q QIND -o cappi-600-undetect-QIND.png
+\endcode
+
+\~conf{.sh}
+{
+}
+\~
+
+\image html  cappi-600-QIND.png "Quality field of a pseudo CAPPI at 600 metres."
+\image latex cappi-600-QIND.png "Quality field of a pseudo CAPPI at 600 metres." width=0.4\textwidth
+
+\image html  cappi-600-undetect-QIND.png "The same with undetectHalfHeight=300: the quality of distant undetect is lower."
+\image latex cappi-600-undetect-QIND.png "The same with undetectHalfHeight=300: the quality of distant undetect is lower." width=0.4\textwidth
+
+The adjustment is applied to the finished product, after the sweeps have been combined.
+Applying it to each sweep would let echoes from higher beams replace a lower beam's \c undetect ,
+changing the product values themselves.
+
 
 
 
