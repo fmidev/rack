@@ -189,7 +189,14 @@ Hi5Tree & VolumeOp<M>::processVolume(const Hi5Tree &srcRoot, Hi5Tree &dstRoot) c
 			sweeps.insert(DataSetMap<PolarSrc>::value_type(datetime, DataSet<PolarSrc>(srcDataSet, this->dataSelector.getQuantitySelector())));
 		}
 		else {
-			// mout.warn("datetime =", datetime, " already added?, skipping ",  parent);
+			// Several data (quantities) of the same dataset are normal. A different dataset with the same start time is not:
+			// it will be dropped, because the map is keyed by time.
+			const Hi5Tree & prevTree = sweeps.find(datetime)->second.getTree();
+			if (&prevTree != &srcDataSet){
+				mout.warn("Skipping ", parentElem, " (elangle=", srcDataSet[ODIMPathElem::WHERE].data.attributes.get("elangle", 0.0),
+						"): same start time (", srcODIM.startdate, ' ', srcODIM.starttime, ") as in a previous dataset (elangle=",
+						prevTree[ODIMPathElem::WHERE].data.attributes.get("elangle", 0.0), "). Sweeps must have unique timestamps.");
+			}
 		}
 
 		/*

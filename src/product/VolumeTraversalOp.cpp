@@ -147,6 +147,14 @@ void VolumeTraversalOp::traverseVolume(const Hi5Tree &src, Hi5Tree &dst) const {
 		}
 		else {
 			mout.debug3("already contains datetime=", datetime, ':', parent);
+			// Several data (quantities) of the same dataset are normal. A different dataset with the same start time is not:
+			// it will be dropped, because the map is keyed by time.
+			const Hi5Tree & prevTree = srcDataSets.find(datetime)->second.getTree();
+			if (&prevTree != &src[parent]){
+				mout.warn("Skipping ", parent, " (elangle=", elangle, "): same start time (", datetime,
+						") as in a previous dataset (elangle=", prevTree[ODIMPathElem::WHERE].data.attributes.get("elangle", 0.0),
+						"). Sweeps must have unique timestamps.");
+			}
 		}
 
 	}
