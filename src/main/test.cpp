@@ -150,7 +150,9 @@ public:
 /** Creates 'volume' data artificial data.
  *  - The elevation angles are obtained as a parameter
  *  - The quantity and encoding are copied from ctx.targetEncoding (--encoding)
- *  - A functor will be applied to create "data" to the bins.
+ *  - A functor, set with --functor (default: FuzzyBell,1500), is applied to the beam height [m] above the antenna to create "data" for the bins.
+ *  - The sweeps (datasets) get increasing timestamps, sweepInterval (60) seconds apart, in the order of the elevation angles.
+ *    The first sweep has the current time; it is also the nominal time of the volume.
  *
  *  By default, each 'sweep' contains only a single beam (nrays=1), by default consisting of (maximally) 500 bins (nbins).
  *  By default each bin is 500 m long (rscale).
@@ -165,14 +167,16 @@ public:
 
 	std::string elangles = "0.5:1:1.5";
 	// std::string quantity = "DBZH";
-	std::string functor  = "FuzzyBell:1500";
+	/// Functor applied if --functor has not been issued.
+	static const std::string defaultFunctor;
+	/// Time difference between consecutive sweeps [s]
+	static const int sweepInterval = 60;
 	/// Beam height limit [m] above the antenna
 	double maxHeight = 15000.0;
 
 	CmdCreateTestVolume() : drain::BasicCommand(__FUNCTION__, "Create single-beam 'volume' data. Use --encoding for quantity, type, gain, offset, nbins, nrays, rscale.") {
 		getParameters().link("elangles", elangles, "list of elevation angles (deg), separated by ':'");
 		// getParameters().link("quantity", quantity);
-		getParameters().link("functor" , functor, "functor[:params], applied to beam height (m) above the antenna");
 		getParameters().link("maxHeight", maxHeight, "m");
 	}
 
@@ -194,24 +198,22 @@ public:
 			return;
 		}
 
-		const drain::FunctorBank & functorBank = drain::getFunctorBank();
-		std::string ftor;
-		std::string ftorArgs;
-		drain::StringTools::split2(this->functor, ftor, ftorArgs, ':');
-		if (!functorBank.has(ftor)){
-			mout.advice(functorBank);
-			mout.error("No such functor: '", ftor, "' extracted from: ", functor);
+		// Functor: --functor (consumed), or the default
+		const bool FUNCTOR_ISSUED = !ctx.functor.empty();
+		const std::string functorSetup = FUNCTOR_ISSUED ? ctx.functor : defaultFunctor;
+		ctx.functor.clear();
+
+		drain::LocalCloner<drain::UnaryFunctor> localBank(drain::getFunctorBank());
+		drain::UnaryFunctor *functorPtr = nullptr;
+		try {
+			functorPtr = & ctx.getFunctor(localBank, functorSetup);
+		}
+		catch (const std::exception & e){
+			mout.error("Invalid functor '", functorSetup, "': ", e.what());
 			return;
 		}
-
-		drain::LocalCloner<drain::UnaryFunctor> localBank(functorBank);
-
-		drain::UnaryFunctor & functor = localBank.getCloned(ftor);
-
-		functor.setParameters(ftorArgs, '=', ':');
-		mout.special(this->functor, " -> ", DRAIN_LOG(ftor), ":", DRAIN_LOG(ftorArgs), " -> ", DRAIN_LOG(functor));
-
-		mout.attention(functor);
+		const drain::UnaryFunctor & functor = *functorPtr;
+		mout.special(functorSetup, (FUNCTOR_ISSUED ? " (--functor) -> " : " (default) -> "), DRAIN_LOG(functor));
 
 		// Defaults, overridden by --encoding (quantity, type, gain, offset, nbins, nrays, rscale,...)
 		PolarODIM odim;
@@ -220,11 +222,8 @@ public:
 		odim.quantity = "DBZH";
 		odim.rscale   = 500.0;
 		odim.setGeometry(500, 1);
-		odim.setTime(drain::Time(time(NULL)));
-		odim.startdate = odim.date;
-		odim.starttime = odim.time;
-		odim.enddate   = odim.date;
-		odim.endtime   = odim.time;
+		const time_t startTime = time(NULL);
+		odim.setTime(drain::Time(startTime)); // nominal time of the volume = first sweep
 		// Quantity-specific defaults and storage type/scaling, as in ProductBase.
 		odim.completeEncoding(ctx.targetEncoding);
 		// Geometry (nbins, nrays, rscale): not handled by completeEncoding(), but supported as in RadarAccumulator::setTargetEncoding().
@@ -272,6 +271,13 @@ public:
 				data.odim.quantity = odim.quantity;
 				data.odim.elangle  = e;
 				data.odim.product  = "SCAN";
+
+				// Timestamp of this sweep: increasing, as it is used for identifying data when read. Single beam: end = start.
+				const drain::Time sweepTime(startTime + static_cast<time_t>((index-1) * sweepInterval));
+				data.odim.startdate = sweepTime.str(ODIM::dateformat);
+				data.odim.starttime = sweepTime.str(ODIM::timeformat);
+				data.odim.enddate   = data.odim.startdate;
+				data.odim.endtime   = data.odim.starttime;
 				data.copyEncoding(odim);
 				data.setGeometry(nbinsBeam, nrays);
 
@@ -302,6 +308,8 @@ public:
 
 
 
+
+const std::string CmdCreateTestVolume::defaultFunctor = "FuzzyBell,1500";
 
 TestModule::TestModule(){ // : CommandSection("science"){
 

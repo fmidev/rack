@@ -418,7 +418,7 @@ drain::UnaryFunctor & RackContext::getFunctor(drain::LocalCloner<drain::UnaryFun
 
 	std::string name;
 	std::string args;
-	drain::StringTools::split2(s, name, args, ':');
+	drain::StringTools::split2(s, name, args, ',');
 
 	const drain::FunctorBank & functorBank = drain::getFunctorBank();
 	if (!functorBank.has(name)){
@@ -426,7 +426,7 @@ drain::UnaryFunctor & RackContext::getFunctor(drain::LocalCloner<drain::UnaryFun
 	}
 
 	drain::UnaryFunctor & f = localBank.getCloned(name);
-	f.setParameters(args, '=', ':'); // may throw
+	f.setParameters(args, '=', ','); // may throw
 	return f;
 }
 
