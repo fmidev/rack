@@ -1081,7 +1081,8 @@ public:
 				mout.info("writing SVG legend");
 
 				TreeSVG svg;
-				palette.exportSVGLegend(svg, true);
+				// OLD (hard-wired coordinates): palette.exportSVGLegend(svg, true);
+				palette.exportSVGLegendNEW(svg); // stack layout via AlignSVG; optional arg: LayoutSVG::DirectionVert::UP
 				drain::Output output(filepath.str());
 				NodeSVG::toStream(output.getStream(), svg);
 

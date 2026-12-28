@@ -418,7 +418,8 @@ drain::UnaryFunctor & RackContext::getFunctor(drain::LocalCloner<drain::UnaryFun
 
 	std::string name;
 	std::string args;
-	drain::StringTools::split2(s, name, args, ',');
+	// drain::StringTools::split2(s, name, args, ',');
+	drain::StringTools::split2(s, name, args, "=,:");
 
 	const drain::FunctorBank & functorBank = drain::getFunctorBank();
 	if (!functorBank.has(name)){
@@ -428,6 +429,31 @@ drain::UnaryFunctor & RackContext::getFunctor(drain::LocalCloner<drain::UnaryFun
 	drain::UnaryFunctor & f = localBank.getCloned(name);
 	f.setParameters(args, '=', ','); // may throw
 	return f;
+}
+
+
+rack::Beam RackContext::getBeam(const std::string & setup) const {
+
+	const std::string & s = setup.empty() ? this->beam : setup;
+
+	Beam beam; // default
+
+	if (s.empty()){
+		return beam;
+	}
+
+	// Positional or named: "1.0" or "width=1.0". Extend here with further beam model parameters.
+	double width = 1.0;
+	drain::ReferenceMap params;
+	params.link("width", width, "deg");
+	params.setValues(s); // may throw
+
+	if (!(width > 0.0) || !std::isfinite(width)){
+		throw std::runtime_error(std::string("Beam width must be a positive number, got: ") + s);
+	}
+
+	beam.setBeamWidthDeg(width);
+	return beam;
 }
 
 

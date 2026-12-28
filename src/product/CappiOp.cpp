@@ -28,6 +28,8 @@ Part of Rack development has been done in the BALTRAD projects part-financed
 by the European Union (European Regional Development Fund and European
 Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 */
+
+
 #include "CappiOp.h"
 // #include <drain/image/File.h>
 
@@ -35,21 +37,22 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 #include <drain/util/Geo.h>
 #include <drain/image/FilePng.h>
 
-//#include "data/Conversion.h"
 #include "radar/Constants.h"
 
 
 namespace rack
 {
 
-using namespace drain::image;
+//using namespace drain::image;
 
 
 CappiOp::CappiOp(double altitude, bool aboveSeaLevel, double beamWidth, double weightMin, std::string accumulationMethod) :
 	CumulativeProductOp(__FUNCTION__, "Constant-altitude planar position indicator", accumulationMethod)
 {
 
-	parameters.link("altitude", this->altitude = altitude, "metres");
+	parameters.link("altitude", this->altitude.tuple(), "metres").setFill(true);
+	this->altitude.set(altitude, altitude);
+
 	parameters.link("aboveSeaLevel", this->aboveSeaLevel = aboveSeaLevel);
 	//parameters.link("beamWidth", this->beam.width = beamWidth, "deg"); //"virtual beam width");
 	parameters.link("beamWidth", this->beamWidth = beamWidth, "deg"); //"virtual beam width");
@@ -106,17 +109,18 @@ void CappiOp::processData(const Data<PolarSrc> & sweep, RadarAccumulator<Accumul
 	mout.debug("Using quality data: " , USE_QUALITY );
 
 
-	double altitudeFinal;
+	double altitudeFinal = 0.5 * (altitude.min + altitude.max);
 
 	if (aboveSeaLevel){
-		altitudeFinal = altitude - sweep.odim.height; // radar site height
+		//altitudeFinal = altitude - sweep.odim.height; // radar site height
+		altitudeFinal = altitudeFinal - sweep.odim.height; // radar site height
 		if (altitudeFinal < 0.0){
 			mout.note("requested altitude (", altitude, "m ASL) below radar, using site height (", sweep.odim.height, "m ASL).");
 			altitudeFinal = 0.0;
 		}
 	}
 	else {
-		altitudeFinal = altitude;
+		// altitudeFinal = altitude; // set above
 		if (altitudeFinal < 0.0){
 			mout.warn("requested altitude (", altitude, ") less than 0m, using 0m.");
 			altitudeFinal = 0.0;

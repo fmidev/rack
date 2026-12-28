@@ -50,6 +50,12 @@ public:
 		setBeamWidthDeg(widthDeg);
 	}
 
+	inline
+	Beam(const Beam & b){
+		setBeamWidthDeg(b.getWidthDeg());
+	}
+
+
 
 	inline
 	Beam & operator=(const double & widthDeg){
@@ -58,14 +64,14 @@ public:
 	}
 
 	/// Set beam width in degrees.
+	void setBeamWidthDeg(double width);
+	/*
 	inline
 	void setBeamWidthDeg(double width){
 		this->width  = width;
 		this->scaledCoeff = Beam::coeff/(width * width);
-		// this->width2 = width*width;
-		// fuzzyBell.set(0,  0.5 * width); // half-width
-		// fuzzyBell2.set(0, 0.5 * width); // half-width
 	}
+	*/
 
 	/// Set beam width in radians.
 	inline
@@ -91,6 +97,15 @@ public:
 		return getBeamPowerDeg(drain::RAD2DEG * d);
 	}
 
+	/// Return beam width in radians.
+	double getWidthDeg() const {
+		return width;
+	}
+
+	/// Return beam width in radians.
+	double getWidthRad() const {
+		return drain::DEG2RAD*width;
+	}
 
 	/** Fuzzy alternatives for fast computation.
 	 *  Note: seldom needed, unless computed in the innermost loop.
@@ -110,8 +125,8 @@ protected:
 	// e^x = ½ => x = ln(1/2) = - ln(2)
 	// e^(-x²) = ½ => -x = ln(1/sqrt(2)) = -ln(sqrt2) =
 	// x = ln(sqrt2)
-	static
-	const double coeff; // = 4.0 * log(sqrt(2.0)); // 4 = 2*2 for (1/(½width))²
+	// static
+	// const double coeff; // = 4.0 * log(sqrt(2.0)); // 4 = 2*2 for (1/(½width))²
 
 
 	/// Beam width in degrees.

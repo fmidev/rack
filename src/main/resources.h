@@ -41,6 +41,7 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 // #include <drain/imageops/PaletteOp.h>
 #include <drain/prog/CommandBankUtils.h>
 #include <drain/util/FunctorBank.h>
+#include "radar/Beam.h"
 #include <drain/util/Rectangle.h>
 #include <drain/util/StatusFlags.h>
 #include <drain/util/TreeOrdered.h>
@@ -92,7 +93,7 @@ public:
 		return drain::SuperContextual<RackContext>::baseCtx();
 	}
 
-	/// Creates a functor from a setup string, "name" or "name:arg1:arg2:..." , by default from \c --functor (ctx.functor).
+	/// Creates a functor from a setup string, "name" or "name,arg1,arg2,..." , by default from \c --functor (ctx.functor).
 	/**
 	 *  The functor is cloned to \c localBank which owns it and must outlive the returned reference.
 	 *  Throws std::runtime_error if the name is unknown or the arguments are invalid.
@@ -102,6 +103,15 @@ public:
 	 *  \param setup - functor setup; if empty, ctx.functor is used.
 	 */
 	drain::UnaryFunctor & getFunctor(drain::LocalCloner<drain::UnaryFunctor> & localBank, const std::string & setup = "") const;
+
+	/// Creates a beam model from a setup string, "width[=deg]" , by default from \c --beam (ctx.beam).
+	/**
+	 *  Throws std::runtime_error if the setup is invalid. If the setup is empty, returns the default beam (rack::Beam()).
+	 *  Commands should check \c !ctx.beam.empty() first, to see if --beam was issued explicitly.
+	 *
+	 *  \param setup - beam setup; if empty, ctx.beam is used.
+	 */
+	rack::Beam getBeam(const std::string & setup = "") const;
 
 	// Consider validVariableRE as general init parameter?
 	static
@@ -117,10 +127,10 @@ public:
 	// drain::SingleFlagger<hi5::Reader::Mode>
 	hi5::Reader::ModeFlagger inputFilter;
 
-	/// Path prefix for input files. Move to resources?
+	/// Path prefix for input files.
 	std::string inputPrefix;
 
-	/// Path prefix for output files. Move to resources?
+	/// Path prefix for output files.
 	std::string outputPrefix;
 
 	/// Add prefix, unless filePath starts with a slash '/'.

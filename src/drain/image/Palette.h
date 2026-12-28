@@ -37,6 +37,7 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 
 #include "Geometry.h"
 #include "TreeSVG.h"
+#include "LayoutSVG.h"
 #include "TreeSLD.h"
 #include "PaletteEntry.h"
 
@@ -127,6 +128,14 @@ public:
 
 	/// Returns a legend as an SVG graphic.
 	void exportSVGLegend(TreeSVG & svg, bool up = true) const;
+
+	/// Returns a legend as an SVG graphic.
+	/**
+	 *   Uses the alignment framework (AlignSVG, TreeLayoutSVG) instead of hard-wired coordinates.
+	 *   \param dir - stacking order: \c DOWN (title on top, first entry below) or \c UP (first entry at the bottom, title on top).
+	 */
+	void exportSVGLegendNEW(TreeSVG & svg, LayoutSVG::DirectionVert dir = LayoutSVG::DirectionVert::DOWN) const;
+
 
 	/// Export as SLD structure supported by GeoServer
 	void exportSLD(TreeSLD & sld) const;

@@ -810,6 +810,43 @@ public:
 };
 
 
+/// Sets the beam model for the next command that supports one (like --functor, --select and --encoding).
+/**
+ *  Stores the setup string in ctx.beam, "width" or "width=<deg>". The setup is validated here,
+ *  the actual rack::Beam is created on demand with RackContext::getBeam(). An empty setup clears it, ie. "not issued".
+ */
+class CmdBeam : public drain::SimpleCommand<std::string> {
+
+public:
+
+	CmdBeam() : drain::SimpleCommand<std::string>(__FUNCTION__, "Radar beam model for the next command that supports one", "beam", "", "width[deg]"){
+	}
+
+	CmdBeam(const CmdBeam & cmd) : drain::SimpleCommand<std::string>(cmd){
+		getParameters().copyStruct(cmd.getParameters(), cmd, *this);
+	}
+
+	void exec() const override {
+
+		RackContext & ctx = getContext<RackContext>();
+		drain::Logger mout(ctx.log, __FILE__, __FUNCTION__);
+
+		if (!value.empty()){
+			try {
+				ctx.getBeam(value); // validation only
+			}
+			catch (const std::exception & e){
+				mout.error("Invalid beam setup '", value, "': ", e.what());
+				return;
+			}
+		}
+
+		ctx.beam = value;
+	}
+
+};
+
+
 class CmdModifyQuality : public drain::BasicCommand {
 
 	std::string functorName;
@@ -2931,6 +2968,7 @@ MainModule::MainModule(){ //
 	DRAIN_CMD_INSTALL(ModifyQuality)();
 	DRAIN_CMD_INSTALL(ListFunctors)();
 	DRAIN_CMD_INSTALL(Functor)();
+	DRAIN_CMD_INSTALL(Beam)();
 	linkRelatedCommands(Functor, ListFunctors);
 	linkRelatedCommands(CreateDefaultQuality, ModifyQuality);
 	linkRelatedCommands(ListFunctors, ModifyQuality);

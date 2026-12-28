@@ -31,19 +31,13 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 #ifndef CAPPI2_OP_H_
 #define CAPPI2_OP_H_
 
-//#include <algorithm>
-
-
-
-//#include "RackOp.h"
 #include "CumulativeProductOp.h"
 
 #include "radar/Beam.h"
 
-namespace rack
-{
+namespace rack {
 
-using namespace drain::image;
+// using namespace drain::image;
 
 
 /// CAPPI and Pseudo-CAPPI: the constant altitude planar position indicator product
@@ -56,7 +50,8 @@ class CappiOp : public CumulativeProductOp {
 public:
 
 	/// Nominal height of horizontal intersection.
-	double altitude = 1000.0; // meters
+	// double altitude = 1000.0; // meters
+	drain::Range<double> altitude = {1000.0,1000.0};
 
 	//
 	// Beam
@@ -77,7 +72,6 @@ public:
 
 	/// Copy constructor.
 	CappiOp(const CappiOp &op);
-	//inline CappiOp(const CappiOp &op) : CumulativeProductOp(op), altitude(1000.0), weightMin(-1.0) {};
 
 	void processData(const Data<PolarSrc> & data, RadarAccumulator<Accumulator,PolarODIM> & accumulator) const override;
 

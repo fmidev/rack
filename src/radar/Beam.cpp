@@ -39,7 +39,13 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 namespace rack {
 
 
-const double Beam::coeff = 4.0 * log(sqrt(2.0));
+//const double Beam::coeff = 4.0 * log(sqrt(2.0));
+
+void Beam::setBeamWidthDeg(double width){
+	static const double coeff = 4.0 * log(sqrt(2.0));
+	this->width  = width;
+	this->scaledCoeff = coeff/(width * width);
+}
 
 /// Given deviation from beam in degrees, return relative (normalized) beam power
 

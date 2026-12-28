@@ -41,6 +41,7 @@ Neighbourhood Partnership Instrument, Baltic Sea Region Programme 2007-2013)
 #include "drain/util/Output.h"
 
 #include "Palette.h"
+#include "TreeLayoutSVG.h"
 
 namespace drain
 {
@@ -837,7 +838,8 @@ void Palette::write(const std::string & filename) const {
 	else if (FileSVG::fileInfo.checkExtension(filepath.extension)){ // .svg
 		mout.debug("writing SVG legend");
 		TreeSVG svg;
-		exportSVGLegend(svg, true);
+		// OLD (hard-wired coordinates): exportSVGLegend(svg, true);
+		exportSVGLegendNEW(svg);
 		NodeSVG::toStream(ofstr, svg);
 	}
 	else if (NodeSLD::fileInfo.checkExtension(filepath.extension)){ // .json
@@ -1293,6 +1295,157 @@ void Palette::exportSVGLegend(TreeSVG & svg, bool up) const {
 	svg->set("height", height);
 
 }
+
+/// Fill style (colour and opacity) of a legend box.
+static
+std::string colorToStyle(const PaletteEntry::color_t & color){
+	std::stringstream style;
+	switch (color.getElementCount()){
+	case 4:
+		if (color.get<double>(3) != 255.0) {
+			style << "fill-opacity:" << color.get<double>(3)/255.0 << ';';
+		}
+		// no break
+	case 3:
+		style << "fill:rgb(" << color.get<double>(0) << ',' << color.get<double>(1) << ',' << color.get<double>(2) << ");";
+		break;
+	case 1:
+		style << "fill:rgb(" << color.get<double>(0) << ',' << color.get<double>(0) << ',' << color.get<double>(0) << ");";
+		break;
+	}
+	return style.str();
+}
+
+/// Legend built with the alignment framework (AlignSVG, TreeLayoutSVG) instead of hard-wired coordinates.
+/**
+ *  Structure:
+ *  \code
+ *  svg
+ *   +- bg           background RECT, sized in the end (slot reserved for rendering order)
+ *   +- stack        G: items stacked vertically by TreeLayoutSVG::superAlign()
+ *       +- title    TEXT, a stack item like the entries
+ *       +- color-NN G, a legend entry
+ *           +- box  RECT, the colour; anchor of the texts below
+ *           +- th   TEXT, threshold: RIGHT-MIDDLE inside the box
+ *           +- t    TEXT, label: aligned to the right of the box (OUTSIDE), vertically MIDDLE
+ *  \endcode
+ *
+ *  The stacking order is the only thing that depends on \c dir : DOWN (default) puts the title on
+ *  top and the first entry below it, UP reverses all (the title ends up on top still,
+ *  but the first entry is at the bottom). The order of insertion is reversed accordingly,
+ *  because each item is aligned against the previous one.
+ */
+void Palette::exportSVGLegendNEW(TreeSVG & svg, LayoutSVG::DirectionVert dir) const {
+
+	const int headerHeight = 30;
+	const int lineheight   = 20;
+	const int fontSize     = 16;
+	const bool DOWN = (dir == LayoutSVG::DirectionVert::DOWN);
+
+	svg->setType(svg::SVG);
+
+	svg[svg::COMMENT](svg::COMMENT);
+
+	// Slot for the background: width and height are set in the end.
+	TreeSVG & background = svg["bg"](svg::RECT);
+	background->set("x", 0);
+	background->set("y", 0);
+	background->set("fill", "white");
+	background->set("opacity", 0.8);
+	background->setAlign(AlignSVG::NEUTRAL);
+
+	TreeSVG & stack = svg["stack"](svg::GROUP);
+
+	// Collect visible entries in the top-down order: first special codes (as in exportSVGLegend), then normal ones.
+	std::list<std::pair<std::string, const PaletteEntry *> > items;
+	for (const auto & entry: specialCodes){
+		if (!entry.second.hidden){
+			items.push_back(std::make_pair(std::string(), &entry.second));
+		}
+	}
+	for (const auto & entry: *this){
+		if (!entry.second.hidden){
+			items.push_back(std::make_pair(thresholdToString(entry.first), &entry.second));
+		}
+	}
+	// Title: a stack item like others. Items are aligned against the previous one, so
+	// the title is added first (DOWN) or last (UP).
+	auto addTitle = [&](){
+		TreeSVG & header = stack["title"](svg::TEXT);
+		header = title;
+		header->setFontSize(20, headerHeight);
+		TreeLayoutSVG::setStackLayout(header.data, AlignBase::Axis::HORZ, LayoutSVG::DirectionHorz::RIGHT, dir);
+	};
+
+	if (DOWN){
+		addTitle();
+	}
+
+	std::size_t maxLabel = 0;
+	int index = 0;
+	std::stringstream name;
+
+	for (const auto & item: items){
+
+		const PaletteEntry & entry = *item.second;
+		const bool special = item.first.empty();
+
+		name.str("");
+		name << "color-" << std::setfill('0') << std::setw(2) << index;
+
+		TreeSVG & row = stack[name.str()](svg::GROUP);
+		TreeLayoutSVG::setStackLayout(row.data, AlignBase::Axis::HORZ, LayoutSVG::DirectionHorz::RIGHT, dir);
+
+		row[svg::TITLE](svg::TITLE) = special ? entry.label : (item.first + ' ' + entry.label);
+
+		TreeSVG & box = row["box"](svg::RECT);
+		box->setGeometry(lineheight*1.7, static_cast<double>(lineheight));
+		box->setStyle(colorToStyle(entry.color));
+
+		if (!special){
+			TreeSVG & thr = row["th"](svg::TEXT);
+			thr = item.first;
+			thr->setFontSize(fontSize, lineheight);
+			thr->setMyAlignAnchor(std::string("box"));
+			thr->setAlign(AlignSVG::RIGHT,  MutualAlign::INSIDE);
+			thr->setAlign(AlignSVG::MIDDLE, MutualAlign::INSIDE);
+		}
+
+		if (!entry.label.empty()){
+			TreeSVG & text = row["t"](svg::TEXT);
+			text = entry.label;
+			text->setFontSize(fontSize, lineheight);
+			text->setMyAlignAnchor(std::string("box"));
+			text->setAlign(AlignSVG::RIGHT,  MutualAlign::OUTSIDE);
+			text->setAlign(AlignSVG::MIDDLE, MutualAlign::INSIDE);
+			maxLabel = std::max(maxLabel, entry.label.size());
+		}
+
+		++index;
+	}
+
+	if (!DOWN){
+		addTitle();
+	}
+
+	TreeLayoutSVG::superAlign(svg);
+
+	// Text width is not known by SVG: estimate roughly (average glyph ~0.55 em).
+	const BBoxSVG bb = stack->getBoundingBox();
+	const double width  = std::max(150.0, 2.0*lineheight + 0.55*fontSize*maxLabel + lineheight/2.0);
+	const double height = bb.height;
+
+	background->set("x", bb.x);
+	background->set("y", bb.y);
+	background->set("width",  width);
+	background->set("height", height);
+
+	svg->setGeometry(width, height); // both double
+	double x = bb.x, y = bb.y, w = width, h = height;
+	svg->setViewBox(x, y, w, h);
+
+}
+
 
 /*
  * http://d.geosrv.fmi.fi:8080/geoserver/web/wicket/bookmarkable/org.geoserver.wms.web.data.StylePage?0&filter=false

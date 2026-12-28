@@ -88,6 +88,13 @@ public:
 	 */
 	std::string functor;
 
+	/// Radar beam model setup (like "width=1.0", or just "1.0") for the next command that supports it. Set by \c --beam .
+	/**
+	 *  Stored as a string, parsed on demand (see RackContext::getBeam()).
+	 *  Empty means: not issued (explicitly) on command line; a command may then apply its own default.
+	 */
+	std::string beam;
+
 	/// If set, appends outputs in an hdf5 structure instead of overwriting. \see CmdAppend .
 	/**
 	 *   - empty: overwrite
