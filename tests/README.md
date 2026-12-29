@@ -90,6 +90,9 @@ under `cli-tests/env/`, and validates output files against references stored in
 `env/*/reference/`.  Supported file types include HDF5 (text diff), PNG/TIFF
 (pixel similarity ≥ 95 %), GeoTIFF (geographic metadata diff) and SVG/XML.
 
+Test data is not stored in the repository. If links in an `env/` directory point to
+nothing, see [data/README.md](./data/README.md) for how to download or generate the data.
+
 See [cli-tests/README.md](./cli-tests/README.md) for the full configuration
 reference, including per-file test specs, `--on-mismatch` behaviour and how to
 run a single code block from a `.dox` file.

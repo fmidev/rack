@@ -3,28 +3,64 @@
 Test data
 =========
 
-Testing Rack uses various data sets. Some examples are listed below:
+The Rack repository is kept light: apart from a few small files in [static](./static/),
+**test data is not stored in it**. Only developers who run the tests that need data have to
+download or generate it, with the [Makefile](./Makefile) of this directory or the commands below.
 
-| Directory              | Contents                   | 
-| ---------------------- | -------------------------- | 
-| (data-fmi)[./data-fmi]   | Radar volumes from Finland | 
-| (data-nordic)[./data-nordic] | Radar volumes from BALTRAD | 
-| (data-europe)[./data-europe] | Radar volumes from OPERA |  
-| (data-synth-geom-basics)[./data-synth-geom-basics] | Geometrical raster images   | 
-| (data-synth-precip)[./data-synth-precip]           | Synthetic cloud-like images | 
+Data is stored in `tests/cache/`, which is shared by the tests and not in git. 
+The test environments (`tests/cli-tests/env/*`) reach it through symbolic links, which are in git.
+In a fresh clone, such a link points to nothing until the data has been retrieved.
 
-Basic example
--------------
+Getting data
+------------
 
-Retrieving FMI data:
+Run these in this directory (`tests/data`), unless told otherwise.
+
+| Data | Command | Directory | Notes |
+| ---- | ------- | --------- | ----- |
+| Radar volumes from Finland (FMI) | `make get-data-fmi` | `cache/data-fmi/` | Public S3 bucket. One environment only: `make get-data-fmi ENV=overhanging` |
+| Radar volumes from OPERA | `make get-data-europe` | `cache/data-europe/` | The archive keeps the last 24 hours only |
+| Radar volumes from BALTRAD | `make get-data-nordic` | `cache/data-nordic/` | Not downloaded: links local copies in `data-opera-orig/` |
+| Synthetic volumes | see below | `cache/data-synth-*/` | Generated with `rack` |
+| Small volume for unit tests | none, in git | `static/` | |
+
+`make help` lists the targets.
+
+### Synthetic data
+
+The documentation page [1-create-test-data.dox](../../src/main/1-create-test-data.dox) 
+creates synthetic volumes, and checks them. Run it with:
+
 ```
-make get-data-fmi
+make -C tests/cli-tests tests DOX_SOURCES=
 ```
 
+This is run in the root of the repository. It requires `rack`, the Python package 
+[rack](../../python/rack), ImageMagick, gnuplot and Inkscape (or ImageMagick for SVG).
+`make tests` in `cli-tests` always runs this page first.
 
-For more information:
+The targets `make get-data-synth-geom` and `make get-data-synth-precip` create further data.
+
+Which data does an environment need?
+------------------------------------
+
+The links of an environment tell it: their names give the time and the radar, and their targets
+the data set. For example, in `tests/cli-tests/env/overhanging`:
+
 ```
-make help
+ls -l data/
+202608221500_radar.polar.fivih.h5 -> data-fmi/2026-08-22/fivih/202608221500_radar.polar.fivih.h5
+```
+
+`make get-data-fmi` downloads the files listed in `env/*/data/`.
+
+`composite-nordic` cannot be downloaded yet: its data (of 2014-08-22) comes from local copies,
+and the public bucket does not have it. `make get-data-fmi` also tries its Finnish files, and fails for them.
+
+To download single files:
+
+```
+scripts/rack-get-data-fmi.sh 202609261800_radar.polar.fi{anj,kan,kau,luo,nur,kes,kor,kuo,pet,uta,vih,vim}.h5
 ```
 
 Small static data for unit tests
@@ -36,38 +72,16 @@ They are shared: the Rack-specific [unit tests](../unit-tests-rack/README.md) re
 (path in environment variable `TEST_DATA`), and the cli-tests link them to their environments.
 Keep these files small and never modify them in tests.
 
-How the tests use the data
---------------------------
-
-As separate tests may use the same input data, the data is downloaded to a shared directory and
-a test environment (directory) accesses them typically using soft links.
-Partly, data retrieval is based on detecting the dependencies - the required files - from their local
-filenames.
-
-
 Adding data to examples and tests
 ---------------------------------
 
+Link the files to the environment of the test, and add the links to git, not the data.
+For example, for an environment `ENV`, after downloading:
 
-
-# Download data manually
-  # For example, FMI data:
-  ```
-  scripts/rack-get-data-fmi.sh 2026{08..10}{05,10,15,20,25}1200_radar.polar.fikau.h5
-  ```
-  or
-  ```
-  scripts/rack-get-data-fmi.sh 202609261800_radar.polar.fi{anj,kan,kau,luo,nur,kes,kor,kuo,pet,uta,vih,vim}.h5
-  ```
-
-# Link the files to the example directories
-  # Example:
-  ```
-  # ENV=overhanging
-  cd env/$ENV
-  mkdir data
-  cd data/
-  ln -s ../../../data-fmi
-  ln -s data-fmi/2026-09-26/fi???/202609261800_radar.polar.fi???.h5  .
-  ```
-
+```
+cd tests/cli-tests/env/$ENV
+mkdir data
+cd data/
+ln -s ../../../../cache/data-fmi
+ln -s data-fmi/2026-09-26/fivih/202609261800_radar.polar.fivih.h5 .
+```
