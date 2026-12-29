@@ -3,7 +3,14 @@
 Guidance for AI coding agents working on **Rack**, a C++ command-line program for processing
 weather radar data (ODIM-HDF5 in; HDF5/PNG/GeoTIFF/TXT/SVG out). User documentation:
 <https://fmidev.github.io/rack/>. Human-oriented setup notes are in [README.md](README.md),
-[src/INSTALL.md](src/INSTALL.md), [VSCODE.md](VSCODE.md), and [CONDA.md](CONDA.md).
+[INSTALL.md](INSTALL.md), [VSCODE.md](VSCODE.md), and [CONDA.md](CONDA.md).
+
+## Documentation
+
+- `*.dox` pages in [src/main](src/main) are for end users: how to use Rack. Doxygen publishes them, and
+  `rack.doxymoron` runs their examples as tests. Keep build, test and code internals out of them.
+- `*.md` files are for those who install, build, test, distribute or change the code. Doxygen does not read them.
+- Don't duplicate text between the two; link instead.
 
 ## Current development focus
 

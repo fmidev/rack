@@ -38,6 +38,8 @@ Quality information is supported throughout the processing chain.
 Institute since 2001. Part of the development work has been supported by the
 BALTRAD project (2009-2014), see http://www.baltrad.eu .
 The program can be downloaded from https://github.com/fmidev/rack .
+These pages describe how to use \b Rack. Installing, building, testing and developing the code are described
+in the Markdown files (\c README.md and others) of that repository.
 
 As input, \b Rack accepts azimuthal scans - volumes or separate sweeps - 
 in HDF5 files using OPERA Information Model (ODIM, http://www.eumetnet.eu/opera).
