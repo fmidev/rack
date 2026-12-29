@@ -20,7 +20,7 @@ DOXYMORON_OPTS =
 
 # Run all the tests in the Rack documentation
 # (rack.doxymoron takes one file at a time; stop at the first failing one)
-tests: src out ../cache
+tests: src out ../cache ../cache/mapcache
 	@ set -e; for f in $(DOX_SETUP) $(filter-out $(DOX_SETUP),$(sort ${DOX_SOURCES})); do \
 	echo "== $$f"; \
 	python3 -m rack.doxymoron ${DOXYMORON_OPTS} $$f; \
@@ -34,7 +34,7 @@ tests: src out ../cache
 
 # ====== Misc ======
 # The env/ directories link to these (not in git, so create them in a fresh clone)
-../cache:
+../cache ../cache/mapcache:
 	@ mkdir --parents $@
 
 src:

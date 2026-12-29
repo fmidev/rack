@@ -730,7 +730,21 @@ def link_map(cache_path: pathlib.Path, mapLink: str = None):
         logger.info(f"Creating parent directory for link: {link_path.parent}")
         os.makedirs(link_path.parent, exist_ok=True)
         #os.makedirs(link_path.parent, exist_ok=True)
-    link_path.symlink_to(target)
+    link_path.symlink_to(relative_link_target(cache_path, link_path))
+
+
+def relative_link_target(cache_path: pathlib.Path, link_path: pathlib.Path) -> str:
+    """Target for a symlink `link_path` pointing to `cache_path`, always relative.
+
+    Absolute paths would reveal local directory structures, and would break if the
+    directory tree were moved or cloned. Directory links, like "mapcache", are kept
+    in the target when possible.
+    """
+    target = os.path.relpath(cache_path, start=link_path.parent)
+    # relpath() compares the names only, so ".." may go astray if there are linked directories
+    if (link_path.parent / target).resolve() != cache_path.resolve():
+        target = os.path.relpath(cache_path.resolve(), start=link_path.parent.resolve())
+    return target
 
 
 def get(serverConf, EPSG:int, mapCache:str = MAP_CACHE_PATH_SYNTAX, mapLayers=None, mapForce=False, mapLink:str=None, **kw_args) -> pathlib.Path:
