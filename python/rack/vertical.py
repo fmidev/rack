@@ -50,8 +50,9 @@ def complete_arg_parser(parser: argparse.ArgumentParser):
     parser.add_argument(
         "--PRODUCT",
         default=None,
-        help="Compute a meteorological product and save it as a radar overview image (e.g. 'pCappi,1500'). "
-             "The VPR selection area is overlaid using gRadarSector. Implies SVG output.")
+        help="Show a radar image beside the plot: a meteorological product (e.g. 'pCappi,1500'), "
+             "'sweep' (the data chosen with the selection options, by default the lowest sweep), "
+             "or a quantity (e.g. 'RHOHV'). The selected sector or ray is overlaid. Implies SVG output.")
 
     parser.add_argument(
         "--PALETTE",
@@ -129,14 +130,19 @@ def complete_arg_parser(parser: argparse.ArgumentParser):
     rack.cmdline.add_raw_parameters(parser)
 
 
-def initialize_rack(args, rackCmdReg: rack.core.Rack):
+def initialize_rack(args, rackCmdReg: rack.core.Rack, plot_only: bool = False):
+    """ Common start of a command sequence.
+
+    With plot_only, the GnuPlot image is the only picture wanted: no radar image and no
+    SVG layout are created.
+    """
 
     # Set Python logging verbosity, and also rack verbosity with verbosityKey
     # Handle --log_level <level>, --debug, --verbose
     # verbosityKey = rack.log.handle_parameters(args)
     rackCmdReg.verbose(level=rack.log.handle_parameters(args))
 
-    ensure_arguments(args, rackCmdReg)
+    ensure_arguments(args, rackCmdReg, plot_only)
 
     handle_infile(args, rackCmdReg)
 
@@ -149,7 +155,35 @@ def get_full_path(prefix, filename) -> Path:
     else:
         return Path(filename)
 
-def ensure_arguments(args, cmdBuilder: rack.core.Rack):
+def ensure_plot_only_arguments(args):
+    """ Choose the GnuPlot output when there is no radar image.
+
+    An image suffix of --OUTFILE (or --FORMAT) means that GnuPlot draws that file directly.
+    """
+    images = sorted(args.FORMAT & {'png', 'svg'})
+    args.FORMAT -= set(images)
+
+    if args.gnuplot:
+        if images:
+            raise ValueError(f"Without --PRODUCT, give the plot either with --gnuplot ({args.gnuplot}) "
+                             f"or as an image format ({','.join(images)}), not both")
+        # A bare filename goes to OUTDIR, like other outputs
+        if Path(args.gnuplot).parent == Path('.'):
+            args.gnuplot = str(get_full_path(args.OUTDIR, args.gnuplot))
+    elif images:
+        if len(images) > 1:
+            raise ValueError(f"Without --PRODUCT, only one plot image can be created, not: {','.join(images)}")
+        args.gnuplot = str(get_full_path(args.OUTDIR, f"{args.basename}.{images[0]}"))
+
+    if args.gnuplot and not args.exec:
+        logger.info("--exec implicitly set (to create the plot image)")
+        args.exec = True
+
+    if args.svgAlign:
+        logger.warning("--svgAlign has no effect without --PRODUCT")
+
+
+def ensure_arguments(args, cmdBuilder: rack.core.Rack, plot_only: bool = False):
     """ Ensure required arguments are present and set defaults for optional ones.
 
         Also, perform any necessary transformations on the arguments, 
@@ -203,6 +237,12 @@ def ensure_arguments(args, cmdBuilder: rack.core.Rack):
     else:
         args.FORMAT = set()
     args.FORMAT.add(p.suffix.strip('.'))
+
+    if plot_only:
+        ensure_plot_only_arguments(args)
+        if args.OUTDIR:
+            cmdBuilder.outputPrefix(args.OUTDIR)
+        return
 
     if args.PRODUCT:
         logger.info("Generating optional radar image with sector indicator")
@@ -277,18 +317,15 @@ def handle_horz_product(args, progBuilder: rack.core.Rack):
     logger.warning(args.select)
 
     safe_id = args.PRODUCT 
-    if args.PRODUCT == "sweep":
-        if args.prf:
-            progBuilder.select(quantity=args.quantity, prf=args.prf)
-        else:
-            progBuilder.select(quantity=args.quantity)
-    elif args.PRODUCT == args.PRODUCT.upper():
-        # Sweep (select based on QUANTITY)
-        if args.prf:
-            progBuilder.select(quantity=args.PRODUCT, prf=args.prf)
-        else:
-            progBuilder.select(quantity=args.PRODUCT)
-        # args.PRODUCT = ''
+    if args.PRODUCT == "sweep" or args.PRODUCT == args.PRODUCT.upper():
+        # Show measured data, using the user's selection criteria.
+        # A copy, as the defaults below must not affect the selection of the plotted data.
+        sweep_args = argparse.Namespace(**vars(args))
+        if args.PRODUCT != "sweep":
+            sweep_args.quantity = args.PRODUCT
+        if sweep_args.order in ('', 'DATA:MIN'):  # the default of --select
+            sweep_args.order = 'ELANGLE:MIN'
+        progBuilder.add_cmd_with_expanded_args(rack.core.Rack.select, sweep_args)
     else:
         if args.prf:
             progBuilder.select(prf=args.prf)
@@ -314,7 +351,7 @@ def handle_horz_product(args, progBuilder: rack.core.Rack):
         else:
             rackCmd(progBuilder)
 
-        safe_id = cmd + params.replace('/', '-').replace(':', '-').replace(' ', '_')
+        safe_id = cmd + (params or '').replace('/', '-').replace(':', '-').replace(' ', '_')
         # SIZE = str(args.SIZE).replace(':', ',').split(',')
         # side = SIZE[1]  # use height dimension for the square radar overview
         #SIZE = str(args.size).replace(':', ',').split(',')

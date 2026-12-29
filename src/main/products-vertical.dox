@@ -78,6 +78,52 @@ python3 -m rack.vpr volume-overhanging.h5 \
 \note The output directory and input files are given as absolute paths (or relative to \c --OUTDIR ) because the 
 tool runs \b Rack in the output directory.
 
+The radar image is optional. Without \c --PRODUCT , only the profile is drawn, directly by \b gnuplot , 
+to the file given with \c --OUTFILE ( \c .png or \c .svg ):
+
+\~conf{.sh}
+{
+  "workdir": "env/overhanging",
+  "tests": {
+     "out/vpr-only.png": true
+  }
+}
+\~
+
+\code{.sh}
+python3 -m rack.vpr volume-overhanging.h5 \
+    --QUANTITY=DBZH --PRF=SINGLE --RANGE=15000,210000 \
+    --SIZE 350,500 \
+    --OUTDIR $PWD/out --OUTFILE vpr-only.png
+\endcode
+
+\image html  vpr-only.png "Vertical profile without a radar image."
+\image latex vpr-only.png "Vertical profile without a radar image." width=0.4\textwidth
+
+With \c --PRODUCT \c sweep , the radar image shows measured data instead of a computed product: 
+the lowest sweep matching the selection options ( \c --QUANTITY , \c --PRF , \c --ELANGLE ).
+
+\~conf{.sh}
+{
+  "workdir": "env/overhanging",
+  "tests": {
+     "out/sweep-vpr.svg": true,
+     "out/sweep-vpr.svg.png": true
+  }
+}
+\~
+
+\code{.sh}
+python3 -m rack.vpr volume-overhanging.h5 \
+    --svgAlign RIGHT \
+    --QUANTITY=DBZH --PRF=SINGLE --RANGE=15000,210000 \
+    --PRODUCT sweep --SIZE 350,500 \
+    --OUTDIR $PWD/out --OUTFILE sweep-vpr.svg
+\endcode
+
+\image html  sweep-vpr.svg.png "Vertical profile (right) and the lowest sweep (left)."
+\image latex sweep-vpr.svg.png "Vertical profile (right) and the lowest sweep (left)." width=0.8\textwidth
+
 Several quantities can be plotted in the same graph, with a desired axis range and image size. 
 Here, reflectivity (\c DBZH ) and total reflectivity (\c TH ) are shown with the correlation coefficient (\c RHOHV ) 
 as the background product. With \c --PRF=ANY both single and dual PRF sweeps are accepted. 

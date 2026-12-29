@@ -71,8 +71,9 @@ def build_parser():
 def write_output_vpr(args, cmdBuilder: rack.core.Rack):
     """ Link the gnuplot image (for SVG embedding) and write the profile data file. """
 
-    if args.gnuplot:
-        SIZE = str(args.size).replace(':', ',').split(',')
+    SIZE = str(args.size).replace(':', ',').split(',')
+    if args.gnuplot and args.PRODUCT:
+        # Link the plot in the SVG, beside the radar image
         cmdBuilder.cSize(SIZE[0], SIZE[1])
         p = rack.vertical.get_full_path(args.OUTDIR, args.gnuplot)
         if (p.is_absolute()):
@@ -212,18 +213,20 @@ def compose_command(args) -> rack.prog.CommandSequence:
 
     progBuilder = rack.core.Rack(rackProg)
 
-    rack.vertical.initialize_rack(args, progBuilder)
+    # Without a radar image, the GnuPlot image is the only picture
+    plot_only = not args.PRODUCT
+    rack.vertical.initialize_rack(args, progBuilder, plot_only)
 
     # Access to add "hidden" options.
     v = vars(args)
 
     # VPR specific commands:
     # Visualize selection
-    progBuilder.gRadarSector(
-        radius  = rack.typical(args.range, [int], r'[,:]'),
-        azimuth = rack.typical(args.azm,   [int], r'[,:]'),
-        MASK=args.MASK)  #
-        #MASK="true")
+    if not plot_only:
+        progBuilder.gRadarSector(
+            radius  = rack.typical(args.range, [int], r'[,:]'),
+            azimuth = rack.typical(args.azm,   [int], r'[,:]'),
+            MASK=args.MASK)
 
     #if args.raw_script:
     #    progBuilder.cmdSequence.commands.append(args.raw_script)
@@ -236,7 +239,12 @@ def compose_command(args) -> rack.prog.CommandSequence:
     write_output_vpr(args, progBuilder)
     create_gnuplot_script(args, progBuilder)
 
-    rack.vertical.finalize_svg_output(args, progBuilder)
+    if not plot_only:
+        rack.vertical.finalize_svg_output(args, progBuilder)
+
+    if args.PRODUCT and 'png' in args.FORMAT:
+        raise ValueError("With --PRODUCT, the radar image and the plot are combined in SVG: "
+                         "use --OUTFILE <name>.svg")
 
     if args.FORMAT:
         raise Exception('Unhandled formats:', args.FORMAT)
