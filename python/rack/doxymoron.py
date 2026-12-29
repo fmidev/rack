@@ -142,7 +142,7 @@ class CliConf(BaseConf):
     shell: bool = False
     # Filename (under LINK_FILE_DIR) to dump the assembled script to, for \linkfile{...}
     linkFile: Optional[str] = None
-    # Output file validation, keyed by output path (relative to workdir). See TESTS.md
+    # Output file validation, keyed by output path (relative to workdir). See tests/cli-tests/README.md
     # ("Output file testing") and validate_tests() below. Two special, non-dict values:
     # False skips the upcoming \code/\~exec block (or \include'd exec.sh) entirely - it is
     # never run - for a block that is pure illustration, possibly not even valid syntax
@@ -672,7 +672,7 @@ def run_shell_lines(lines: list, cliconf: CliConf) -> None:
 
 def validate_tests(tests: Optional[Dict[str, Any]], workdir: Optional[Path]) -> None:
     """
-    Validates output files declared in a "tests" conf entry (see TESTS.md, "Output file
+    Validates output files declared in a "tests" conf entry (see tests/cli-tests/README.md, "Output file
     testing"). Only reached for a block that was actually run - "tests": false (don't run
     this block at all) is handled earlier in main() (see skip_exec_reason()) and never
     gets here. Each key is an output path, relative to workdir; its value is either a
@@ -699,7 +699,7 @@ def validate_tests(tests: Optional[Dict[str, Any]], workdir: Optional[Path]) -> 
     Content comparison is currently implemented for plain text (.txt) via `diff` and for
     PNG/TIFF (including GeoTIFF pixel content - see rack.imagecheck for its gain/offset
     and nodata/undetect marker handling) via rack.imagecheck. Other formats (HDF5,
-    GeoTIFF *geographic* metadata, SVG/XML - see TESTS.md) are only checked for
+    GeoTIFF *geographic* metadata, SVG/XML - see tests/cli-tests/README.md) are only checked for
     existence/size for now.
 
     For a spec whose "on_fail" is "error" (the default), a failed PNG/TIFF or .txt content

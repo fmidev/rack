@@ -104,13 +104,13 @@ src/rack --version
 - C++ end-to-end: no unit tests for the `rack` executable itself. End-to-end checks need radar data, which is not stored in
   the repo but can mostly be fetched from public sources:
   - Doc-example tests run the examples in the `*.dox` pages, in working directories under
-    [tests/env](tests/env), and compare outputs with `reference/` files (see
-    [tests/TESTS.md](tests/TESTS.md)):
-    `cd tests && PYTHONPATH=python python3 -m rack.doxymoron --on-mismatch quit ../src/main/<file>.dox`.
-    Without `--on-mismatch`, a mismatch stops and prompts. The input links under `tests/env`
+    [tests/cli-tests/env](tests/cli-tests/env), and compare outputs with `reference/` files (see
+    [tests/cli-tests/README.md](tests/cli-tests/README.md)):
+    `cd tests/cli-tests && PYTHONPATH=$PWD/../../python python3 -m rack.doxymoron --on-mismatch quit ../../src/main/<file>.dox`.
+    Without `--on-mismatch`, a mismatch stops and prompts. The input links under `tests/cli-tests/env`
     point to a local cache. Fill it from FMI's public S3 bucket with
     [scripts/rack-get-data-fmi.sh](scripts/rack-get-data-fmi.sh) (see
-    [tests/data/Data.md](tests/data/Data.md)).
+    [tests/data/README.md](tests/data/README.md)).
     [scripts/rack-get-data-opera.sh](scripts/rack-get-data-opera.sh) fetches OPERA data, but
     that archive keeps only the last 24 hours. The 2014 data used by `composite-nordic` has no
     fetch script.
