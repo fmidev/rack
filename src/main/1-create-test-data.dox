@@ -1,0 +1,92 @@
+/**
+\page create_test_data_page Creating test data
+
+
+\tableofcontents
+
+Artificial radar data is handy for trying out commands and for testing: it needs no downloads, and its structure is known in advance.
+This page shows two ways of creating such data with \b Rack.
+The files are written under \c cache/ , so that other tests can use them.
+
+\section testdatavolume Virtual volume with a vertical profile
+
+Command \c --createTestVolume creates a polar volume.
+Here, the values are computed with a functor, given with \c --functor.
+The functor \c FuzzyBell=3000,1000,60,-32 defines a bell-shaped profile, peaking at the altitude of 3000 metres.
+The argument \c 0.5:2:5 defines the elevation angles.
+
+\~conf{.sh}
+{
+  "shell": true,
+  "workdir": "env/artificial",
+  "prepend_cmds": ["mkdir --parents cache/data-synth-virtual"],
+  "tests": {
+     "cache/data-synth-virtual/virtual-low.h5": true
+  }
+}
+\~
+
+\code{.sh}
+rack --encoding C --functor 'FuzzyBell=3000,1000,60,-32' --createTestVolume '0.5:2:5' -o cache/data-synth-virtual/virtual-low.h5
+\endcode
+
+The result can be illustrated with the Python module \c rack.vpr , which computes the vertical profile
+and combines it with a radar image, here a pseudo CAPPI at 500 m (see \ref products-verticalpage ):
+
+\~conf{.sh}
+{
+  "tests": {
+     "out/virtual-low-vpr.svg": true,
+     "out/virtual-low-vpr.svg.png": true
+  }
+}
+\~
+
+\code{.sh}
+python3 -m rack.vpr $PWD/cache/data-synth-virtual/virtual-low.h5 \
+    --QUANTITY DBZH --PRF SINGLE \
+    --OUTDIR $PWD/out --OUTFILE virtual-low-vpr.svg \
+    --PRODUCT pCappi,500 --SIZE 500,800
+\endcode
+
+\image html  virtual-low-vpr.svg.png "Pseudo CAPPI (left) and vertical profile (right) of the virtual volume."
+\image latex virtual-low-vpr.svg.png "Pseudo CAPPI (left) and vertical profile (right) of the virtual volume." width=0.8\textwidth
+
+
+\section testdatageometric Geometric patterns
+
+Script \c scripts/rack-create-test-volume.sh creates a polar data set containing a chequerboard pattern.
+It draws the pattern with ImageMagick (\c convert ) and converts it to an ODIM file with \b Rack.
+The script is configured with environment variables; here \c VALUES sets the two grey levels, which would otherwise be random.
+
+\~conf{.sh}
+{
+  "prepend_cmds": ["mkdir --parents cache/data-synth-geom-basic"],
+  "tests": {
+     "cache/data-synth-geom-basic/volume.h5": true
+  }
+}
+\~
+
+\code{.sh}
+VALUES=64,192 OUTDIR=cache/data-synth-geom-basic OUTFILE=volume.h5 scripts/rack-create-test-volume.sh
+\endcode
+
+The data, in polar coordinates, can be viewed as an image:
+
+\~conf{.sh}
+{
+  "tests": {
+     "out/synth-geom-volume.png": true
+  }
+}
+\~
+
+\code{.sh}
+rack cache/data-synth-geom-basic/volume.h5 --encoding C -o out/synth-geom-volume.png
+\endcode
+
+\image html  synth-geom-volume.png "Chequerboard data: azimuth on the vertical axis, range on the horizontal axis."
+\image latex synth-geom-volume.png "Chequerboard data: azimuth on the vertical axis, range on the horizontal axis." width=0.6\textwidth
+
+*/

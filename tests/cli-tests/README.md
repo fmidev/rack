@@ -48,6 +48,18 @@ keeps track of the following types:
 | Run code, hidden       | \~exec{.ext} ... \~        | Doxymoron extension         |
 | Link code example      | \linkfile{file.txt}        | Doxymoron extension         |
 
+Preparation commands that should not appear in the document, like creating an output directory,
+can be listed in the shell configuration as `prepend_cmds`. They are run before the next code block,
+in the same working directory:
+
+```
+\~conf{.sh}
+{
+  "prepend_cmds": ["mkdir --parents cache/data-synth-virtual"]
+}
+\~
+```
+
 **Default testing scheme**
 
 Each test is run in a dedicated working directory, which is a subdirectory under `rack/tests/env/`.
@@ -235,6 +247,17 @@ Example:
 
 ```
 python3 -m rack.doxymoron ../src/main/compositing.dox --scan-start 91 --scan-end 104
+```
+
+#### Order of files
+
+`make tests` runs `rack.doxymoron` once for each file, and stops at the first failing one.
+Pages that others depend on, like test data creation, are named `src/main/<digit>-<name>.dox`
+(for example `1-create-test-data.dox`). They are always run first, in digit order, also when
+`DOX_SOURCES` selects only some of the other files:
+
+```
+make tests DOX_SOURCES='$(wildcard src/main/products*.dox)' DOXYMORON_OPTS='--on-mismatch quit'
 ```
 
 Example:

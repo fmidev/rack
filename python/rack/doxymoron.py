@@ -133,6 +133,10 @@ class CliConf(BaseConf):
     # see _args_to_str().
     prepend_args: List[str] = field(default_factory=list)
     append_args: List[str] = field(default_factory=list)
+    # Complete command lines run before the next \code/\~exec{.sh} block, in the same
+    # workdir - for preparations like "mkdir" that should not appear in the document.
+    # (Shell counterpart of PyConf.prepend_code.) Not written to linkFile.
+    prepend_cmds: List[str] = field(default_factory=list)
     #replacements: List[ReplaceRule] = field(default_factory=list)
     validations: List[ValidationRule] = field(default_factory=list)
     shell: bool = False
@@ -150,6 +154,7 @@ class CliConf(BaseConf):
     def reset(self):
         self.prepend_args = []
         self.append_args = []
+        self.prepend_cmds = []
         self.stdoutToFile = None
         self.stderrToFile = None
         self.shell = False
@@ -646,6 +651,10 @@ def run_shell_lines(lines: list, cliconf: CliConf) -> None:
         Path(cliconf.stdoutToFile).write_text("", encoding="utf-8")
     if cliconf.stderrToFile:
         Path(cliconf.stderrToFile).write_text("", encoding="utf-8")
+
+    # Hidden preparation commands: run first, output not captured (stdoutToFile/stderrToFile)
+    for line in cliconf.prepend_cmds:
+        rack.process.run(line, logger=logger, shell=True, cwd=cliconf.workdir)
 
     for line in script:
         logger.debug(f"{Emoji.RUN.value} Executing line: {line}")

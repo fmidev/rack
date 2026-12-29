@@ -10,9 +10,20 @@ help:
 # DOX_SOURCES := $(wildcard src/*.cpp)
 DOX_SOURCES := src/main/compositing.dox
 
+# Setup pages (test data etc.) are named src/main/<digit>-<name>.dox. They are always run
+# first, in digit order, even if DOX_SOURCES does not match them.
+DOX_SETUP := $(sort $(wildcard src/main/[0-9]-*.dox))
+
+# Options for rack.doxymoron, e.g. make tests DOXYMORON_OPTS='--on-mismatch quit'
+DOXYMORON_OPTS =
+
 # Run all the tests in the Rack documentation
+# (rack.doxymoron takes one file at a time; stop at the first failing one)
 tests:
-	python3 -m rack.doxymoron ${DOX_SOURCES}
+	@ set -e; for f in $(DOX_SETUP) $(filter-out $(DOX_SETUP),$(sort ${DOX_SOURCES})); do \
+	echo "== $$f"; \
+	python3 -m rack.doxymoron ${DOXYMORON_OPTS} $$f; \
+	done
 
 
 # Run SVG tests (deprecating)
