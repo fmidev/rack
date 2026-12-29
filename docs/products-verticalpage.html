@@ -99,52 +99,47 @@ Intersections</h1>
 <h2><a class="anchor" id="verticalProfile"></a>
 Vertical profile</h2>
 <p>Vertical distribution of reflectivity can be computed with <code>--pVerticalProfile</code> . It takes several arguments:</p>
-<p><table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Parameter   </th><th class="markdownTableHeadNone">Default   </th><th class="markdownTableHeadNone">Unit    </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>range</code>   </td><td class="markdownTableBodyNone">10,100   </td><td class="markdownTableBodyNone">m    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>height</code>   </td><td class="markdownTableBodyNone">0,10000   </td><td class="markdownTableBodyNone">m    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>levels</code>   </td><td class="markdownTableBodyNone">100   </td><td class="markdownTableBodyNone">int64    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>azm</code>   </td><td class="markdownTableBodyNone">0,0   </td><td class="markdownTableBodyNone">deg    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>azSlots</code>   </td><td class="markdownTableBodyNone">1   </td><td class="markdownTableBodyNone">int64   </td></tr>
-</table>
-</p>
 <p>The default selector for this operator defines <code>quantity=^DBZH$</code> but more quantities can be included with <code>--select</code> . The resulting product consists of one-dimensional arrays for height (<code>HGHT</code> ) and each input quantity stored in data groups, <code>/dataset1/data<code>N</code> </code>. In addition to the native output format (HDF5), the resulting product can be exported as an image (png) or text (mat format). The latter works only if <code>azSlots=1</code> , for example:</p>
-<div class="fragment"><div class="line">rack data/202609261800_radar.polar.fikor.h5 \</div>
+<div class="fragment"><div class="line"># data/202609261800_radar.polar.fikor.h5 \</div>
+<div class="line">rack volume-overhanging.h5 \</div>
 <div class="line">    --select quantity=DBZH,prf=SINGLE \</div>
 <div class="line">    --pVerticalProfile range=15000:210000,height=0:11000,levels=110,azm=130:170 \</div>
 <div class="line">    -o out/profile.mat</div>
 </div><!-- fragment --><p>The text file consists of a header line and the quantities in column layout. Height (<code>HGHT</code> ) is always the first quantity:</p>
-<div class="fragment"><div class="line"># HGHT  DBZH    COUNT   </div>
-<div class="line">0   -327.68 -1  </div>
-<div class="line">110 -327.68 -1  </div>
-<div class="line">220 15.62   964 </div>
-<div class="line">330 14.28   7046    </div>
-<div class="line">440 16.76   9212    </div>
-<div class="line">...</div>
-<div class="line">10670   -327.68 -1  </div>
-<div class="line">10780   -327.68 -1  </div>
-<div class="line">10890   -327.68 -1  </div>
-</div><!-- fragment --><p>The text format suits well to further illustrations with appropriate software. The Python module <code>rack.vpr</code> generates the profile, calls <b>gnuplot</b> for the curve and combines it with a radar image, in which the azimuthal sector of the profile is marked. The following command computes the profile in the sector 130°–170°, the radar image being a Pseudo CAPPI at 500 m, and aligns the plot on the right side of the radar image:</p>
-<div class="fragment"><div class="line">python3 -m rack.vpr data/202609261800_radar.polar.fikor.h5 \</div>
+<div class="fragment"></div><!-- fragment --><p>The text format suits well to further illustrations with appropriate software. The Python module <code>rack.vpr</code> generates the profile, calls <b>gnuplot</b> for the curve and combines it with a radar image, in which the azimuthal sector of the profile is marked. The following command computes the profile in the sector 130°–170°, the radar image being a Pseudo CAPPI at 500 m, and aligns the plot on the right side of the radar image:</p>
+<div class="fragment"><div class="line">python3 -m rack.vpr volume-overhanging.h5 \</div>
 <div class="line">    --svgAlign RIGHT \</div>
 <div class="line">    --QUANTITY=DBZH --PRF=SINGLE \</div>
 <div class="line">    --AZM 130,170 --RANGE=15000,210000 \</div>
 <div class="line">    --PRODUCT pCappi,500 \</div>
-<div class="line">    --OUTDIR $PWD/out --OUTFILE my-vpr.svg \</div>
+<div class="line">    --OUTDIR $PWD/out --OUTFILE cappi-vpr.svg \</div>
 <div class="line">    --exec</div>
 </div><!-- fragment --><div class="image">
-<img src="my-vpr.svg.png" alt=""/>
+<img src="cappi-vpr.svg.png" alt=""/>
 <div class="caption">
 Vertical profile of reflectivity (right) in the sector marked in the radar image (left).</div></div>
  <dl class="section note"><dt>Note</dt><dd>The output directory and input files are given as absolute paths (or relative to <code>--OUTDIR</code> ) because the tool runs <b>Rack</b> in the output directory.</dd></dl>
-<p>Several quantities can be plotted in the same graph, with a desired axis range and image size. Here, reflectivity (<code>DBZH</code> ) and total reflectivity (<code>TH</code> ) are shown with the correlation coefficient (<code>RHOHV</code> ) as the background product. With <code>--PRF=ANY</code> both single and dual PRF sweeps are accepted.</p>
-<div class="fragment"><div class="line">python3 -m rack.vpr data/202609261800_radar.polar.fikor.h5 \</div>
+<p>The radar image is optional. Without <code>--PRODUCT</code> , only the profile is drawn, directly by <b>gnuplot</b> , to the file given with <code>--OUTFILE</code> ( <code></code>.png or <code></code>.svg ):</p>
+<div class="fragment"><div class="line">python3 -m rack.vpr volume-overhanging.h5 \</div>
+<div class="line">    --QUANTITY=DBZH --PRF=SINGLE --RANGE=15000,210000 \</div>
+<div class="line">    --SIZE 350,500 \</div>
+<div class="line">    --OUTDIR $PWD/out --OUTFILE vpr-only.png</div>
+</div><!-- fragment --><div class="image">
+<img src="vpr-only.png" alt=""/>
+<div class="caption">
+Vertical profile without a radar image.</div></div>
+ <p>With <code>--PRODUCT</code> <code>sweep</code> , the radar image shows measured data instead of a computed product: the lowest sweep matching the selection options ( <code>--QUANTITY</code> , <code>--PRF</code> , <code>--ELANGLE</code> ).</p>
+<div class="fragment"><div class="line">python3 -m rack.vpr volume-overhanging.h5 \</div>
+<div class="line">    --svgAlign RIGHT \</div>
+<div class="line">    --QUANTITY=DBZH --PRF=SINGLE --RANGE=15000,210000 \</div>
+<div class="line">    --PRODUCT sweep --SIZE 350,500 \</div>
+<div class="line">    --OUTDIR $PWD/out --OUTFILE sweep-vpr.svg</div>
+</div><!-- fragment --><div class="image">
+<img src="sweep-vpr.svg.png" alt=""/>
+<div class="caption">
+Vertical profile (right) and the lowest sweep (left).</div></div>
+ <p>Several quantities can be plotted in the same graph, with a desired axis range and image size. Here, reflectivity (<code>DBZH</code> ) and total reflectivity (<code>TH</code> ) are shown with the correlation coefficient (<code>RHOHV</code> ) as the background product. With <code>--PRF=ANY</code> both single and dual PRF sweeps are accepted.</p>
+<div class="fragment"><div class="line">python3 -m rack.vpr volume-overhanging.h5 \</div>
 <div class="line">    --svgAlign RIGHT \</div>
 <div class="line">    --XRANGE=-5:15 --SIZE 600,800 \</div>
 <div class="line">    --QUANTITY=DBZH:TH --PRF=ANY \</div>
@@ -161,31 +156,19 @@ Vertical profiles of DBZH and TH, with RHOHV in the radar image.</div></div>
 </div><!-- fragment --><h2><a class="anchor" id="pseudoRhi"></a>
 Pseudo RHI</h2>
 <p>While a true Range-height indicator (RHI) is obtained by tilting the radar antenna vertically, one may construct <em>Pseudo</em> RHI's by computing an intersection in a standard measurement volume consisting of azimuthal sweeps.</p>
-<p><table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Parameter   </th><th class="markdownTableHeadNone">Default   </th><th class="markdownTableHeadNone">Unit    </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>az_angle</code>   </td><td class="markdownTableBodyNone">0   </td><td class="markdownTableBodyNone">deg    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>range</code>   </td><td class="markdownTableBodyNone">0,0   </td><td class="markdownTableBodyNone">m    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>height</code>   </td><td class="markdownTableBodyNone">0,12000   </td><td class="markdownTableBodyNone">m    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>size</code>   </td><td class="markdownTableBodyNone">800,600   </td><td class="markdownTableBodyNone">pix    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>beamWidth</code>   </td><td class="markdownTableBodyNone">0.25   </td><td class="markdownTableBodyNone">deg    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>beamThreshold</code>   </td><td class="markdownTableBodyNone">0.01   </td><td class="markdownTableBodyNone">0..1   </td></tr>
-</table>
-</p>
 <p>Negative range values refer to the opposite direction (<code>az_angle+180°</code> ), so that the plane through the radar can be shown on both sides of the radar site. Such a product is obtained and coloured as follows:</p>
-<div class="fragment"><div class="line">rack data/202609261800_radar.polar.fikor.h5 \</div>
+<div class="fragment"><div class="line"># data/202609261800_radar.polar.fikor.h5</div>
+<div class="line">rack volume-overhanging.h5 \</div>
 <div class="line">    --select quantity=DBZH,prf=SINGLE \</div>
 <div class="line">    --pPseudoRhi az_angle=150,range=-150000:250000,height=0:12000,beamWidth=1 \</div>
 <div class="line">    --paletteDefault \</div>
 <div class="line">    -o out/pseudo-rhi-direct.png</div>
 </div><!-- fragment --><p>In the above, <code>beamWidth</code> is the virtual width of the radar beam, which determines how far from the beam centre the data is applied.</p>
-<p><b>Experimental</b>. Using Rack Python API, the respective command line can be generated with:</p>
+<div class="image">
+<img src="pseudo-rhi-direct.png" alt=""/>
+<div class="caption">
+Simple raster image output of computed Pseudo-RHI.</div></div>
+ <p><b>Experimental</b>. Using Rack Python API, the respective command line can be generated with:</p>
 <div class="fragment"><div class="line">fmt = rack.cmdline.RackFormatter(params_format=<span class="stringliteral">&quot;&#39;{params}&#39;&quot;</span>)</div>
 <div class="line">rackProg = rack.prog.CommandSequence(programName=<span class="stringliteral">&#39;rack&#39;</span>, quote=<span class="stringliteral">&quot;&#39;&quot;</span>)</div>
 <div class="line">Rack = rack.core.Rack(rackProg)</div>
@@ -194,15 +177,15 @@ Pseudo RHI</h2>
 <div class="line">Rack.outputFile(<span class="stringliteral">&#39;pseudo-rhi.h5&#39;</span>)</div>
 <div class="line">print(rackProg.to_list(fmt))</div>
 </div><!-- fragment --><p>The Python module <code>rack.pseudorhi</code> generates the product, draws the grid and axes with <b>gnuplot</b>, and combines the result with a radar image, where the azimuth of the intersection is marked with a line:</p>
-<div class="fragment"><div class="line">python3 -m rack.pseudorhi data/202609261800_radar.polar.fikor.h5 \</div>
+<div class="fragment"><div class="line">python3 -m rack.pseudorhi volume-overhanging.h5 \</div>
 <div class="line">    --svgAlign LEFT \</div>
 <div class="line">    --QUANTITY=DBZH --PRF=SINGLE \</div>
 <div class="line">    --AZ_ANGLE 150 --RANGE=-150000,250000 --BEAM_WIDTH 1 \</div>
 <div class="line">    --PRODUCT pCappi,500 \</div>
-<div class="line">    --OUTDIR $PWD/out --OUTFILE my-pseudo-rhi.svg \</div>
+<div class="line">    --OUTDIR $PWD/out --OUTFILE cappi-pseudo-rhi.svg \</div>
 <div class="line">    --exec</div>
 </div><!-- fragment --><div class="image">
-<img src="my-pseudo-rhi.svg.png" alt=""/>
+<img src="cappi-pseudo-rhi.svg.png" alt=""/>
 <div class="caption">
 A graphical interface using Rack for Pseudo-RHI computation: radar image (left) and the intersection (right).</div></div>
   </div></div><!-- contents -->

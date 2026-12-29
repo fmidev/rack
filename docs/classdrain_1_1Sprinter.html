@@ -162,6 +162,9 @@ template&lt;&gt; </td></tr>
 template&lt;&gt; </td></tr>
 <tr class="memitem:a3e76771f05dc9e698e90729e7749e0f5"><td class="memTemplItemLeft" align="right" valign="top">std::ostream &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><b>toStream</b> (std::ostream &amp;ostr, const JSONtree &amp;tree, const <a class="el" href="structdrain_1_1SprinterLayout.html">drain::SprinterLayout</a> &amp;layout)</td></tr>
 <tr class="separator:a3e76771f05dc9e698e90729e7749e0f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a18460ca42af457e32bfaa52aa01c0824" id="r_a18460ca42af457e32bfaa52aa01c0824"><td class="memItemLeft" align="right" valign="top">template&lt;&gt; </td></tr>
+<tr class="memitem:a18460ca42af457e32bfaa52aa01c0824"><td class="memTemplItemLeft" align="right" valign="top">std::ostream &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdrain_1_1Sprinter.html#a18460ca42af457e32bfaa52aa01c0824">toStream</a> (std::ostream &amp;ostr, const <a class="el" href="classdrain_1_1ReferenceMap.html">ReferenceMap</a> &amp;rmap, const <a class="el" href="structdrain_1_1SprinterLayout.html">SprinterLayout</a> &amp;layout)</td></tr>
+<tr class="separator:a18460ca42af457e32bfaa52aa01c0824"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac1579ec470fb71110d589bc0ace785be" id="r_ac1579ec470fb71110d589bc0ace785be"><td class="memItemLeft" align="right" valign="top"><a id="ac1579ec470fb71110d589bc0ace785be" name="ac1579ec470fb71110d589bc0ace785be"></a>
 template&lt;&gt; </td></tr>
 <tr class="memitem:ac1579ec470fb71110d589bc0ace785be"><td class="memTemplItemLeft" align="right" valign="top">std::ostream &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><b>toStream</b> (std::ostream &amp;ostr, const <a class="el" href="classdrain_1_1VariableMap.html">VariableMap</a> &amp;vmap, const <a class="el" href="structdrain_1_1SprinterLayout.html">SprinterLayout</a> &amp;layout)</td></tr>
@@ -388,6 +391,51 @@ template&lt;class M , class K &gt; </div>
 
 </div>
 </div>
+<a id="a18460ca42af457e32bfaa52aa01c0824" name="a18460ca42af457e32bfaa52aa01c0824"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18460ca42af457e32bfaa52aa01c0824">&#9670;&#160;</a></span>toStream()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ostream &amp; toStream </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&#160;</td>
+          <td class="paramname"><em>ostr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classdrain_1_1ReferenceMap.html">ReferenceMap</a> &amp;&#160;</td>
+          <td class="paramname"><em>rmap</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structdrain_1_1SprinterLayout.html">SprinterLayout</a> &amp;&#160;</td>
+          <td class="paramname"><em>layout</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>ADDED: Honours the layout requested, like drain::sprinter(rmap, Sprinter::jsonLayout). Earlier the generic version was used, which called the operator above, hence ignored the layout (JavaScript layout: keys not quoted, not valid <a class="el" href="classdrain_1_1JSON.html" title="Utility for extracting JSON-compatible strings, numbers or arrays of numbers in text data.">JSON</a>). The operator&lt;&lt; itself still uses jsLayout, ie. object literals of JavaScript, intentionally. </p>
+
+</div>
+</div>
 <h2 class="groupheader">Member Data Documentation</h2>
 <a id="acf838be5191762196b047276f48d176a" name="acf838be5191762196b047276f48d176a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acf838be5191762196b047276f48d176a">&#9670;&#160;</a></span>cppLayout</h2>
@@ -531,6 +579,7 @@ strings with single quotes: '...'</h1>
 <li>src/drain/<a class="el" href="Reference_8h_source.html">Reference.h</a></li>
 <li>src/drain/<b>Sprinter.cpp</b></li>
 <li>src/drain/util/<a class="el" href="JSON_8h_source.html">JSON.h</a></li>
+<li>src/drain/util/<a class="el" href="ReferenceMap_8h_source.html">ReferenceMap.h</a></li>
 <li>src/drain/util/<a class="el" href="VariableMap_8h_source.html">VariableMap.h</a></li>
 <li>src/drain/<a class="el" href="Variable_8h_source.html">Variable.h</a></li>
 </ul>

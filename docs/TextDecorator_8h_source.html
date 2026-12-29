@@ -348,48 +348,64 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    <span class="keyword">static</span></div>
 <div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdrain_1_1TextDecoratorVt100.html#a518b8a66e5cfe510355da74b095f405a">appendCodes</a>(<span class="keyword">const</span> <a class="code hl_class" href="classdrain_1_1EnumFlagger.html">EnumFlagger&lt;F&gt;</a> &amp; styleFlags, std::list&lt;int&gt; &amp; codes);</div>
 <div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span> </div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span> </div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span><span class="keyword">protected</span>:</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span> </div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    <span class="keyword">virtual</span></div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>    std::ostream &amp; <a class="code hl_function" href="classdrain_1_1TextDecoratorVt100.html#a28ef12a0f3c626c89734065a87c21840">_begin</a>(std::ostream &amp; ostr) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span> </div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    <span class="keyword">virtual</span></div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    std::ostream &amp; _end(std::ostream &amp; ostr) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span> </div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> E&gt;</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    <span class="keyword">static</span></div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classdrain_1_1TextDecoratorVt100.html#a518b8a66e5cfe510355da74b095f405a">appendCodes</a>(<span class="keyword">const</span> <a class="code hl_class" href="classdrain_1_1EnumFlagger.html">EnumFlagger</a>&lt;<a class="code hl_class" href="classdrain_1_1SingleFlagger.html">SingleFlagger&lt;E&gt;</a> &gt; &amp; flagger, std::list&lt;int&gt; &amp; codes);</div>
 <div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span> </div>
 <div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span> </div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>};</div>
-</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span><span class="keyword">protected</span>:</div>
 <div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span> </div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> F&gt;</div>
-<div class="foldopen" id="foldopen00277" data-start="{" data-end="}">
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno"><a class="line" href="classdrain_1_1TextDecoratorVt100.html#a518b8a66e5cfe510355da74b095f405a">  277</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classdrain_1_1TextDecoratorVt100.html#a518b8a66e5cfe510355da74b095f405a">TextDecoratorVt100::appendCodes</a>(<span class="keyword">const</span> <a class="code hl_class" href="classdrain_1_1EnumFlagger.html">EnumFlagger&lt;F&gt;</a> &amp; styleFlags, std::list&lt;int&gt; &amp; codes){</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>    <span class="keyword">virtual</span></div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>    std::ostream &amp; <a class="code hl_function" href="classdrain_1_1TextDecoratorVt100.html#a28ef12a0f3c626c89734065a87c21840">_begin</a>(std::ostream &amp; ostr) <span class="keyword">const</span>;</div>
 <div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span> </div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    <span class="keywordflow">if</span> (styleFlags){ <span class="comment">// is non-zero</span></div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span> </div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>        std::list&lt;typename EnumFlagger&lt;F&gt;::value_t&gt; l;</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    <span class="keyword">virtual</span></div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    std::ostream &amp; _end(std::ostream &amp; ostr) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span> </div>
 <div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span> </div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>        <a class="code hl_function" href="classdrain_1_1FlagResolver.html#aa1a684d5c634c58aac2f3513fdfe6d70">FlagResolver::valuesToList</a>(styleFlags.value, styleFlags.getDict(), l);</div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span> </div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>        <span class="keywordflow">for</span> (<span class="keyword">typename</span> EnumFlagger&lt;F&gt;::value_t v: l){</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>            codes.push_back(<a class="code hl_function" href="classdrain_1_1TextStyleVT100.html#ab3428db5d75f2a928fd002793b8eaadc">TextStyleVT100::getIntCode</a>(v));</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>        }</div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span> </div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>    }</div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span> </div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>}</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>};</div>
 </div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span> </div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span> </div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> F&gt;</div>
+<div class="foldopen" id="foldopen00286" data-start="{" data-end="}">
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno"><a class="line" href="classdrain_1_1TextDecoratorVt100.html#a518b8a66e5cfe510355da74b095f405a">  286</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classdrain_1_1TextDecoratorVt100.html#a518b8a66e5cfe510355da74b095f405a">TextDecoratorVt100::appendCodes</a>(<span class="keyword">const</span> <a class="code hl_class" href="classdrain_1_1EnumFlagger.html">EnumFlagger&lt;F&gt;</a> &amp; styleFlags, std::list&lt;int&gt; &amp; codes){</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span> </div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>    <span class="keywordflow">if</span> (styleFlags){ <span class="comment">// is non-zero</span></div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span> </div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>        std::list&lt;typename EnumFlagger&lt;F&gt;::value_t&gt; l;</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span> </div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>        <a class="code hl_function" href="classdrain_1_1FlagResolver.html#aa1a684d5c634c58aac2f3513fdfe6d70">FlagResolver::valuesToList</a>(styleFlags.value, styleFlags.getDict(), l);</div>
 <div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span> </div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>} <span class="comment">// ::drain</span></div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span> </div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>        <span class="keywordflow">for</span> (<span class="keyword">typename</span> EnumFlagger&lt;F&gt;::value_t v: l){</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>            codes.push_back(<a class="code hl_function" href="classdrain_1_1TextStyleVT100.html#ab3428db5d75f2a928fd002793b8eaadc">TextStyleVT100::getIntCode</a>(v));</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>        }</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span> </div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    }</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span> </div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>}</div>
+</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span> </div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span> </div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> E&gt;</div>
+<div class="foldopen" id="foldopen00304" data-start="{" data-end="}">
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno"><a class="line" href="classdrain_1_1TextDecoratorVt100.html#a35cf94ccb9592916f45cc788af5de335">  304</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classdrain_1_1TextDecoratorVt100.html#a518b8a66e5cfe510355da74b095f405a">TextDecoratorVt100::appendCodes</a>(<span class="keyword">const</span> <a class="code hl_class" href="classdrain_1_1EnumFlagger.html">EnumFlagger</a>&lt;<a class="code hl_class" href="classdrain_1_1SingleFlagger.html">SingleFlagger&lt;E&gt;</a> &gt; &amp; flagger, std::list&lt;int&gt; &amp; codes){</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>    <span class="keywordflow">if</span> (flagger.value != 0){ <span class="comment">// DEFAULT_COLOR, NO_LINE: nothing to output</span></div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>        codes.push_back(<a class="code hl_function" href="classdrain_1_1TextStyleVT100.html#ab3428db5d75f2a928fd002793b8eaadc">TextStyleVT100::getIntCode</a>(<span class="keyword">static_cast&lt;</span>E<span class="keyword">&gt;</span>(flagger.value)));</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    }</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>}</div>
+</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span> </div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span> </div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>} <span class="comment">// ::drain</span></div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span> </div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aclassdrain_1_1EnumFlagger_html"><div class="ttname"><a href="classdrain_1_1EnumFlagger.html">drain::EnumFlagger</a></div><div class="ttdoc">Flagger accepting values of enum type E.</div><div class="ttdef"><b>Definition</b> EnumFlagger.h:56</div></div>
 <div class="ttc" id="aclassdrain_1_1FlagResolver_html_aa1a684d5c634c58aac2f3513fdfe6d70"><div class="ttname"><a href="classdrain_1_1FlagResolver.html#aa1a684d5c634c58aac2f3513fdfe6d70">drain::FlagResolver::valuesToList</a></div><div class="ttdeci">static void valuesToList(ivalue_t value, const drain::Dictionary&lt; key_t, T &gt; &amp;dict, std::list&lt; V &gt; &amp;container)</div><div class="ttdoc">Given a bit vector (integer value), extracts separate flag values to a list.</div><div class="ttdef"><b>Definition</b> FlagBase.h:333</div></div>
 <div class="ttc" id="aclassdrain_1_1MultiFlagger_html_a42c654db8ffc7ec310e959bc7d4e8a62"><div class="ttname"><a href="classdrain_1_1MultiFlagger.html#a42c654db8ffc7ec310e959bc7d4e8a62">drain::MultiFlagger::add</a></div><div class="ttdeci">void add(const V &amp;arg, const VV &amp;... args)</div><div class="ttdoc">Add bit values.</div><div class="ttdef"><b>Definition</b> Flags.h:377</div></div>
+<div class="ttc" id="aclassdrain_1_1SingleFlagger_html"><div class="ttname"><a href="classdrain_1_1SingleFlagger.html">drain::SingleFlagger</a></div><div class="ttdef"><b>Definition</b> Flags.h:62</div></div>
 <div class="ttc" id="aclassdrain_1_1TextDecoratorVt100_html"><div class="ttname"><a href="classdrain_1_1TextDecoratorVt100.html">drain::TextDecoratorVt100</a></div><div class="ttdef"><b>Definition</b> TextDecorator.h:246</div></div>
 <div class="ttc" id="aclassdrain_1_1TextDecoratorVt100_html_a28ef12a0f3c626c89734065a87c21840"><div class="ttname"><a href="classdrain_1_1TextDecoratorVt100.html#a28ef12a0f3c626c89734065a87c21840">drain::TextDecoratorVt100::_begin</a></div><div class="ttdeci">virtual std::ostream &amp; _begin(std::ostream &amp;ostr) const</div><div class="ttdoc">Export style to VT100 numeric codes.</div><div class="ttdef"><b>Definition</b> TextDecorator.cpp:161</div></div>
-<div class="ttc" id="aclassdrain_1_1TextDecoratorVt100_html_a518b8a66e5cfe510355da74b095f405a"><div class="ttname"><a href="classdrain_1_1TextDecoratorVt100.html#a518b8a66e5cfe510355da74b095f405a">drain::TextDecoratorVt100::appendCodes</a></div><div class="ttdeci">static void appendCodes(const EnumFlagger&lt; F &gt; &amp;styleFlags, std::list&lt; int &gt; &amp;codes)</div><div class="ttdoc">Internal utility: convert given abstract style to numeric VT100 codes.</div><div class="ttdef"><b>Definition</b> TextDecorator.h:277</div></div>
+<div class="ttc" id="aclassdrain_1_1TextDecoratorVt100_html_a518b8a66e5cfe510355da74b095f405a"><div class="ttname"><a href="classdrain_1_1TextDecoratorVt100.html#a518b8a66e5cfe510355da74b095f405a">drain::TextDecoratorVt100::appendCodes</a></div><div class="ttdeci">static void appendCodes(const EnumFlagger&lt; F &gt; &amp;styleFlags, std::list&lt; int &gt; &amp;codes)</div><div class="ttdoc">Internal utility: convert given abstract style to numeric VT100 codes.</div><div class="ttdef"><b>Definition</b> TextDecorator.h:286</div></div>
 <div class="ttc" id="aclassdrain_1_1TextDecorator_html"><div class="ttname"><a href="classdrain_1_1TextDecorator.html">drain::TextDecorator</a></div><div class="ttdoc">Utility for ...</div><div class="ttdef"><b>Definition</b> TextDecorator.h:53</div></div>
 <div class="ttc" id="aclassdrain_1_1TextDecorator_html_a05e9321f96477f991b638be57072b357"><div class="ttname"><a href="classdrain_1_1TextDecorator.html#a05e9321f96477f991b638be57072b357">drain::TextDecorator::add</a></div><div class="ttdeci">void add(TextStyle::Line l)</div><div class="ttdoc">Change the current line setting.</div><div class="ttdef"><b>Definition</b> TextDecorator.h:188</div></div>
 <div class="ttc" id="aclassdrain_1_1TextDecorator_html_a3ff973f8496e972d10974d945f79a435"><div class="ttname"><a href="classdrain_1_1TextDecorator.html#a3ff973f8496e972d10974d945f79a435">drain::TextDecorator::add</a></div><div class="ttdeci">void add(const std::string &amp;keys, const TT &amp;... args)</div><div class="ttdoc">Sets given keys.</div><div class="ttdef"><b>Definition</b> TextDecorator.h:148</div></div>

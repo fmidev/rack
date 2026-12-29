@@ -92,7 +92,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Input HDF5, PNG or text file.  
+<p>Path prefix string for subsequent input files.  
  <a href="classrack_1_1CmdInputFile.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="fileio-read_8h_source.html">fileio-read.h</a>&gt;</code></p>
@@ -101,7 +101,7 @@ Inheritance diagram for CmdInputFile:</div>
 <div class="dyncontent">
 <div class="center"><img src="classrack_1_1CmdInputFile__inherit__graph.png" border="0" usemap="#aCmdInputFile_inherit__map" alt="Inheritance graph"/></div>
 <map name="aCmdInputFile_inherit__map" id="aCmdInputFile_inherit__map">
-<area shape="rect" title="Input HDF5, PNG or text file." alt="" coords="57,387,165,412"/>
+<area shape="rect" title="Path prefix string for subsequent input files." alt="" coords="57,387,165,412"/>
 <area shape="rect" href="classdrain_1_1SimpleCommand.html" title=" " alt="" coords="26,299,195,339"/>
 <area shape="poly" title=" " alt="" coords="113,352,113,386,108,386,108,352"/>
 <area shape="rect" href="classdrain_1_1BasicCommand.html" title="Simple implementation of Command: adds name , description and parameters ." alt="" coords="49,225,173,251"/>
@@ -119,7 +119,7 @@ Collaboration diagram for CmdInputFile:</div>
 <div class="dyncontent">
 <div class="center"><img src="classrack_1_1CmdInputFile__coll__graph.png" border="0" usemap="#aCmdInputFile_coll__map" alt="Collaboration graph"/></div>
 <map name="aCmdInputFile_coll__map" id="aCmdInputFile_coll__map">
-<area shape="rect" title="Input HDF5, PNG or text file." alt="" coords="2515,264,2623,289"/>
+<area shape="rect" title="Path prefix string for subsequent input files." alt="" coords="2515,264,2623,289"/>
 <area shape="rect" href="classdrain_1_1SimpleCommand.html" title=" " alt="" coords="2296,257,2465,297"/>
 <area shape="poly" title=" " alt="" coords="2479,274,2515,274,2515,279,2479,279"/>
 <area shape="rect" href="classdrain_1_1BasicCommand.html" title="Simple implementation of Command: adds name , description and parameters ." alt="" coords="2123,264,2247,289"/>
@@ -412,8 +412,14 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>lastParameters
 <tr class="separator:aa93503d4d64d09604ec306f58e6f03b5 inherit pro_attribs_classdrain_1_1Contextual"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Input HDF5, PNG or text file. </p>
-<p>In <b>Rack</b>, this command is also the default option, hence plain argument will be treated as files to read.</p>
+<div class="textblock"><p>Path prefix string for subsequent input files. </p>
+<pre class="fragment">\see rack::CmdInput
+\see rack::CmdInputSelect
+</pre><p> class <a class="el" href="classrack_1_1CmdInputPrefix.html" title="Path prefix string for subsequent input files.">CmdInputPrefix</a> : public drain::SimpleCommand&lt;std::string&gt;, protected <a class="el" href="classrack_1_1PrefixChecker.html" title="A debugging facility. Obsolete?">PrefixChecker</a> {</p>
+<p>public: </p><pre class="fragment">inline
+CmdInputPrefix() : drain::SimpleCommand&lt;std::string&gt;(__FUNCTION__, "Path prefix for input files."){
+</pre><p> <a class="el" href="classrack_1_1RackContext.html" title="Resources provided separately for each thread.">RackContext</a> &amp; ctx = <a class="el" href="classdrain_1_1Contextual.html#a8c292aa0c950ac9719b87d256a1d6f9f" title="If context has been set, returns it through a cast to base class Context.">getContext&lt;RackContext&gt;()</a>; // DO NOT LINK, dynamic context! getParameters().link("path", <a class="el" href="namespacerack.html#a30f6515d7c254556c6b64f0ded9424a9" title="Default instance.">getResources()</a>.inputPrefix = ""); };</p>
+<p>inline void <a class="el" href="classrack_1_1CmdInputFile.html#a777533ac38260c4f3ff96e64c87256c8" title="Run the command with current parameter values.">exec() const </a>{ check(value); <a class="el" href="classdrain_1_1Contextual.html#a8c292aa0c950ac9719b87d256a1d6f9f" title="If context has been set, returns it through a cast to base class Context.">getContext&lt;RackContext&gt;()</a>.inputPrefix = value; } }; Input HDF5, PNG or text file. In <b>Rack</b>, this command is also the default option, hence plain argument will be treated as files to read.</p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="classrack_1_1CmdInputPrefix.html" title="Path prefix string for subsequent input files.">rack::CmdInputPrefix</a> </dd>
 <dd>
 <a class="el" href="classrack_1_1CmdInputSelect.html" title="Data selector for subsequent input files.">rack::CmdInputSelect</a> </dd></dl>

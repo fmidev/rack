@@ -1,29 +1,51 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classdrain_1_1CommandSection.html" title=" " alt="" coords="5,301,143,327"/>
-<area shape="rect" id="Node000001" href="$structdrain_1_1DeprecatingSection.html" title=" " alt="" coords="195,5,345,31"/>
-<area shape="poly" id="edge674_Node000000_Node000001" title=" " alt="" coords="76,287,87,235,108,169,141,100,163,68,189,40,206,29,209,33,192,44,167,71,145,103,113,171,92,237,82,288"/>
-<area shape="rect" id="Node000002" href="$structdrain_1_1GeneralSection.html" title=" " alt="" coords="209,55,331,80"/>
-<area shape="poly" id="edge675_Node000000_Node000002" title=" " alt="" coords="79,287,93,244,115,191,146,136,166,111,189,89,208,78,210,82,192,93,170,115,151,139,119,193,98,246,84,289"/>
-<area shape="rect" id="Node000003" href="$structdrain_1_1HiddenSection.html" title=" " alt="" coords="212,104,328,129"/>
-<area shape="poly" id="edge676_Node000000_Node000003" title=" " alt="" coords="83,287,99,254,122,214,152,173,189,139,211,127,213,131,192,143,156,177,127,217,104,256,88,290"/>
-<area shape="rect" id="Node000004" href="$structdrain_1_1TriggerSection.html" title=" " alt="" coords="213,153,327,179"/>
-<area shape="poly" id="edge677_Node000000_Node000004" title=" " alt="" coords="90,288,131,238,159,211,189,188,213,176,215,181,192,192,162,215,135,241,94,292"/>
-<area shape="rect" id="Node000005" href="$structrack_1_1AccumulationSection.html" title=" " alt="" coords="191,203,349,228"/>
-<area shape="poly" id="edge678_Node000000_Node000005" title=" " alt="" coords="101,291,142,264,190,237,219,226,221,231,192,242,144,268,104,296"/>
-<area shape="rect" id="Node000006" href="$structrack_1_1AnDReSection.html" title=" " alt="" coords="213,252,327,277"/>
-<area shape="poly" id="edge679_Node000000_Node000006" title=" " alt="" coords="138,295,218,275,219,280,139,301"/>
-<area shape="rect" id="Node000007" href="$structrack_1_1CartesianSection.html" title=" " alt="" coords="204,301,336,327"/>
-<area shape="poly" id="edge680_Node000000_Node000007" title=" " alt="" coords="157,311,203,311,203,317,157,317"/>
-<area shape="rect" id="Node000008" href="$structrack_1_1GraphicsSection.html" title=" " alt="" coords="207,351,333,376"/>
-<area shape="poly" id="edge681_Node000000_Node000008" title=" " alt="" coords="139,327,219,348,218,353,138,333"/>
-<area shape="rect" id="Node000009" href="$structrack_1_1ImageOpSection.html" title=" " alt="" coords="205,400,335,425"/>
-<area shape="poly" id="edge682_Node000000_Node000009" title=" " alt="" coords="105,333,146,359,192,385,224,397,222,402,190,390,143,364,102,337"/>
-<area shape="rect" id="Node000010" href="$structrack_1_1ImageSection.html" title=" " alt="" coords="215,449,325,475"/>
-<area shape="poly" id="edge683_Node000000_Node000010" title=" " alt="" coords="94,336,135,386,162,412,192,434,218,447,216,452,189,439,159,416,131,389,90,339"/>
-<area shape="rect" id="Node000011" href="$structrack_1_1ProductSection.html" title=" " alt="" coords="211,499,329,524"/>
-<area shape="poly" id="edge684_Node000000_Node000011" title=" " alt="" coords="88,338,127,411,157,450,192,484,215,496,212,501,189,488,153,454,123,414,84,341"/>
-<area shape="rect" id="Node000012" href="$structrack_1_1ScienceSection.html" title=" " alt="" coords="210,548,330,573"/>
-<area shape="poly" id="edge685_Node000000_Node000012" title=" " alt="" coords="84,340,98,382,120,434,151,487,171,512,192,533,213,546,210,550,189,537,167,515,147,490,115,436,93,384,79,341"/>
-<area shape="rect" id="Node000013" href="$structrack_1_1TestSection.html" title=" " alt="" coords="222,597,318,623"/>
-<area shape="poly" id="edge686_Node000000_Node000013" title=" " alt="" coords="82,340,93,391,113,456,146,524,167,555,192,583,207,593,223,599,221,604,204,597,189,587,163,559,141,527,108,458,87,392,77,341"/>
+<area shape="rect" id="Node000000" href="$classdrain_1_1CommandInstaller.html" title="Creates an instance of command class C, deriving command name from the class name and prefixing if de..." alt="" coords="5,348,212,388"/>
+<area shape="rect" id="Node000001" href="$classdrain_1_1CommandModule.html" title=" " alt="" coords="307,5,485,45"/>
+<area shape="poly" id="edge657_Node000000_Node000001" title=" " alt="" coords="114,334,129,274,157,198,176,159,199,121,226,86,258,55,281,41,306,32,307,37,283,46,262,59,230,89,204,124,181,161,162,200,134,275,119,335"/>
+<area shape="rect" id="Node000003" href="$classdrain_1_1CommandModule.html" title=" " alt="" coords="310,69,482,109"/>
+<area shape="poly" id="edge659_Node000000_Node000003" title=" " alt="" coords="118,334,137,286,167,227,207,169,231,142,258,119,283,105,309,96,311,101,285,110,262,124,235,146,211,172,172,230,142,288,123,336"/>
+<area shape="rect" id="Node000005" href="$classdrain_1_1CommandModule.html" title=" " alt="" coords="311,133,481,173"/>
+<area shape="poly" id="edge661_Node000000_Node000005" title=" " alt="" coords="125,335,147,299,178,258,215,217,259,183,283,171,310,162,311,167,285,176,261,188,219,221,182,261,152,302,130,337"/>
+<area shape="rect" id="Node000007" href="$classdrain_1_1CommandModule.html" title=" " alt="" coords="310,197,482,237"/>
+<area shape="poly" id="edge663_Node000000_Node000007" title=" " alt="" coords="137,337,191,290,224,267,259,247,309,229,311,234,261,252,227,271,194,294,141,341"/>
+<area shape="rect" id="Node000009" href="$classdrain_1_1CommandModule.html" title=" " alt="" coords="295,261,497,301"/>
+<area shape="poly" id="edge665_Node000000_Node000009" title=" " alt="" coords="172,341,259,311,303,299,304,304,261,316,174,346"/>
+<area shape="rect" id="Node000011" href="$classdrain_1_1CommandModule.html" title=" " alt="" coords="260,326,532,351"/>
+<area shape="poly" id="edge667_Node000000_Node000011" title=" " alt="" coords="226,353,271,349,272,354,226,359"/>
+<area shape="rect" id="Node000013" href="$classdrain_1_1CommandModule.html" title=" " alt="" coords="312,376,480,416"/>
+<area shape="poly" id="edge669_Node000000_Node000013" title=" " alt="" coords="226,377,312,385,312,391,226,382"/>
+<area shape="rect" id="Node000015" href="$classdrain_1_1CommandModule.html" title=" " alt="" coords="310,440,482,480"/>
+<area shape="poly" id="edge671_Node000000_Node000015" title=" " alt="" coords="169,391,261,425,310,439,309,444,259,431,167,396"/>
+<area shape="rect" id="Node000017" href="$classdrain_1_1CommandModule.html" title=" " alt="" coords="295,504,497,544"/>
+<area shape="poly" id="edge673_Node000000_Node000017" title=" " alt="" coords="140,396,193,445,226,469,261,490,296,503,294,508,259,494,223,473,190,449,136,400"/>
+<area shape="rect" id="Node000019" href="$classdrain_1_1CommandModule.html" title="Combines command installation and sectioning." alt="" coords="295,568,497,608"/>
+<area shape="poly" id="edge675_Node000000_Node000019" title=" " alt="" coords="129,399,151,435,181,478,218,519,261,554,296,570,293,575,259,558,215,523,177,481,147,438,124,402"/>
+<area shape="rect" id="Node000023" href="$classrack_1_1DetectorInstaller.html" title=" " alt="" coords="331,633,461,658"/>
+<area shape="poly" id="edge679_Node000000_Node000023" title=" " alt="" coords="122,400,141,450,170,509,210,569,234,595,261,618,295,634,331,642,330,647,293,639,259,622,230,599,206,572,165,512,136,452,117,402"/>
+<area shape="rect" id="Node000024" href="$classrack_1_1RemoverInstaller.html" title=" " alt="" coords="329,682,463,707"/>
+<area shape="poly" id="edge680_Node000000_Node000024" title=" " alt="" coords="119,401,134,460,162,533,181,571,203,607,230,640,262,668,294,685,329,692,328,697,292,690,258,673,226,644,199,610,176,574,157,536,129,462,114,402"/>
+<area shape="rect" id="Node000002" href="$classrack_1_1AccumulationModule.html" title=" " alt="" coords="580,13,739,38"/>
+<area shape="poly" id="edge658_Node000001_Node000002" title=" " alt="" coords="499,23,580,23,580,28,499,28"/>
+<area shape="rect" id="Node000004" href="$classrack_1_1AnDReModule.html" title=" " alt="" coords="602,77,717,102"/>
+<area shape="poly" id="edge660_Node000003_Node000004" title=" " alt="" coords="496,87,602,87,602,92,496,92"/>
+<area shape="rect" id="Node000006" href="$classrack_1_1CartesianModule.html" title="drain::Commands for conversions to Cartesian coordinate system, including radar image composites." alt="" coords="593,141,725,166"/>
+<area shape="poly" id="edge662_Node000005_Node000006" title=" " alt="" coords="495,151,593,151,593,156,495,156"/>
+<area shape="rect" id="Node000008" href="$classrack_1_1GraphicsModule.html" title=" " alt="" coords="596,205,723,230"/>
+<area shape="poly" id="edge664_Node000007_Node000008" title=" " alt="" coords="496,215,596,215,596,220,496,220"/>
+<area shape="rect" id="Node000010" href="$classrack_1_1HiddenModule.html" title=" " alt="" coords="601,269,717,294"/>
+<area shape="poly" id="edge666_Node000009_Node000010" title=" " alt="" coords="511,279,601,279,601,284,511,284"/>
+<area shape="rect" id="Node000012" href="$classrack_1_1ImageModule.html" title=" " alt="" coords="604,326,715,351"/>
+<area shape="poly" id="edge668_Node000011_Node000012" title=" " alt="" coords="546,336,604,336,604,341,546,341"/>
+<area shape="rect" id="Node000014" href="$classrack_1_1ImageOpModule.html" title=" " alt="" coords="595,383,724,409"/>
+<area shape="poly" id="edge670_Node000013_Node000014" title=" " alt="" coords="494,393,594,393,594,399,494,399"/>
+<area shape="rect" id="Node000016" href="$classrack_1_1ProductModule.html" title=" " alt="" coords="600,447,719,473"/>
+<area shape="poly" id="edge672_Node000015_Node000016" title=" " alt="" coords="496,457,600,457,600,463,496,463"/>
+<area shape="rect" id="Node000018" href="$classrack_1_1TestModule.html" title=" " alt="" coords="611,503,707,529"/>
+<area shape="poly" id="edge674_Node000017_Node000018" title=" " alt="" coords="510,518,611,515,611,520,511,523"/>
+<area shape="rect" id="Node000020" href="$classrack_1_1FileModule.html" title=" " alt="" coords="613,553,706,578"/>
+<area shape="poly" id="edge676_Node000019_Node000020" title=" " alt="" coords="511,575,612,567,613,572,511,581"/>
+<area shape="rect" id="Node000021" href="$classrack_1_1MainModule.html" title=" " alt="" coords="608,602,711,627"/>
+<area shape="poly" id="edge677_Node000019_Node000021" title=" " alt="" coords="511,597,608,607,607,612,510,602"/>
+<area shape="rect" id="Node000022" href="$classrack_1_1ScienceModule.html" title=" " alt="" coords="599,651,719,677"/>
+<area shape="poly" id="edge678_Node000019_Node000022" title=" " alt="" coords="499,609,533,619,581,637,615,649,614,654,579,643,531,624,498,614"/>
 </map>

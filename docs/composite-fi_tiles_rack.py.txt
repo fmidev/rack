@@ -1,0 +1,35 @@
+import rack.prog
+import logging
+import rack.composite
+import rack.doxymoron
+logger = logging.getLogger(__name__)
+ 
+# Initialize command line generator.
+composer = rack.cmdline.Composer(rack.composite)
+
+# Set parameters
+# Keywords are the same as the command line options, see:
+# python3 -m rack.composite --help
+
+composer.set(SCHEME='TILE')
+
+composer.set(OUTFILE='tiles/tile-${NOD}.h5')
+
+# Look for geoconf/geo-FINLAND.{json,cnf}
+composer.set(GEOCONF='FINLAND')
+
+
+#composer.set(INFILE='data/202609261800_radar.polar.fi???.h5')
+composer.set(INFILE='data/202609261800_radar.polar.fik??.h5') 
+composer.set(PPROD='pCappi,500')
+
+
+# Extract command sequence
+prog = composer.get_prog()
+
+# Show generated command line: 
+fmt = rack.cmdline.RackFormatter(params_format="'{params}'") 
+print(prog.to_string(fmt))
+
+# ... or execute directly:
+# rack.process.run(prog, logger=logger)

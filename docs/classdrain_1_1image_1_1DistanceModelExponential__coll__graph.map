@@ -1,5 +1,5 @@
 <map id="DistanceModelExponential" name="DistanceModelExponential">
-<area shape="rect" id="Node000001" title=" " alt="" coords="1317,70,1513,95"/>
+<area shape="rect" id="Node000001" title="Exponentially decreasing intensities." alt="" coords="1317,70,1513,95"/>
 <area shape="rect" id="Node000002" href="$classdrain_1_1image_1_1DistanceModel.html" title="Base class for linear and exponential distances in rectangular pixel images." alt="" coords="1149,70,1268,95"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1282,80,1317,80,1317,85,1282,85"/>
 <area shape="rect" id="Node000003" href="$classdrain_1_1BeanLike.html" title="Something which has a name, a description and possibly some parameters of varying type." alt="" coords="873,7,954,33"/>

@@ -95,9 +95,9 @@ Collaboration diagram for TypeUtils:</div>
 <div class="dyncontent">
 <div class="center"><img src="structdrain_1_1TypeUtils__coll__graph.png" border="0" usemap="#aTypeUtils_coll__map" alt="Collaboration graph"/></div>
 <map name="aTypeUtils_coll__map" id="aTypeUtils_coll__map">
-<area shape="rect" title=" " alt="" coords="5,123,88,148"/>
+<area shape="rect" title=" " alt="" coords="5,137,88,163"/>
 <area shape="rect" href="classdrain_1_1RegExp.html" title=" " alt="" coords="11,5,82,31"/>
-<area shape="poly" title=" " alt="" coords="49,44,49,123,44,123,44,44"/>
+<area shape="poly" title=" " alt="" coords="49,44,49,137,44,137,44,44"/>
 </map>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -127,6 +127,13 @@ static const std::type_info &amp;&#160;</td><td class="memItemRight" valign="bot
 <tr class="memitem:aa1e40fb5218d9d4d401be3a91c8b033f" id="r_aa1e40fb5218d9d4d401be3a91c8b033f"><td class="memItemLeft" align="right" valign="top">static const std::type_info &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdrain_1_1TypeUtils.html#aa1e40fb5218d9d4d401be3a91c8b033f">minimizeIntType</a> (double value, const std::type_info &amp;type=typeid(unsigned char))</td></tr>
 <tr class="memdesc:aa1e40fb5218d9d4d401be3a91c8b033f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a minimal numeric type, that can contain a numeric value.  <br /></td></tr>
 <tr class="separator:aa1e40fb5218d9d4d401be3a91c8b033f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a06fe8a2ecc6ed84b7ec277d6d8116ee9" id="r_a06fe8a2ecc6ed84b7ec277d6d8116ee9"><td class="memItemLeft" align="right" valign="top"><a id="a06fe8a2ecc6ed84b7ec277d6d8116ee9" name="a06fe8a2ecc6ed84b7ec277d6d8116ee9"></a>
+static bool&#160;</td><td class="memItemRight" valign="bottom"><b>isHexadecimal</b> (const std::string &amp;value)</td></tr>
+<tr class="memdesc:a06fe8a2ecc6ed84b7ec277d6d8116ee9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true, if the string is a hexadecimal integer literal. See <a class="el" href="structdrain_1_1TypeUtils.html#a4266f103a1a545898e762f3c78fd95c3" title="Given a string, check if it could be stored as int or double instead of std::string .">guessType()</a>. <br /></td></tr>
+<tr class="separator:a06fe8a2ecc6ed84b7ec277d6d8116ee9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a57062f5ca79987b8fe7977d0dd4d01" id="r_a3a57062f5ca79987b8fe7977d0dd4d01"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdrain_1_1TypeUtils.html#a3a57062f5ca79987b8fe7977d0dd4d01">parseHexadecimal</a> (const std::string &amp;value, long long int &amp;result)</td></tr>
+<tr class="memdesc:a3a57062f5ca79987b8fe7977d0dd4d01"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a hexadecimal literal to a number.  <br /></td></tr>
+<tr class="separator:a3a57062f5ca79987b8fe7977d0dd4d01"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
@@ -139,6 +146,10 @@ static const <a class="el" href="classdrain_1_1RegExp.html">drain::RegExp</a>&#1
 <tr class="memitem:a7aecdcefbe054d9a6b5f8889b9d73eec" id="r_a7aecdcefbe054d9a6b5f8889b9d73eec"><td class="memItemLeft" align="right" valign="top"><a id="a7aecdcefbe054d9a6b5f8889b9d73eec" name="a7aecdcefbe054d9a6b5f8889b9d73eec"></a>
 static const <a class="el" href="classdrain_1_1RegExp.html">drain::RegExp</a>&#160;</td><td class="memItemRight" valign="bottom"><b>numeralRegExp</b></td></tr>
 <tr class="separator:a7aecdcefbe054d9a6b5f8889b9d73eec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a910cefc8abc80dc975e88023272cec33" id="r_a910cefc8abc80dc975e88023272cec33"><td class="memItemLeft" align="right" valign="top"><a id="a910cefc8abc80dc975e88023272cec33" name="a910cefc8abc80dc975e88023272cec33"></a>
+static const <a class="el" href="classdrain_1_1RegExp.html">drain::RegExp</a>&#160;</td><td class="memItemRight" valign="bottom"><b>hexRegExp</b></td></tr>
+<tr class="memdesc:a910cefc8abc80dc975e88023272cec33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hexadecimal integer literal, like "0x1F" or "-0X1f" (surrounding spaces allowed). <br /></td></tr>
+<tr class="separator:a910cefc8abc80dc975e88023272cec33"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Member Function Documentation</h2>
 <a id="a3b15f55b35a4382dd6edb1046bb19818" name="a3b15f55b35a4382dd6edb1046bb19818"></a>
@@ -206,7 +217,16 @@ template&lt;class C &gt; </div>
 </div><div class="memdoc">
 
 <p>Given a string, check if it could be stored as <code>int</code> or <code>double</code> instead of <code>std::string</code> . </p>
-<dl class="section return"><dt>Returns</dt><dd>- std::type_info in priority order: int, double, std::string. </dd></dl>
+<p>Guess the type of a string value.</p>
+<dl class="section return"><dt>Returns</dt><dd>- std::type_info in priority order: int, double, std::string.</dd></dl>
+<ul>
+<li>integer, like "-12" =&gt; int</li>
+<li>decimal number or exponent, like "1.5" or "1e3" =&gt; double</li>
+<li>"true" or "false", in any case =&gt; bool</li>
+<li>hexadecimal integer, like "0x1F" =&gt; int, or long int, if the value exceeds the range of int. REVISED (2026): earlier, hexadecimal strings were handled as text (std::string). Note that <a class="el" href="classdrain_1_1Castable.html">drain::Castable</a> cannot convert them to numbers; see <a class="el" href="structdrain_1_1TypeUtils.html#a3a57062f5ca79987b8fe7977d0dd4d01" title="Converts a hexadecimal literal to a number.">parseHexadecimal()</a>.</li>
+<li>empty or blank string =&gt; std::string, with a warning. REVISED (2026): earlier, "" was reported as int. An empty value is not a number, and would be silently converted to 0.</li>
+<li>anything else =&gt; std::string </li>
+</ul>
 <p>Testing string '-123.456e+789' yields</p>
 <p>0 = -123.456e+789 1 = '-123' 2 = '.456' 3 = 'e+789'</p>
 
@@ -376,6 +396,46 @@ template&lt;typename T  = unsigned char&gt; </div>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a3a57062f5ca79987b8fe7977d0dd4d01" name="a3a57062f5ca79987b8fe7977d0dd4d01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a57062f5ca79987b8fe7977d0dd4d01">&#9670;&#160;</a></span>parseHexadecimal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool parseHexadecimal </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">long long int &amp;&#160;</td>
+          <td class="paramname"><em>result</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Converts a hexadecimal literal to a number. </p>
+<p>NOTE: <a class="el" href="classdrain_1_1Castable.html">drain::Castable</a> (and <a class="el" href="namespacedrain.html#ab7d12e28978bddd9b2fda7142a1c0420" title="Value container supporting dynamic type.">drain::Variable</a>) cannot convert strings like "0x1F" to numbers (the result is 0), because their conversions use plain stream extraction. Hence, hexadecimal strings are converted explicitly with this function, for example in <a class="el" href="classdrain_1_1JSON.html#a675d78744410beded5d80bbef8271369" title="Read a value (JSON syntax). Read stream until a value has been extracted, with type recognition.">JSON::readValue()</a>.</p>
+<dl class="section return"><dt>Returns</dt><dd>- false, if the string is not a hexadecimal literal; <code>result</code> is not modified. </dd></dl>
 
 </div>
 </div>

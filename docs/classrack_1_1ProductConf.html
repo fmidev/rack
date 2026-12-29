@@ -314,6 +314,12 @@ Public Attributes</h2></td></tr>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>targetEncoding</b></td></tr>
 <tr class="memdesc:a0470ed466227d970c549f7c1da5a0df1"><td class="mdescLeft">&#160;</td><td class="mdescRight">How the (main) output is encoded. <br /></td></tr>
 <tr class="separator:a0470ed466227d970c549f7c1da5a0df1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a062b51fd4561a32aab6d93f4e14fe4" id="r_a9a062b51fd4561a32aab6d93f4e14fe4"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrack_1_1ProductConf.html#a9a062b51fd4561a32aab6d93f4e14fe4">functor</a></td></tr>
+<tr class="memdesc:a9a062b51fd4561a32aab6d93f4e14fe4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Functor (name and parameters, "name:arg1:arg2...") for the next command that supports it. Set by <code>--functor</code> .  <br /></td></tr>
+<tr class="separator:a9a062b51fd4561a32aab6d93f4e14fe4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a82b7c6b2a8094b8a9ef39904adedffaa" id="r_a82b7c6b2a8094b8a9ef39904adedffaa"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrack_1_1ProductConf.html#a82b7c6b2a8094b8a9ef39904adedffaa">beam</a></td></tr>
+<tr class="memdesc:a82b7c6b2a8094b8a9ef39904adedffaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Radar beam model setup (like "width=1.0", or just "1.0") for the next command that supports it. Set by <code>--beam</code> .  <br /></td></tr>
+<tr class="separator:a82b7c6b2a8094b8a9ef39904adedffaa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a29b7238397966b974ac5f6978867d32a" id="r_a29b7238397966b974ac5f6978867d32a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classrack_1_1ODIMPathElem.html">ODIMPathElem</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrack_1_1ProductConf.html#a29b7238397966b974ac5f6978867d32a">appendResults</a></td></tr>
 <tr class="memdesc:a29b7238397966b974ac5f6978867d32a"><td class="mdescLeft">&#160;</td><td class="mdescRight">If set, appends outputs in an hdf5 structure instead of overwriting.  <br /></td></tr>
 <tr class="separator:a29b7238397966b974ac5f6978867d32a"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -363,6 +369,40 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>targetEncoding
 <li>dataset{n}: write to <code>data1</code> group in <code>dataset</code> group with index <em>n</em> . </li>
 </ul>
 </dd></dl>
+
+</div>
+</div>
+<a id="a82b7c6b2a8094b8a9ef39904adedffaa" name="a82b7c6b2a8094b8a9ef39904adedffaa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82b7c6b2a8094b8a9ef39904adedffaa">&#9670;&#160;</a></span>beam</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string beam</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Radar beam model setup (like "width=1.0", or just "1.0") for the next command that supports it. Set by <code>--beam</code> . </p>
+<p>Stored as a string, parsed on demand (see <a class="el" href="classrack_1_1RackContext.html#a1168d31125550951d1a82fde95c1e65f" title="Creates a beam model from a setup string, &quot;width[=deg]&quot; , by default from --beam (ctx....">RackContext::getBeam()</a>). Empty means: not issued (explicitly) on command line; a command may then apply its own default. </p>
+
+</div>
+</div>
+<a id="a9a062b51fd4561a32aab6d93f4e14fe4" name="a9a062b51fd4561a32aab6d93f4e14fe4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a062b51fd4561a32aab6d93f4e14fe4">&#9670;&#160;</a></span>functor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string functor</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Functor (name and parameters, "name:arg1:arg2...") for the next command that supports it. Set by <code>--functor</code> . </p>
+<p>Stored as a string, parsed on demand (see <a class="el" href="classrack_1_1RackContext.html#a93f156bdfddc34138efeaa66b56146c2" title="Creates a functor from a setup string, &quot;name&quot; or &quot;name,arg1,arg2,...&quot; , by default from --functor (ct...">RackContext::getFunctor()</a>). Empty means: not issued (explicitly) on command line; a command may then apply its own default. </p>
 
 </div>
 </div>

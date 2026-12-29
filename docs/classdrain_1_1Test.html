@@ -107,9 +107,15 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a7f3667fc4347ca5670916b5d73ec2306" id="r_a7f3667fc4347ca5670916b5d73ec2306"><td class="memTemplParams" colspan="2">template&lt;class T1 , class T2 &gt; </td></tr>
 <tr class="memitem:a7f3667fc4347ca5670916b5d73ec2306"><td class="memTemplItemLeft" align="right" valign="top">static void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdrain_1_1Test.html#a7f3667fc4347ca5670916b5d73ec2306">expectNotEqual</a> (const T1 &amp;value, const T2 &amp;reference, const char *valueExpr=&quot;&quot;, const char *referenceExpr=&quot;&quot;)</td></tr>
 <tr class="separator:a7f3667fc4347ca5670916b5d73ec2306"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab3170e083968b6a9603d87aea42ed38b" id="r_ab3170e083968b6a9603d87aea42ed38b"><td class="memTemplParams" colspan="2">template&lt;class T &gt; </td></tr>
-<tr class="memitem:ab3170e083968b6a9603d87aea42ed38b"><td class="memTemplItemLeft" align="right" valign="top">static void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdrain_1_1Test.html#ab3170e083968b6a9603d87aea42ed38b">expectException</a> (const T &amp;value)</td></tr>
-<tr class="separator:ab3170e083968b6a9603d87aea42ed38b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a34f3d2ef71f7a6bcdf1ae3e4c4f64a4c" id="r_a34f3d2ef71f7a6bcdf1ae3e4c4f64a4c"><td class="memTemplParams" colspan="2">template&lt;class F &gt; </td></tr>
+<tr class="memitem:a34f3d2ef71f7a6bcdf1ae3e4c4f64a4c"><td class="memTemplItemLeft" align="right" valign="top">static void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdrain_1_1Test.html#a34f3d2ef71f7a6bcdf1ae3e4c4f64a4c">expectException</a> (F code, const char *codeExpr=&quot;&quot;)</td></tr>
+<tr class="memdesc:a34f3d2ef71f7a6bcdf1ae3e4c4f64a4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Succeeds if calling <code>code</code> throws a std::exception (also the exceptions of <a class="el" href="classdrain_1_1Logger.html#ab55ebf7d0a7f176aac2e77e9c5cbc78b" title="Echoes.">Logger::error()</a> are such).  <br /></td></tr>
+<tr class="separator:a34f3d2ef71f7a6bcdf1ae3e4c4f64a4c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab0809abf923787cd9d65ba520cffab7a" id="r_ab0809abf923787cd9d65ba520cffab7a"><td class="memTemplParams" colspan="2"><a id="ab0809abf923787cd9d65ba520cffab7a" name="ab0809abf923787cd9d65ba520cffab7a"></a>
+template&lt;class F &gt; </td></tr>
+<tr class="memitem:ab0809abf923787cd9d65ba520cffab7a"><td class="memTemplItemLeft" align="right" valign="top">static void&#160;</td><td class="memTemplItemRight" valign="bottom"><b>expectNoException</b> (F code, const char *codeExpr=&quot;&quot;)</td></tr>
+<tr class="memdesc:ab0809abf923787cd9d65ba520cffab7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Succeeds if calling <code>code</code> does not throw (any exception is reported as a failure). <br /></td></tr>
+<tr class="separator:ab0809abf923787cd9d65ba520cffab7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Member Function Documentation</h2>
 <a id="ab434622620e9452893d3b68f50e4fd8a" name="ab434622620e9452893d3b68f50e4fd8a"></a>
@@ -208,13 +214,13 @@ template&lt;class T1 , class T2 &gt; </div>
 
 </div>
 </div>
-<a id="ab3170e083968b6a9603d87aea42ed38b" name="ab3170e083968b6a9603d87aea42ed38b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab3170e083968b6a9603d87aea42ed38b">&#9670;&#160;</a></span>expectException()</h2>
+<a id="a34f3d2ef71f7a6bcdf1ae3e4c4f64a4c" name="a34f3d2ef71f7a6bcdf1ae3e4c4f64a4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34f3d2ef71f7a6bcdf1ae3e4c4f64a4c">&#9670;&#160;</a></span>expectException()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;class T &gt; </div>
+template&lt;class F &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -222,9 +228,19 @@ template&lt;class T &gt; </div>
         <tr>
           <td class="memname">static void expectException </td>
           <td>(</td>
-          <td class="paramtype">const T &amp;&#160;</td>
-          <td class="paramname"><em>value</em></td><td>)</td>
+          <td class="paramtype">F&#160;</td>
+          <td class="paramname"><em>code</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>codeExpr</em> = <code>&quot;&quot;</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -233,12 +249,16 @@ template&lt;class T &gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Succeeds if calling <code>code</code> throws a std::exception (also the exceptions of <a class="el" href="classdrain_1_1Logger.html#ab55ebf7d0a7f176aac2e77e9c5cbc78b" title="Echoes.">Logger::error()</a> are such). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">value</td><td>- returned by a function </td></tr>
+    <tr><td class="paramname">code</td><td>- a callable object (typically a lambda) containing the code to be tested; evaluated here, inside try-catch. </td></tr>
+    <tr><td class="paramname">codeExpr</td><td>- source text of the code (set by DRAIN_TEST_EXCEPTION)</td></tr>
   </table>
   </dd>
 </dl>
+<p>Notice that the code cannot be given as an argument value like in <a class="el" href="classdrain_1_1Test.html#adb517073dce4e2c44a54e93cb7c8a4d0">expectEqual()</a>: the argument would be evaluated (and throw) before this function is called. Use macro DRAIN_TEST_EXCEPTION, which wraps the code in a lambda. </p>
 
 </div>
 </div>

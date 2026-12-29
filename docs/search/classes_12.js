@@ -4,7 +4,7 @@ var searchData=
   ['testlogstyle_1',['TestLogStyle',['../structdrain_1_1TestLogStyle.html',1,'drain']]],
   ['testmodule_2',['TestModule',['../classrack_1_1TestModule.html',1,'rack']]],
   ['testop_3',['TestOp',['../classrack_1_1TestOp.html',1,'rack']]],
-  ['testsection_4',['TestSection',['../structrack_1_1TestSection.html',1,'rack']]],
+  ['testsection_4',['testsection',['../structrack_1_1TestSection.html',1,'TestSection'],['../structdrain_1_1TestSection.html',1,'TestSection']]],
   ['textbox_5',['TextBox',['../classdrain_1_1image_1_1TextBox.html',1,'drain::image']]],
   ['textdecorator_6',['TextDecorator',['../classdrain_1_1TextDecorator.html',1,'drain']]],
   ['textdecoratorvt100_7',['TextDecoratorVt100',['../classdrain_1_1TextDecoratorVt100.html',1,'drain']]],

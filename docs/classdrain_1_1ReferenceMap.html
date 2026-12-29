@@ -406,7 +406,7 @@ char&#160;</td><td class="memItemRight" valign="bottom"><b>arraySeparator</b></t
 </div><div class="memdoc">
 
 <p>Copy constructor copies only the separators; does not copy the items. </p>
-<dl class="section see"><dt>See also</dt><dd>copy() </dd></dl>
+<dl class="section see"><dt>See also</dt><dd>copy() NOTE (known, not changed): this is unlike the assignment operator, which copies the items, and unlike the usual semantics of copy constructors. A <a class="el" href="classdrain_1_1ReferenceMap.html">ReferenceMap</a> holds references to external objects, so a copy of the items would refer to the same targets; use <a class="el" href="classdrain_1_1ReferenceMap.html#a6b6d151e75be1f5e0a44740ac0995e21" title="Experimental. Copies references and values of a structure to another.">copyStruct()</a> to create the references of a copy of the target structure. Pinned in unit-tests/src/ReferenceMap-example.cpp. </dd></dl>
 
 </div>
 </div>

@@ -1,0 +1,21 @@
+python3 -m rack.composite  \
+  --BBOX -208000.0,6390000.0,1072000.0,7926000.0 \
+  --PROJ 3067 \
+  --SIZE 640,768 \
+  --GEOCONF FINLAND \
+  --METHOD WAVG,1,8 \
+  tile-fikan.h5 \
+  tile-fikau.h5 \
+  tile-fikes.h5 \
+  tile-fikor.h5 \
+  tile-fikuo.h5 \
+  --INDIR tiles/ \
+  --OUTDIR out/ \
+  --OUTFILE composite-fi-tiled.h5 \
+  --QUANTITY DBZH \
+  --FORMATS svg \
+  --svgOutputs DATA,WEIGHT \
+  --svgRelativePaths \
+  --svgStyle '.IMAGE_BORDER=stroke:gray;width:1px' \
+  --map out/map-composite-fi.png \
+  --log_level INFO --print ' \\n  ' # or --exec

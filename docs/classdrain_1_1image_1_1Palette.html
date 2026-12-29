@@ -212,6 +212,9 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>exportFMT</b> (std::o
 void&#160;</td><td class="memItemRight" valign="bottom"><b>exportSVGLegend</b> (TreeSVG &amp;<a class="el" href="structdrain_1_1image_1_1svg.html">svg</a>, bool up=true) const</td></tr>
 <tr class="memdesc:a0f526f15c83eacd4f693b6c117aec1cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a legend as an SVG graphic. <br /></td></tr>
 <tr class="separator:a0f526f15c83eacd4f693b6c117aec1cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa59efbf5ac7318450fbb0ac6953077ea" id="r_aa59efbf5ac7318450fbb0ac6953077ea"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1image_1_1Palette.html#aa59efbf5ac7318450fbb0ac6953077ea">exportSVGLegendNEW</a> (TreeSVG &amp;<a class="el" href="structdrain_1_1image_1_1svg.html">svg</a>, LayoutSVG::DirectionVert dir=LayoutSVG::DirectionVert::DOWN) const</td></tr>
+<tr class="memdesc:aa59efbf5ac7318450fbb0ac6953077ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a legend as an SVG graphic.  <br /></td></tr>
+<tr class="separator:aa59efbf5ac7318450fbb0ac6953077ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afd0629b2505f27b547cae0c19c27e860" id="r_afd0629b2505f27b547cae0c19c27e860"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1image_1_1Palette.html#afd0629b2505f27b547cae0c19c27e860">exportSLD</a> (TreeSLD &amp;sld) const</td></tr>
 <tr class="memdesc:afd0629b2505f27b547cae0c19c27e860"><td class="mdescLeft">&#160;</td><td class="mdescRight">Export as <a class="el" href="structdrain_1_1image_1_1SLD.html">SLD</a> structure supported by GeoServer.  <br /></td></tr>
 <tr class="separator:afd0629b2505f27b547cae0c19c27e860"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -365,6 +368,55 @@ Protected Attributes</h2></td></tr>
 <p>&lt;ColorMapEntry&gt; elements can also have opacity and label attributes. The opacity attribute overrides the global &lt;Opacity&gt; value. The label attribute is used to provide text for legends.</p>
 <p><a href="https://docs.geoserver.org/latest/en/user/styling/sld/reference/rastersymbolizer.html#colormap">https://docs.geoserver.org/latest/en/user/styling/sld/reference/rastersymbolizer.html#colormap</a></p>
 <p>The simplest &lt;ColorMap&gt; has two color map entries. One specifyies a color for the “bottom” of the dataset, and the other specifyies a color for the “top” of the dataset. Pixels with values equal to or less than the minimum value are rendered with the bottom color (and opacity). Pixels with values equal to or great than the maximum value are rendered with the top color and opacity. The colors for values in between are automatically interpolated, making creating color gradients easy.</p>
+
+</div>
+</div>
+<a id="aa59efbf5ac7318450fbb0ac6953077ea" name="aa59efbf5ac7318450fbb0ac6953077ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa59efbf5ac7318450fbb0ac6953077ea">&#9670;&#160;</a></span>exportSVGLegendNEW()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void exportSVGLegendNEW </td>
+          <td>(</td>
+          <td class="paramtype">TreeSVG &amp;&#160;</td>
+          <td class="paramname"><em>svg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LayoutSVG::DirectionVert&#160;</td>
+          <td class="paramname"><em>dir</em> = <code>LayoutSVG::DirectionVert::DOWN</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns a legend as an SVG graphic. </p>
+<p><a class="el" href="classdrain_1_1Legend.html">Legend</a> built with the alignment framework (<a class="el" href="structdrain_1_1image_1_1AlignSVG.html" title="User-friendly programming interface for alignment considering two elements.">AlignSVG</a>, <a class="el" href="structdrain_1_1image_1_1TreeLayoutSVG.html">TreeLayoutSVG</a>) instead of hard-wired coordinates.</p>
+<p>Uses the alignment framework (<a class="el" href="structdrain_1_1image_1_1AlignSVG.html" title="User-friendly programming interface for alignment considering two elements.">AlignSVG</a>, <a class="el" href="structdrain_1_1image_1_1TreeLayoutSVG.html">TreeLayoutSVG</a>) instead of hard-wired coordinates. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dir</td><td>- stacking order: <code>DOWN</code> (title on top, first entry below) or <code>UP</code> (first entry at the bottom, title on top).</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Structure: </p><div class="fragment"><div class="line"><a class="code hl_struct" href="structdrain_1_1image_1_1svg.html">svg</a></div>
+<div class="line"> +- bg           background RECT, sized in the end (slot reserved <span class="keywordflow">for</span> rendering order)</div>
+<div class="line"> +- stack        G: items stacked vertically by <a class="code hl_function" href="structdrain_1_1image_1_1TreeLayoutSVG.html#a278fce72986f9c15919eed6313692196">TreeLayoutSVG::superAlign</a>()</div>
+<div class="line">     +- <a class="code hl_variable" href="classdrain_1_1image_1_1Palette.html#ac30fed21fe991cc8475ce543929f8b72">title</a>    TEXT, a stack item like the entries</div>
+<div class="line">     +- color-NN G, a legend entry</div>
+<div class="line">         +- box  RECT, the colour; anchor of the texts below</div>
+<div class="line">         +- th   TEXT, threshold: RIGHT-MIDDLE inside the box</div>
+<div class="line">         +- t    TEXT, label: aligned to the right of the box (OUTSIDE), vertically MIDDLE</div>
+<div class="ttc" id="aclassdrain_1_1image_1_1Palette_html_ac30fed21fe991cc8475ce543929f8b72"><div class="ttname"><a href="classdrain_1_1image_1_1Palette.html#ac30fed21fe991cc8475ce543929f8b72">drain::image::Palette::title</a></div><div class="ttdeci">std::string title</div><div class="ttdoc">Name of the palette. In reading files, the first comment line (without the prefix '#') is copied to t...</div><div class="ttdef"><b>Definition</b> Palette.h:161</div></div>
+<div class="ttc" id="astructdrain_1_1image_1_1TreeLayoutSVG_html_a278fce72986f9c15919eed6313692196"><div class="ttname"><a href="structdrain_1_1image_1_1TreeLayoutSVG.html#a278fce72986f9c15919eed6313692196">drain::image::TreeLayoutSVG::superAlign</a></div><div class="ttdeci">static void superAlign(TreeSVG &amp;node)</div><div class="ttdef"><b>Definition</b> TreeLayoutSVG.cpp:379</div></div>
+<div class="ttc" id="astructdrain_1_1image_1_1svg_html"><div class="ttname"><a href="structdrain_1_1image_1_1svg.html">drain::image::svg</a></div><div class="ttdef"><b>Definition</b> SVG.h:53</div></div>
+</div><!-- fragment --><p>The stacking order is the only thing that depends on <code>dir</code> : DOWN (default) puts the title on top and the first entry below it, UP reverses all (the title ends up on top still, but the first entry is at the bottom). The order of insertion is reversed accordingly, because each item is aligned against the previous one. </p>
 
 </div>
 </div>

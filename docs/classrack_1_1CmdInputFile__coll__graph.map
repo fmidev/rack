@@ -1,5 +1,5 @@
 <map id="CmdInputFile" name="CmdInputFile">
-<area shape="rect" id="Node000001" title="Input HDF5, PNG or text file." alt="" coords="2515,264,2623,289"/>
+<area shape="rect" id="Node000001" title="Path prefix string for subsequent input files." alt="" coords="2515,264,2623,289"/>
 <area shape="rect" id="Node000002" href="$classdrain_1_1SimpleCommand.html" title=" " alt="" coords="2296,257,2465,297"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2479,274,2515,274,2515,279,2479,279"/>
 <area shape="rect" id="Node000003" href="$classdrain_1_1BasicCommand.html" title="Simple implementation of Command: adds name , description and parameters ." alt="" coords="2123,264,2247,289"/>

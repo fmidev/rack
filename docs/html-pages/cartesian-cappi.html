@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html id="cartesian-cappi">
+  <head>
+    <title>cartesian-cappi</title>
+    <style>
+    /* style ELEMS */ 
+    /* Rack default style */
+      h1,h2,h3 {font-family: Helvetica, sans-serif;} /* CTEXT */ 
+      table,img {border:1px solid;} /* CTEXT */ 
+      table {border-collapse:collapse; font-size:small; font-family:monospace} /* CTEXT */ 
+      th {text-align:left; font-decoration:none} /* CTEXT */ 
+      tr:nth-child(even) {background-color: #f0f0f0;} /* CTEXT */ 
+      .where {stroke-color:#4080f0} /* CTEXT */ 
+      .what {stroke-color:#40f0a0} /* CTEXT */ 
+      .how {stroke:blue; opacity:0.5} /* CTEXT */ 
+      .metadata {stroke-color:#40f0a0; font-size:small; font-family:monospace} /* CTEXT */ 
+
+    </style>
+    <style>
+    /* style ELEMS */ 
+    /* Original example: https://www.w3schools.com/howto/howto_js_treeview.asp */
+      ul, #myUL {list-style-type: none;} /* CTEXT */ 
+      #myUL {margin:0; padding:0;} /* CTEXT */ 
+      .caret {cursor:pointer; user-select:none;} /* CTEXT */ 
+      .caret::before {content:"\25B6"; color:black; display:inline-block; margin-right:6px;} /* CTEXT */ 
+      .caret-down::before {transform: rotate(90deg);} /* CTEXT */ 
+      .nested {display: none;} /* CTEXT */ 
+      .active {display: block;} /* CTEXT */ 
+
+    </style>
+    <script type="text/javascript">//<![CDATA[
+/* Original example: https://www.w3schools.com/howto/howto_js_treeview.asp */
+function addTogglers(){  var toggler = document.getElementsByClassName('caret');
+  for (var i = 0; i < toggler.length; i++) {
+     toggler[i].addEventListener('click', function() {
+        this.parentElement.querySelector('.nested').classList.toggle('active');
+        this.classList.toggle('caret-down');
+     });
+  }
+}
+//]]></script>
+  </head>
+  <body onload="addTogglers()">
+    <h1>cartesian-cappi</h1>
+    <ul>
+      <li>
+        <span class="caret">dataset1/</span>
+        <ul class="nested">
+          <li>
+            <span class="caret">data1/
+              <span class="metadata">DBZH</span>
+            </span>
+            <ul class="nested">
+              <li class="array">
+                <img src="cartesian-cappi/dataset1/data1/data-DBZH.png" title="dataset1/data1/data"/>
+              </li>
+              <li>
+                <span class="caret">quality1/
+                  <span class="metadata">QIND</span>
+                </span>
+                <ul class="nested">
+                  <li class="array">
+                    <img src="cartesian-cappi/dataset1/data1/quality1/data-QIND.png" title="dataset1/data1/quality1/data"/>
+                  </li>
+                  <table>
+                    <tr class="what">
+                      <th>what:gain</th>
+                      <td>0.004</td>
+                    </tr>
+                    <tr class="what">
+                      <th>what:nodata</th>
+                      <td>255</td>
+                    </tr>
+                    <tr class="what">
+                      <th>what:offset</th>
+                      <td>-0.004</td>
+                    </tr>
+                    <tr class="what">
+                      <th>what:quantity</th>
+                      <td>QIND</td>
+                    </tr>
+                    <tr class="what">
+                      <th>what:type</th>
+                      <td>C</td>
+                    </tr>
+                    <tr class="what">
+                      <th>what:undetect</th>
+                      <td>0</td>
+                    </tr>
+                  </table>
+                </ul>
+              </li>
+              <table>
+                <tr class="what">
+                  <th>what:gain</th>
+                  <td>0.01</td>
+                </tr>
+                <tr class="what">
+                  <th>what:nodata</th>
+                  <td>65535</td>
+                </tr>
+                <tr class="what">
+                  <th>what:offset</th>
+                  <td>-327.68</td>
+                </tr>
+                <tr class="what">
+                  <th>what:quantity</th>
+                  <td>DBZH</td>
+                </tr>
+                <tr class="what">
+                  <th>what:type</th>
+                  <td>S</td>
+                </tr>
+                <tr class="what">
+                  <th>what:undetect</th>
+                  <td>0</td>
+                </tr>
+              </table>
+            </ul>
+          </li>
+          <table>
+            <tr class="what">
+              <th>what:enddate</th>
+              <td>20140827</td>
+            </tr>
+            <tr class="what">
+              <th>what:endtime</th>
+              <td>090109</td>
+            </tr>
+            <tr class="what">
+              <th>what:prodpar</th>
+              <td>500</td>
+            </tr>
+            <tr class="what">
+              <th>what:product</th>
+              <td>PCAPPI</td>
+            </tr>
+            <tr class="what">
+              <th>what:startdate</th>
+              <td>20140827</td>
+            </tr>
+            <tr class="what">
+              <th>what:starttime</th>
+              <td>090000</td>
+            </tr>
+            <tr class="how">
+              <th>how:NI</th>
+              <td>7.59525</td>
+            </tr>
+            <tr class="how">
+              <th>how:angles</th>
+              <td>0.3,0.7,1.5</td>
+            </tr>
+            <tr class="how">
+              <th>how:resolution</th>
+              <td>0,0</td>
+            </tr>
+          </table>
+        </ul>
+      </li>
+      <table>
+        <tr class="what">
+          <th>what:date</th>
+          <td>20140827</td>
+        </tr>
+        <tr class="what">
+          <th>what:object</th>
+          <td>COMP</td>
+        </tr>
+        <tr class="what">
+          <th>what:source</th>
+          <td>WMO:02870,RAD:FI47,PLC:Utajärvi,NOD:fiuta</td>
+        </tr>
+        <tr class="what">
+          <th>what:time</th>
+          <td>090000</td>
+        </tr>
+        <tr class="what">
+          <th>what:version</th>
+          <td></td>
+        </tr>
+        <tr class="where">
+          <th>where:BBOX</th>
+          <td>21.5277,62.4264,31.9813,66.9403</td>
+        </tr>
+        <tr class="where">
+          <th>where:BBOX_input</th>
+          <td>217634,6933652,717539,7433430</td>
+        </tr>
+        <tr class="where">
+          <th>where:BBOX_input_pix</th>
+          <td>0,349,350,-1</td>
+        </tr>
+        <tr class="where">
+          <th>where:BBOX_native</th>
+          <td>217634,6933652,717539,7433430</td>
+        </tr>
+        <tr class="where">
+          <th>where:BBOX_overlap</th>
+          <td>217634,6933652,717539,7433430</td>
+        </tr>
+        <tr class="where">
+          <th>where:EPSG</th>
+          <td>3067</td>
+        </tr>
+        <tr class="where">
+          <th>where:LL_lat</th>
+          <td>62.4264</td>
+        </tr>
+        <tr class="where">
+          <th>where:LL_lon</th>
+          <td>21.5277</td>
+        </tr>
+        <tr class="where">
+          <th>where:LR_lat</th>
+          <td>62.47</td>
+        </tr>
+        <tr class="where">
+          <th>where:LR_lon</th>
+          <td>31.2206</td>
+        </tr>
+        <tr class="where">
+          <th>where:SIZE_input</th>
+          <td>350,350</td>
+        </tr>
+        <tr class="where">
+          <th>where:SIZE_overlap</th>
+          <td>350,350</td>
+        </tr>
+        <tr class="where">
+          <th>where:UL_lat</th>
+          <td>66.887</td>
+        </tr>
+        <tr class="where">
+          <th>where:UL_lon</th>
+          <td>20.5445</td>
+        </tr>
+        <tr class="where">
+          <th>where:UR_lat</th>
+          <td>66.9403</td>
+        </tr>
+        <tr class="where">
+          <th>where:UR_lon</th>
+          <td>31.9813</td>
+        </tr>
+        <tr class="where">
+          <th>where:projdef</th>
+          <td>+proj=utm +zone=35 +ellps=GRS80 +no_defs</td>
+        </tr>
+        <tr class="where">
+          <th>where:xscale</th>
+          <td>1428.3</td>
+        </tr>
+        <tr class="where">
+          <th>where:xsize</th>
+          <td>350</td>
+        </tr>
+        <tr class="where">
+          <th>where:yscale</th>
+          <td>1427.94</td>
+        </tr>
+        <tr class="where">
+          <th>where:ysize</th>
+          <td>350</td>
+        </tr>
+        <tr class="how">
+          <th>how:ACCnum</th>
+          <td>1</td>
+        </tr>
+        <tr class="how">
+          <th>how:camethod</th>
+          <td>MAXIMUM</td>
+        </tr>
+        <tr class="how">
+          <th>how:nodes</th>
+          <td>fiuta</td>
+        </tr>
+        <tr class="how">
+          <th>how:software</th>
+          <td>Rack_fmi.fi</td>
+        </tr>
+        <tr class="how">
+          <th>how:sw_version</th>
+          <td>22.2.2</td>
+        </tr>
+        <tr class="how">
+          <th>how:tags</th>
+          <td>"fiuta":[175,174]</td>
+        </tr>
+      </table>
+    </ul>
+  </body>
+</html>

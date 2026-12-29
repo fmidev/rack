@@ -290,13 +290,13 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span> </div>
 <div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>        result = 0;</div>
 <div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span> </div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        <span class="keywordflow">if</span> (x &lt; xRange.min)</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        <span class="keywordflow">if</span> (x &lt; xRange.<a class="code hl_variable" href="classdrain_1_1Range.html#aabfc018ee895b7fd522ee4504476aba7">min</a>)</div>
 <div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>            result |= (this-&gt;*handleXUnderFlow)(x,y);</div>
 <div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span> </div>
 <div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>        <span class="keywordflow">if</span> (x &gt;= area.width)</div>
 <div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>            result |= (this-&gt;*handleXOverFlow)(x,y);</div>
 <div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span> </div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>        <span class="keywordflow">if</span> (y &lt; yRange.min)</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>        <span class="keywordflow">if</span> (y &lt; yRange.<a class="code hl_variable" href="classdrain_1_1Range.html#aabfc018ee895b7fd522ee4504476aba7">min</a>)</div>
 <div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>            result |= (this-&gt;*handleYUnderFlow)(x,y);</div>
 <div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span> </div>
 <div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>        <span class="keywordflow">if</span> (y &gt;= area.height)</div>
@@ -358,22 +358,22 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span> </div>
 <div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    <span class="comment">// LIMIT</span></div>
 <div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>    <a class="code hl_typedef" href="namespacedrain_1_1image.html#a530d4f1788b65e1121d351ad1d05a7d5">coord_overflow_t</a> limitXUnderFlow( <span class="keywordtype">int</span> &amp;x, <span class="keywordtype">int</span> &amp;y)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>        x = xRange.min;</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>        x = xRange.<a class="code hl_variable" href="classdrain_1_1Range.html#aabfc018ee895b7fd522ee4504476aba7">min</a>;</div>
 <div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>        <span class="keywordflow">return</span> X_UNDERFLOW | <a class="code hl_variable" href="classdrain_1_1image_1_1CoordinateHandler2D.html#a20a4071c27825eba8510b79483c091cc">IRREVERSIBLE</a>;</div>
 <div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    };</div>
 <div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span> </div>
 <div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    <a class="code hl_typedef" href="namespacedrain_1_1image.html#a530d4f1788b65e1121d351ad1d05a7d5">coord_overflow_t</a> limitYUnderFlow( <span class="keywordtype">int</span> &amp;x, <span class="keywordtype">int</span> &amp;y)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>        y = yRange.min;</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>        y = yRange.<a class="code hl_variable" href="classdrain_1_1Range.html#aabfc018ee895b7fd522ee4504476aba7">min</a>;</div>
 <div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>        <span class="keywordflow">return</span> Y_UNDERFLOW | <a class="code hl_variable" href="classdrain_1_1image_1_1CoordinateHandler2D.html#a20a4071c27825eba8510b79483c091cc">IRREVERSIBLE</a>;</div>
 <div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    };</div>
 <div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span> </div>
 <div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    <a class="code hl_typedef" href="namespacedrain_1_1image.html#a530d4f1788b65e1121d351ad1d05a7d5">coord_overflow_t</a> limitXOverFlow( <span class="keywordtype">int</span> &amp;x, <span class="keywordtype">int</span> &amp;y)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>        x = xRange.max;</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>        x = xRange.<a class="code hl_variable" href="classdrain_1_1Range.html#a1b8b26c43ec73ec5e4d5002d20baaf5b">max</a>;</div>
 <div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>        <span class="keywordflow">return</span> X_OVERFLOW | <a class="code hl_variable" href="classdrain_1_1image_1_1CoordinateHandler2D.html#a20a4071c27825eba8510b79483c091cc">IRREVERSIBLE</a>;</div>
 <div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    };</div>
 <div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span> </div>
 <div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>    <a class="code hl_typedef" href="namespacedrain_1_1image.html#a530d4f1788b65e1121d351ad1d05a7d5">coord_overflow_t</a> limitYOverFlow( <span class="keywordtype">int</span> &amp;x, <span class="keywordtype">int</span> &amp;y)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        y = yRange.max;</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        y = yRange.<a class="code hl_variable" href="classdrain_1_1Range.html#a1b8b26c43ec73ec5e4d5002d20baaf5b">max</a>;</div>
 <div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>        <span class="keywordflow">return</span> Y_OVERFLOW | <a class="code hl_variable" href="classdrain_1_1image_1_1CoordinateHandler2D.html#a20a4071c27825eba8510b79483c091cc">IRREVERSIBLE</a>;</div>
 <div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>    };</div>
 <div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span> </div>
@@ -404,22 +404,22 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span> </div>
 <div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>    <span class="comment">// MIRROR</span></div>
 <div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>    <a class="code hl_typedef" href="namespacedrain_1_1image.html#a530d4f1788b65e1121d351ad1d05a7d5">coord_overflow_t</a> mirrorXUnderFlow( <span class="keywordtype">int</span> &amp;x, <span class="keywordtype">int</span> &amp;y)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>        x = xRange.min-x;</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>        x = xRange.<a class="code hl_variable" href="classdrain_1_1Range.html#aabfc018ee895b7fd522ee4504476aba7">min</a>-x;</div>
 <div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>        <span class="keywordflow">return</span> X_UNDERFLOW;</div>
 <div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>    };</div>
 <div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span> </div>
 <div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    <a class="code hl_typedef" href="namespacedrain_1_1image.html#a530d4f1788b65e1121d351ad1d05a7d5">coord_overflow_t</a> mirrorYUnderFlow( <span class="keywordtype">int</span> &amp;x, <span class="keywordtype">int</span> &amp;y)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>        y = yRange.min-y;</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>        y = yRange.<a class="code hl_variable" href="classdrain_1_1Range.html#aabfc018ee895b7fd522ee4504476aba7">min</a>-y;</div>
 <div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>        <span class="keywordflow">return</span> Y_UNDERFLOW;</div>
 <div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    };</div>
 <div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span> </div>
 <div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>    <a class="code hl_typedef" href="namespacedrain_1_1image.html#a530d4f1788b65e1121d351ad1d05a7d5">coord_overflow_t</a> mirrorXOverFlow( <span class="keywordtype">int</span> &amp;x, <span class="keywordtype">int</span> &amp;y)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>        x = 2*xRange.max - x;</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>        x = 2*xRange.<a class="code hl_variable" href="classdrain_1_1Range.html#a1b8b26c43ec73ec5e4d5002d20baaf5b">max</a> - x;</div>
 <div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>        <span class="keywordflow">return</span> X_OVERFLOW;</div>
 <div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>    };</div>
 <div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span> </div>
 <div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>    <a class="code hl_typedef" href="namespacedrain_1_1image.html#a530d4f1788b65e1121d351ad1d05a7d5">coord_overflow_t</a> mirrorYOverFlow( <span class="keywordtype">int</span> &amp;x, <span class="keywordtype">int</span> &amp;y)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>        y = 2*yRange.max - y;</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>        y = 2*yRange.<a class="code hl_variable" href="classdrain_1_1Range.html#a1b8b26c43ec73ec5e4d5002d20baaf5b">max</a> - y;</div>
 <div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>        <span class="keywordflow">return</span> Y_OVERFLOW;</div>
 <div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>    };</div>
 <div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span> </div>
@@ -427,7 +427,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span> </div>
 <div class="foldopen" id="foldopen00350" data-start="{" data-end="}">
 <div class="line"><a id="l00350" name="l00350"></a><span class="lineno"><a class="line" href="classdrain_1_1image_1_1CoordinateHandler2D.html#a374817dbc824ea4f8ac499dc7fe564a6">  350</a></span>    <a class="code hl_typedef" href="namespacedrain_1_1image.html#a530d4f1788b65e1121d351ad1d05a7d5">coord_overflow_t</a> <a class="code hl_function" href="classdrain_1_1image_1_1CoordinateHandler2D.html#a374817dbc824ea4f8ac499dc7fe564a6">polarXUnderFlow</a>( <span class="keywordtype">int</span> &amp;x, <span class="keywordtype">int</span> &amp;y)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>        x = xRange.min - x - 1;</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>        x = xRange.<a class="code hl_variable" href="classdrain_1_1Range.html#aabfc018ee895b7fd522ee4504476aba7">min</a> - x - 1;</div>
 <div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>        y = (y + area.height/2) % area.height;</div>
 <div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>        <span class="comment">//std::cout &lt;&lt; &quot;handleXUnderFlow_Polar &quot;;</span></div>
 <div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>        <span class="keywordflow">return</span> X_UNDERFLOW; <span class="comment">// ??</span></div>
@@ -437,20 +437,20 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span> </div>
 <div class="foldopen" id="foldopen00362" data-start="{" data-end="}">
 <div class="line"><a id="l00362" name="l00362"></a><span class="lineno"><a class="line" href="classdrain_1_1image_1_1CoordinateHandler2D.html#a37a064233cba4bda12968cde58879508">  362</a></span>    <a class="code hl_typedef" href="namespacedrain_1_1image.html#a530d4f1788b65e1121d351ad1d05a7d5">coord_overflow_t</a> <a class="code hl_function" href="classdrain_1_1image_1_1CoordinateHandler2D.html#a37a064233cba4bda12968cde58879508">polarYUnderFlow</a>( <span class="keywordtype">int</span> &amp;x, <span class="keywordtype">int</span> &amp;y)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        y = yRange.min - y - 1;</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        y = yRange.<a class="code hl_variable" href="classdrain_1_1Range.html#aabfc018ee895b7fd522ee4504476aba7">min</a> - y - 1;</div>
 <div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>        x = (x + area.width/2) % area.width;</div>
 <div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>        <span class="keywordflow">return</span> Y_UNDERFLOW; <span class="comment">// ??</span></div>
 <div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>    };</div>
 </div>
 <div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span> </div>
 <div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>    <a class="code hl_typedef" href="namespacedrain_1_1image.html#a530d4f1788b65e1121d351ad1d05a7d5">coord_overflow_t</a> polarXOverFlow( <span class="keywordtype">int</span> &amp;x, <span class="keywordtype">int</span> &amp;y)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>        x = 2*xRange.max - x + 1;</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>        x = 2*xRange.<a class="code hl_variable" href="classdrain_1_1Range.html#a1b8b26c43ec73ec5e4d5002d20baaf5b">max</a> - x + 1;</div>
 <div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>        y = (y + area.height/2) % area.height;</div>
 <div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>        <span class="keywordflow">return</span> X_OVERFLOW; <span class="comment">// ??</span></div>
 <div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>    };</div>
 <div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span> </div>
 <div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>    <a class="code hl_typedef" href="namespacedrain_1_1image.html#a530d4f1788b65e1121d351ad1d05a7d5">coord_overflow_t</a> polarYOverFlow( <span class="keywordtype">int</span> &amp;x, <span class="keywordtype">int</span> &amp;y)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>        y = 2*yRange.max - y + 1;</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>        y = 2*yRange.<a class="code hl_variable" href="classdrain_1_1Range.html#a1b8b26c43ec73ec5e4d5002d20baaf5b">max</a> - y + 1;</div>
 <div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>        x = (x + area.width/2) % area.width;</div>
 <div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>        <span class="keywordflow">return</span> X_OVERFLOW; <span class="comment">// ??</span></div>
 <div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>    };</div>
@@ -483,7 +483,9 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span><span class="comment">// Drain</span></div>
 <div class="ttc" id="aclassdrain_1_1Dictionary_html"><div class="ttname"><a href="classdrain_1_1Dictionary.html">drain::Dictionary</a></div><div class="ttdoc">Two-way mapping between strings and objects of template class T.</div><div class="ttdef"><b>Definition</b> Dictionary.h:61</div></div>
 <div class="ttc" id="aclassdrain_1_1Frame2D_html"><div class="ttname"><a href="classdrain_1_1Frame2D.html">drain::Frame2D</a></div><div class="ttdoc">Something that has width and height.</div><div class="ttdef"><b>Definition</b> Frame.h:53</div></div>
-<div class="ttc" id="aclassdrain_1_1Range_html"><div class="ttname"><a href="classdrain_1_1Range.html">drain::Range</a></div><div class="ttdef"><b>Definition</b> Range.h:52</div></div>
+<div class="ttc" id="aclassdrain_1_1Range_html"><div class="ttname"><a href="classdrain_1_1Range.html">drain::Range</a></div><div class="ttdoc">A pair of values: the first (start, min) and the second (stop, max) one.</div><div class="ttdef"><b>Definition</b> Range.h:67</div></div>
+<div class="ttc" id="aclassdrain_1_1Range_html_a1b8b26c43ec73ec5e4d5002d20baaf5b"><div class="ttname"><a href="classdrain_1_1Range.html#a1b8b26c43ec73ec5e4d5002d20baaf5b">drain::Range::max</a></div><div class="ttdeci">T &amp; max</div><div class="ttdoc">The second element. Legacy name of stop .</div><div class="ttdef"><b>Definition</b> Range.h:73</div></div>
+<div class="ttc" id="aclassdrain_1_1Range_html_aabfc018ee895b7fd522ee4504476aba7"><div class="ttname"><a href="classdrain_1_1Range.html#aabfc018ee895b7fd522ee4504476aba7">drain::Range::min</a></div><div class="ttdeci">T &amp; min</div><div class="ttdoc">The first element. Legacy name of start .</div><div class="ttdef"><b>Definition</b> Range.h:71</div></div>
 <div class="ttc" id="aclassdrain_1_1image_1_1CoordinateHandler2D_html"><div class="ttname"><a href="classdrain_1_1image_1_1CoordinateHandler2D.html">drain::image::CoordinateHandler2D</a></div><div class="ttdef"><b>Definition</b> CoordinateHandler.h:74</div></div>
 <div class="ttc" id="aclassdrain_1_1image_1_1CoordinateHandler2D_html_a0c9f104e40a5b47e9a676752915bbd27"><div class="ttname"><a href="classdrain_1_1image_1_1CoordinateHandler2D.html#a0c9f104e40a5b47e9a676752915bbd27">drain::image::CoordinateHandler2D::validate</a></div><div class="ttdeci">bool validate(int &amp;x, int &amp;y) const</div><div class="ttdoc">Handles the coordinate, returning true if the position is reversible.</div><div class="ttdef"><b>Definition</b> CoordinateHandler.h:241</div></div>
 <div class="ttc" id="aclassdrain_1_1image_1_1CoordinateHandler2D_html_a162e30be4999e7be0c910d2deaf10c8f"><div class="ttname"><a href="classdrain_1_1image_1_1CoordinateHandler2D.html#a162e30be4999e7be0c910d2deaf10c8f">drain::image::CoordinateHandler2D::setPolicy</a></div><div class="ttdeci">void setPolicy(EdgePolicy::index_t p)</div><div class="ttdoc">Set the same policy in all the directions.</div><div class="ttdef"><b>Definition</b> CoordinateHandler.h:181</div></div>

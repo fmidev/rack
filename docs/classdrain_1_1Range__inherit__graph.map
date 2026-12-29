@@ -1,5 +1,5 @@
 <map id="Range&lt; T &gt;" name="Range&lt; T &gt;">
-<area shape="rect" id="Node000001" title=" " alt="" coords="27,152,128,177"/>
+<area shape="rect" id="Node000001" title="A pair of values: the first (start, min) and the second (stop, max) one." alt="" coords="27,152,128,177"/>
 <area shape="rect" id="Node000002" href="$classdrain_1_1UniTuple.html" title=" " alt="" coords="11,79,143,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,118,80,152,75,152,75,118"/>
 <area shape="rect" id="Node000003" href="$classdrain_1_1TupleBase.html" title=" " alt="" coords="5,5,149,31"/>

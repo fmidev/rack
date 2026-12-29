@@ -18,11 +18,14 @@ var searchData=
   ['specialcodes_15',['specialCodes',['../classdrain_1_1image_1_1PaletteOp.html#a0102c83e0498bc6433fce95715bdaa48',1,'drain::image::PaletteOp']]],
   ['src_16',['src',['../structdrain_1_1Cloner.html#a156936ecafa98893fed445177bd5e73f',1,'drain::Cloner']]],
   ['srcweight_17',['srcWeight',['../classdrain_1_1image_1_1OpticalFlowCore.html#af0d0778105cd6d1c6f268e2fb9f7adcd',1,'drain::image::OpticalFlowCore']]],
-  ['startpoint_18',['startPoint',['../classdrain_1_1image_1_1FloodFillOp.html#a64cf4b57af5f0bb52ddc2e872b126dc2',1,'drain::image::FloodFillOp']]],
-  ['statusflags_19',['statusFlags',['../classdrain_1_1Context.html#a780e137a3091962bf3410a24551853c3',1,'drain::Context']]],
-  ['stringquote_20',['stringQuote',['../structdrain_1_1PythonSerializer.html#a09c4bad7bea1c7e375578549516290d2',1,'drain::PythonSerializer']]],
-  ['sumw_21',['sumW',['../classdrain_1_1image_1_1GaussianStripe.html#a8d336965ecaa81be27034abbcecc8fe1',1,'drain::image::GaussianStripe']]],
-  ['sumx_22',['sumX',['../classdrain_1_1image_1_1SegmentStatistics.html#ad3ef7df25aa5b94c8d11486b9db7acc6',1,'drain::image::SegmentStatistics']]],
-  ['sumxx_23',['sumXX',['../classdrain_1_1image_1_1SegmentStatistics.html#a444f7379d32b857842cb206aaeeea6e9',1,'drain::image::SegmentStatistics']]],
-  ['svg_5fdecl_24',['svg_decl',['../classdrain_1_1image_1_1NodeSVG.html#af84dfdfd5ff494e694f8dfb1c418460c',1,'drain::image::NodeSVG']]]
+  ['start_18',['start',['../classdrain_1_1Range.html#a7e97ea04d1f7e1ea0c6edb7224efe34c',1,'drain::Range']]],
+  ['startpoint_19',['startPoint',['../classdrain_1_1image_1_1FloodFillOp.html#a64cf4b57af5f0bb52ddc2e872b126dc2',1,'drain::image::FloodFillOp']]],
+  ['statusflags_20',['statusFlags',['../classdrain_1_1Context.html#a780e137a3091962bf3410a24551853c3',1,'drain::Context']]],
+  ['stop_21',['stop',['../classdrain_1_1Range.html#abbe27e51571afc04e1b89df8152a4506',1,'drain::Range']]],
+  ['stringquote_22',['stringQuote',['../structdrain_1_1PythonSerializer.html#a09c4bad7bea1c7e375578549516290d2',1,'drain::PythonSerializer']]],
+  ['sumw_23',['sumW',['../classdrain_1_1image_1_1GaussianStripe.html#a8d336965ecaa81be27034abbcecc8fe1',1,'drain::image::GaussianStripe']]],
+  ['sumx_24',['sumX',['../classdrain_1_1image_1_1SegmentStatistics.html#ad3ef7df25aa5b94c8d11486b9db7acc6',1,'drain::image::SegmentStatistics']]],
+  ['sumxx_25',['sumXX',['../classdrain_1_1image_1_1SegmentStatistics.html#a444f7379d32b857842cb206aaeeea6e9',1,'drain::image::SegmentStatistics']]],
+  ['svg_5fdecl_26',['svg_decl',['../classdrain_1_1image_1_1NodeSVG.html#af84dfdfd5ff494e694f8dfb1c418460c',1,'drain::image::NodeSVG']]],
+  ['sweepinterval_27',['sweepInterval',['../classrack_1_1CmdCreateTestVolume.html#ab6d12a83e45068a5e1ca8a90227d0f78',1,'rack::CmdCreateTestVolume']]]
 ];

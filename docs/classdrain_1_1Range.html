@@ -90,12 +90,17 @@ $(function() {
   <div class="headertitle"><div class="title">Range&lt; T &gt; Class Template Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>A pair of values: the first (start, min) and the second (stop, max) one.  
+ <a href="classdrain_1_1Range.html#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="Range_8h_source.html">Range.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for Range&lt; T &gt;:</div>
 <div class="dyncontent">
 <div class="center"><img src="classdrain_1_1Range__inherit__graph.png" border="0" usemap="#aRange_3_01T_01_4_inherit__map" alt="Inheritance graph"/></div>
 <map name="aRange_3_01T_01_4_inherit__map" id="aRange_3_01T_01_4_inherit__map">
-<area shape="rect" title=" " alt="" coords="27,152,128,177"/>
+<area shape="rect" title="A pair of values: the first (start, min) and the second (stop, max) one." alt="" coords="27,152,128,177"/>
 <area shape="rect" href="classdrain_1_1UniTuple.html" title=" " alt="" coords="11,79,143,104"/>
 <area shape="poly" title=" " alt="" coords="80,118,80,152,75,152,75,118"/>
 <area shape="rect" href="classdrain_1_1TupleBase.html" title=" " alt="" coords="5,5,149,31"/>
@@ -107,7 +112,7 @@ Collaboration diagram for Range&lt; T &gt;:</div>
 <div class="dyncontent">
 <div class="center"><img src="classdrain_1_1Range__coll__graph.png" border="0" usemap="#aRange_3_01T_01_4_coll__map" alt="Collaboration graph"/></div>
 <map name="aRange_3_01T_01_4_coll__map" id="aRange_3_01T_01_4_coll__map">
-<area shape="rect" title=" " alt="" coords="27,152,128,177"/>
+<area shape="rect" title="A pair of values: the first (start, min) and the second (stop, max) one." alt="" coords="27,152,128,177"/>
 <area shape="rect" href="classdrain_1_1UniTuple.html" title=" " alt="" coords="11,79,143,104"/>
 <area shape="poly" title=" " alt="" coords="80,118,80,152,75,152,75,118"/>
 <area shape="rect" href="classdrain_1_1TupleBase.html" title=" " alt="" coords="5,5,149,31"/>
@@ -118,7 +123,7 @@ Collaboration diagram for Range&lt; T &gt;:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a2447c3569ff5873341357ebf64e37d7d" id="r_a2447c3569ff5873341357ebf64e37d7d"><td class="memItemLeft" align="right" valign="top"><a id="a2447c3569ff5873341357ebf64e37d7d" name="a2447c3569ff5873341357ebf64e37d7d"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>Range</b> (T min=T(), T max=T())</td></tr>
+&#160;</td><td class="memItemRight" valign="bottom"><b>Range</b> (T <a class="el" href="classdrain_1_1Range.html#aabfc018ee895b7fd522ee4504476aba7">min</a>=T(), T <a class="el" href="classdrain_1_1Range.html#a1b8b26c43ec73ec5e4d5002d20baaf5b">max</a>=T())</td></tr>
 <tr class="memdesc:a2447c3569ff5873341357ebf64e37d7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor. <br /></td></tr>
 <tr class="separator:a2447c3569ff5873341357ebf64e37d7d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3e1914f9f5702cbbeaaf1ee9607918fa" id="r_a3e1914f9f5702cbbeaaf1ee9607918fa"><td class="memItemLeft" align="right" valign="top"><a id="a3e1914f9f5702cbbeaaf1ee9607918fa" name="a3e1914f9f5702cbbeaaf1ee9607918fa"></a>
@@ -144,6 +149,14 @@ template&lt;size_t N&gt; </td></tr>
 <tr class="memitem:a7688485ba5152d74636a7fce5a744d77" id="r_a7688485ba5152d74636a7fce5a744d77"><td class="memItemLeft" align="right" valign="top"><a id="a7688485ba5152d74636a7fce5a744d77" name="a7688485ba5152d74636a7fce5a744d77"></a>
 <a class="el" href="classdrain_1_1Range.html">Range</a>&lt; T &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (T x)</td></tr>
 <tr class="separator:a7688485ba5152d74636a7fce5a744d77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a605ad89a65446a58151928acf6943fc5" id="r_a605ad89a65446a58151928acf6943fc5"><td class="memItemLeft" align="right" valign="top"><a id="a605ad89a65446a58151928acf6943fc5" name="a605ad89a65446a58151928acf6943fc5"></a>
+T&#160;</td><td class="memItemRight" valign="bottom"><b>getMin</b> () const</td></tr>
+<tr class="memdesc:a605ad89a65446a58151928acf6943fc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the smaller of the elements, whichever is the first. <br /></td></tr>
+<tr class="separator:a605ad89a65446a58151928acf6943fc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30d65552cfed6bb48571e4830be78300" id="r_a30d65552cfed6bb48571e4830be78300"><td class="memItemLeft" align="right" valign="top"><a id="a30d65552cfed6bb48571e4830be78300" name="a30d65552cfed6bb48571e4830be78300"></a>
+T&#160;</td><td class="memItemRight" valign="bottom"><b>getMax</b> () const</td></tr>
+<tr class="memdesc:a30d65552cfed6bb48571e4830be78300"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the greater of the elements, whichever is the first. <br /></td></tr>
+<tr class="separator:a30d65552cfed6bb48571e4830be78300"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a644718bb2fb240de962dc3c9a1fdf0dc" id="r_a644718bb2fb240de962dc3c9a1fdf0dc"><td class="memItemLeft" align="right" valign="top"><a id="a644718bb2fb240de962dc3c9a1fdf0dc" name="a644718bb2fb240de962dc3c9a1fdf0dc"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>empty</b> () const</td></tr>
 <tr class="separator:a644718bb2fb240de962dc3c9a1fdf0dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -279,10 +292,20 @@ virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>updateTuple</
 Public Attributes</h2></td></tr>
 <tr class="memitem:aabfc018ee895b7fd522ee4504476aba7" id="r_aabfc018ee895b7fd522ee4504476aba7"><td class="memItemLeft" align="right" valign="top"><a id="aabfc018ee895b7fd522ee4504476aba7" name="aabfc018ee895b7fd522ee4504476aba7"></a>
 T &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>min</b></td></tr>
+<tr class="memdesc:aabfc018ee895b7fd522ee4504476aba7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The first element. Legacy name of <code>start</code> . <br /></td></tr>
 <tr class="separator:aabfc018ee895b7fd522ee4504476aba7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1b8b26c43ec73ec5e4d5002d20baaf5b" id="r_a1b8b26c43ec73ec5e4d5002d20baaf5b"><td class="memItemLeft" align="right" valign="top"><a id="a1b8b26c43ec73ec5e4d5002d20baaf5b" name="a1b8b26c43ec73ec5e4d5002d20baaf5b"></a>
 T &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>max</b></td></tr>
+<tr class="memdesc:a1b8b26c43ec73ec5e4d5002d20baaf5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The second element. Legacy name of <code>stop</code> . <br /></td></tr>
 <tr class="separator:a1b8b26c43ec73ec5e4d5002d20baaf5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7e97ea04d1f7e1ea0c6edb7224efe34c" id="r_a7e97ea04d1f7e1ea0c6edb7224efe34c"><td class="memItemLeft" align="right" valign="top"><a id="a7e97ea04d1f7e1ea0c6edb7224efe34c" name="a7e97ea04d1f7e1ea0c6edb7224efe34c"></a>
+T &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>start</b></td></tr>
+<tr class="memdesc:a7e97ea04d1f7e1ea0c6edb7224efe34c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The first element: the beginning of the range, or the starting point of a change. Same as <code>min</code> . <br /></td></tr>
+<tr class="separator:a7e97ea04d1f7e1ea0c6edb7224efe34c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abbe27e51571afc04e1b89df8152a4506" id="r_abbe27e51571afc04e1b89df8152a4506"><td class="memItemLeft" align="right" valign="top"><a id="abbe27e51571afc04e1b89df8152a4506" name="abbe27e51571afc04e1b89df8152a4506"></a>
+T &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>stop</b></td></tr>
+<tr class="memdesc:abbe27e51571afc04e1b89df8152a4506"><td class="mdescLeft">&#160;</td><td class="mdescRight">The second element: the end of the range, or the final point of a change. Same as <code>max</code> . <br /></td></tr>
+<tr class="separator:abbe27e51571afc04e1b89df8152a4506"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -345,7 +368,15 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>setIndexed</b> (size_
 const iterator&#160;</td><td class="memItemRight" valign="bottom"><b>start</b></td></tr>
 <tr class="separator:a2eee0593c26a8d23ddd338bf861cd4dc inherit pro_attribs_classdrain_1_1UniTuple"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<hr/>The documentation for this class was generated from the following file:<ul>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;class T&gt;<br />
+class drain::Range&lt; T &gt;</div><p>A pair of values: the first (start, min) and the second (stop, max) one. </p>
+<p>The order is not enforced: min &lt;= max is not required. By design, an inverse range (min &gt; max) is allowed; for example, the direction of change of a fuzzy step (slope) is communicated by the order of its range.</p>
+<p>DOUBLE NAMING: the same two elements are accessible with two pairs of names (references to the same values):</p><ul>
+<li><code>min</code> and <code>max</code> : the original (legacy) names, widely used. They are misleading for an inverse range, because then <code>min</code> is greater than <code>max</code> .</li>
+<li><code>start</code> and <code>stop</code> : the names that do not suggest ordering. Preferred in new code, especially if the direction matters. Not <code>end</code> , because that would hide UniTuple::end() (an iterator), and not <code>begin</code> either. (Compare Python: slice(start, stop).) The functions <a class="el" href="classdrain_1_1Range.html#a605ad89a65446a58151928acf6943fc5" title="Returns the smaller of the elements, whichever is the first.">getMin()</a> and <a class="el" href="classdrain_1_1Range.html#a30d65552cfed6bb48571e4830be78300" title="Returns the greater of the elements, whichever is the first.">getMax()</a> return the true minimum and maximum, whichever the order of the elements is. </li>
+</ul>
+</div><hr/>The documentation for this class was generated from the following file:<ul>
 <li>src/drain/util/<a class="el" href="Range_8h_source.html">Range.h</a></li>
 </ul>
 </div><!-- contents -->

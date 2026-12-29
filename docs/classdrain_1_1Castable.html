@@ -370,9 +370,12 @@ std::ostream &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>toStrea
 <tr class="memitem:ac8167d847c8a60c54bbbca1074c06ec3" id="r_ac8167d847c8a60c54bbbca1074c06ec3"><td class="memItemLeft" align="right" valign="top"><a id="ac8167d847c8a60c54bbbca1074c06ec3" name="ac8167d847c8a60c54bbbca1074c06ec3"></a>
 std::istream &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>fromStream</b> (std::istream &amp;istr)</td></tr>
 <tr class="separator:ac8167d847c8a60c54bbbca1074c06ec3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6a5964dde793aea304c1bfa6daaf5e4b" id="r_a6a5964dde793aea304c1bfa6daaf5e4b"><td class="memItemLeft" align="right" valign="top"><a id="a6a5964dde793aea304c1bfa6daaf5e4b" name="a6a5964dde793aea304c1bfa6daaf5e4b"></a>
-std::string&#160;</td><td class="memItemRight" valign="bottom"><b>toStr</b> () const</td></tr>
+<tr class="memitem:a6a5964dde793aea304c1bfa6daaf5e4b" id="r_a6a5964dde793aea304c1bfa6daaf5e4b"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1Castable.html#a6a5964dde793aea304c1bfa6daaf5e4b">toStr</a> () const</td></tr>
+<tr class="memdesc:a6a5964dde793aea304c1bfa6daaf5e4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the value to a string. Elements of an array are separated by a comma, always.  <br /></td></tr>
 <tr class="separator:a6a5964dde793aea304c1bfa6daaf5e4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a360811acbcb28ab80cada79ca02bc78a" id="r_a360811acbcb28ab80cada79ca02bc78a"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1Castable.html#a360811acbcb28ab80cada79ca02bc78a">toStr</a> (char separator) const</td></tr>
+<tr class="memdesc:a360811acbcb28ab80cada79ca02bc78a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the value to a string, separating the elements of an array with the given character.  <br /></td></tr>
+<tr class="separator:a360811acbcb28ab80cada79ca02bc78a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4a3139a9629416da3ea038ddfe434490" id="r_a4a3139a9629416da3ea038ddfe434490"><td class="memItemLeft" align="right" valign="top"><a id="a4a3139a9629416da3ea038ddfe434490" name="a4a3139a9629416da3ea038ddfe434490"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>typeInfo</b> (std::ostream &amp;ostr) const</td></tr>
 <tr class="memdesc:a4a3139a9629416da3ea038ddfe434490"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a string of type indentifier char and size in bytes, for example [C@8] for unsigned char and [s@16] for signed short int.". <br /></td></tr>
@@ -450,10 +453,9 @@ template&lt;class F &gt; </td></tr>
 <tr class="memitem:abd78ab96c7b16d1bcd56a6109069668b"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><b>setPtr</b> (void *p)</td></tr>
 <tr class="memdesc:abd78ab96c7b16d1bcd56a6109069668b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores the pointer and its storage type F. Assumes elementCount=1. <br /></td></tr>
 <tr class="separator:abd78ab96c7b16d1bcd56a6109069668b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6fcb9f71fbd5213f9209a566e969c28c" id="r_a6fcb9f71fbd5213f9209a566e969c28c"><td class="memTemplParams" colspan="2"><a id="a6fcb9f71fbd5213f9209a566e969c28c" name="a6fcb9f71fbd5213f9209a566e969c28c"></a>
-template&lt;class F &gt; </td></tr>
-<tr class="memitem:a6fcb9f71fbd5213f9209a566e969c28c"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><b>setPtr</b> (F &amp;p)</td></tr>
-<tr class="memdesc:a6fcb9f71fbd5213f9209a566e969c28c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores the pointer and its storage type F. <br /></td></tr>
+<tr class="memitem:a6fcb9f71fbd5213f9209a566e969c28c" id="r_a6fcb9f71fbd5213f9209a566e969c28c"><td class="memTemplParams" colspan="2">template&lt;class F &gt; </td></tr>
+<tr class="memitem:a6fcb9f71fbd5213f9209a566e969c28c"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdrain_1_1Castable.html#a6fcb9f71fbd5213f9209a566e969c28c">setPtr</a> (F &amp;p)</td></tr>
+<tr class="memdesc:a6fcb9f71fbd5213f9209a566e969c28c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stores the pointer and its storage type F.  <br /></td></tr>
 <tr class="separator:a6fcb9f71fbd5213f9209a566e969c28c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a08e5e4db33e0a592860eaeb9f41f1f7a" id="r_a08e5e4db33e0a592860eaeb9f41f1f7a"><td class="memItemLeft" align="right" valign="top"><a id="a08e5e4db33e0a592860eaeb9f41f1f7a" name="a08e5e4db33e0a592860eaeb9f41f1f7a"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>setPtr</b> (void *p, const std::type_info &amp;t, size_t count=1)</td></tr>
@@ -1201,8 +1203,39 @@ template&lt;class T &gt; </div>
 
 </div>
 </div>
+<a id="a6fcb9f71fbd5213f9209a566e969c28c" name="a6fcb9f71fbd5213f9209a566e969c28c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fcb9f71fbd5213f9209a566e969c28c">&#9670;&#160;</a></span>setPtr() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class F &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setPtr </td>
+          <td>(</td>
+          <td class="paramtype">F &amp;&#160;</td>
+          <td class="paramname"><em>p</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stores the pointer and its storage type F. </p>
+<p>Only scalars of basic types and std::string are accepted. By design, a std::vector can not be linked: a <a class="el" href="classdrain_1_1Castable.html">Castable</a> points to the memory address of the first element of a C style array, but that address may change when the vector is resized. Use a <a class="el" href="classdrain_1_1UniTuple.html" title="Tuple of N elements of type T.">UniTuple</a> (or a pointer, type and count) for a fixed-size array. </p>
+
+</div>
+</div>
 <a id="a0764f01d3c4187c4835cd971a163f282" name="a0764f01d3c4187c4835cd971a163f282"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0764f01d3c4187c4835cd971a163f282">&#9670;&#160;</a></span>setPtr()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a0764f01d3c4187c4835cd971a163f282">&#9670;&#160;</a></span>setPtr() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1372,6 +1405,53 @@ template&lt;class T &gt; </div>
   </dd>
 </dl>
 <p>The most general container insert method</p>
+
+</div>
+</div>
+<a id="a6a5964dde793aea304c1bfa6daaf5e4b" name="a6a5964dde793aea304c1bfa6daaf5e4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a5964dde793aea304c1bfa6daaf5e4b">&#9670;&#160;</a></span>toStr() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string toStr </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Converts the value to a string. Elements of an array are separated by a comma, always. </p>
+<p>Legacy behaviour, kept as is: the output separator of this object (see <a class="el" href="classdrain_1_1Castable.html#a645bfa064367ffcbc763b15c92f5a5ee">getOutputSeparator()</a>) is ignored, unlike in <code>os</code> &lt;&lt; castable . Use toStr(char) to get the object's own separator or any other. </p>
+
+</div>
+</div>
+<a id="a360811acbcb28ab80cada79ca02bc78a" name="a360811acbcb28ab80cada79ca02bc78a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a360811acbcb28ab80cada79ca02bc78a">&#9670;&#160;</a></span>toStr() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string toStr </td>
+          <td>(</td>
+          <td class="paramtype">char&#160;</td>
+          <td class="paramname"><em>separator</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Converts the value to a string, separating the elements of an array with the given character. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">separator</td><td>- the character between array elements; if the null char, <a class="el" href="classdrain_1_1Castable.html#a645bfa064367ffcbc763b15c92f5a5ee">getOutputSeparator()</a> is used.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Strings (std::string, char arrays) are returned as such, as in <a class="el" href="classdrain_1_1Castable.html#a6a5964dde793aea304c1bfa6daaf5e4b" title="Converts the value to a string. Elements of an array are separated by a comma, always.">toStr()</a>. </p>
 
 </div>
 </div>

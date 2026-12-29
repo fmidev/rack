@@ -141,6 +141,10 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a518b8a66e5cfe510355da74b095f405a"><td class="memTemplItemLeft" align="right" valign="top">static void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdrain_1_1TextDecoratorVt100.html#a518b8a66e5cfe510355da74b095f405a">appendCodes</a> (const <a class="el" href="classdrain_1_1EnumFlagger.html">EnumFlagger</a>&lt; F &gt; &amp;styleFlags, std::list&lt; int &gt; &amp;codes)</td></tr>
 <tr class="memdesc:a518b8a66e5cfe510355da74b095f405a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Internal utility: convert given abstract style to numeric VT100 codes.  <br /></td></tr>
 <tr class="separator:a518b8a66e5cfe510355da74b095f405a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35cf94ccb9592916f45cc788af5de335" id="r_a35cf94ccb9592916f45cc788af5de335"><td class="memTemplParams" colspan="2">template&lt;typename E &gt; </td></tr>
+<tr class="memitem:a35cf94ccb9592916f45cc788af5de335"><td class="memTemplItemLeft" align="right" valign="top">static void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdrain_1_1TextDecoratorVt100.html#a35cf94ccb9592916f45cc788af5de335">appendCodes</a> (const <a class="el" href="classdrain_1_1EnumFlagger.html">EnumFlagger</a>&lt; <a class="el" href="classdrain_1_1SingleFlagger.html">SingleFlagger</a>&lt; E &gt; &gt; &amp;flagger, std::list&lt; int &gt; &amp;codes)</td></tr>
+<tr class="memdesc:a35cf94ccb9592916f45cc788af5de335"><td class="mdescLeft">&#160;</td><td class="mdescRight">Single-valued flaggers (colour, line): the value is one enum, not a bit vector.  <br /></td></tr>
+<tr class="separator:a35cf94ccb9592916f45cc788af5de335"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
@@ -315,7 +319,7 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>separator</b><
 </div>
 </div>
 <a id="a518b8a66e5cfe510355da74b095f405a" name="a518b8a66e5cfe510355da74b095f405a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a518b8a66e5cfe510355da74b095f405a">&#9670;&#160;</a></span>appendCodes()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a518b8a66e5cfe510355da74b095f405a">&#9670;&#160;</a></span>appendCodes() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -364,6 +368,47 @@ template&lt;typename F &gt; </div>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a35cf94ccb9592916f45cc788af5de335" name="a35cf94ccb9592916f45cc788af5de335"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35cf94ccb9592916f45cc788af5de335">&#9670;&#160;</a></span>appendCodes() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename E &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void appendCodes </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classdrain_1_1EnumFlagger.html">EnumFlagger</a>&lt; <a class="el" href="classdrain_1_1SingleFlagger.html">SingleFlagger</a>&lt; E &gt; &gt; &amp;&#160;</td>
+          <td class="paramname"><em>flagger</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::list&lt; int &gt; &amp;&#160;</td>
+          <td class="paramname"><em>codes</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Single-valued flaggers (colour, line): the value is one enum, not a bit vector. </p>
+<p><a class="el" href="structdrain_1_1Enum.html" title="A container for a static dictionary of enumeration values.">Enum</a> values of colours (BLACK=1, GRAY=2, RED=3, ...) overlap as bits, so they must not be resolved as flags: RED would be output also as BLACK and GRAY. </p>
 
 </div>
 </div>

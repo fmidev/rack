@@ -248,6 +248,12 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a59e49f3985997fcbf02e9318bd5e3fb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a09986f0a2a2b59313a53ee2cf86f5640" id="r_a09986f0a2a2b59313a53ee2cf86f5640"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classrack_1_1DataSet.html">virtual</a> drain::image::TreeSVG &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrack_1_1RackContext.html#a09986f0a2a2b59313a53ee2cf86f5640">getStackedGroup</a> () <a class="el" href="classrack_1_1DataSet.html">final</a> <a class="el" href="classrack_1_1DataSet.html">override</a></td></tr>
 <tr class="separator:a09986f0a2a2b59313a53ee2cf86f5640"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93f156bdfddc34138efeaa66b56146c2" id="r_a93f156bdfddc34138efeaa66b56146c2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structdrain_1_1UnaryFunctor.html">drain::UnaryFunctor</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrack_1_1RackContext.html#a93f156bdfddc34138efeaa66b56146c2">getFunctor</a> (<a class="el" href="classdrain_1_1LocalCloner.html">drain::LocalCloner</a>&lt; <a class="el" href="structdrain_1_1UnaryFunctor.html">drain::UnaryFunctor</a> &gt; &amp;<a class="el" href="classrack_1_1DataSet.html">localBank</a>, <a class="el" href="classrack_1_1DataSet.html">const</a> std::string &amp;<a class="el" href="classrack_1_1DataSet.html">setup</a>=&quot;&quot;) <a class="el" href="classrack_1_1DataSet.html">const</a></td></tr>
+<tr class="memdesc:a93f156bdfddc34138efeaa66b56146c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a functor from a setup string, "name" or "name,arg1,arg2,..." , by default from <code>--functor</code> (ctx.functor).  <br /></td></tr>
+<tr class="separator:a93f156bdfddc34138efeaa66b56146c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1168d31125550951d1a82fde95c1e65f" id="r_a1168d31125550951d1a82fde95c1e65f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classrack_1_1Beam.html">rack::Beam</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrack_1_1RackContext.html#a1168d31125550951d1a82fde95c1e65f">getBeam</a> (<a class="el" href="classrack_1_1DataSet.html">const</a> std::string &amp;<a class="el" href="classrack_1_1DataSet.html">setup</a>=&quot;&quot;) <a class="el" href="classrack_1_1DataSet.html">const</a></td></tr>
+<tr class="memdesc:a1168d31125550951d1a82fde95c1e65f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a beam model from a setup string, "width[=deg]" , by default from <code>--beam</code> (ctx.beam).  <br /></td></tr>
+<tr class="separator:a1168d31125550951d1a82fde95c1e65f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2ab3707ab4937c485ca35dfdec38f255" id="r_a2ab3707ab4937c485ca35dfdec38f255"><td class="memItemLeft" align="right" valign="top"><a id="a2ab3707ab4937c485ca35dfdec38f255" name="a2ab3707ab4937c485ca35dfdec38f255"></a>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>getFormattedStatus</b> (<a class="el" href="classrack_1_1DataSet.html">const</a> std::string &amp;s) <a class="el" href="classrack_1_1DataSet.html">const</a></td></tr>
 <tr class="separator:a2ab3707ab4937c485ca35dfdec38f255"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -468,11 +474,11 @@ Public Attributes</h2></td></tr>
 <tr class="separator:a3331cf0b6b561268d3fcbe51d31cfb71"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa62150722a9e40c3340b2750b5c007d0" id="r_aa62150722a9e40c3340b2750b5c007d0"><td class="memItemLeft" align="right" valign="top"><a id="aa62150722a9e40c3340b2750b5c007d0" name="aa62150722a9e40c3340b2750b5c007d0"></a>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>inputPrefix</b></td></tr>
-<tr class="memdesc:aa62150722a9e40c3340b2750b5c007d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Path prefix for input files. Move to resources? <br /></td></tr>
+<tr class="memdesc:aa62150722a9e40c3340b2750b5c007d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Path prefix for input files. <br /></td></tr>
 <tr class="separator:aa62150722a9e40c3340b2750b5c007d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af87510555dd389ff01e32704dc80bc46" id="r_af87510555dd389ff01e32704dc80bc46"><td class="memItemLeft" align="right" valign="top"><a id="af87510555dd389ff01e32704dc80bc46" name="af87510555dd389ff01e32704dc80bc46"></a>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>outputPrefix</b></td></tr>
-<tr class="memdesc:af87510555dd389ff01e32704dc80bc46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Path prefix for output files. Move to resources? <br /></td></tr>
+<tr class="memdesc:af87510555dd389ff01e32704dc80bc46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Path prefix for output files. <br /></td></tr>
 <tr class="separator:af87510555dd389ff01e32704dc80bc46"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab69beb48b2e732af686b2849612a777b" id="r_ab69beb48b2e732af686b2849612a777b"><td class="memItemLeft" align="right" valign="top"><a id="ab69beb48b2e732af686b2849612a777b" name="ab69beb48b2e732af686b2849612a777b"></a>
 <a class="el" href="structrack_1_1PolarSelector.html">PolarSelector</a>&#160;</td><td class="memItemRight" valign="bottom"><b>polarSelector</b></td></tr>
@@ -490,6 +496,12 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>outputPrefix</
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>targetEncoding</b></td></tr>
 <tr class="memdesc:a0470ed466227d970c549f7c1da5a0df1 inherit pub_attribs_classrack_1_1ProductConf"><td class="mdescLeft">&#160;</td><td class="mdescRight">How the (main) output is encoded. <br /></td></tr>
 <tr class="separator:a0470ed466227d970c549f7c1da5a0df1 inherit pub_attribs_classrack_1_1ProductConf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a062b51fd4561a32aab6d93f4e14fe4 inherit pub_attribs_classrack_1_1ProductConf" id="r_a9a062b51fd4561a32aab6d93f4e14fe4"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrack_1_1ProductConf.html#a9a062b51fd4561a32aab6d93f4e14fe4">functor</a></td></tr>
+<tr class="memdesc:a9a062b51fd4561a32aab6d93f4e14fe4 inherit pub_attribs_classrack_1_1ProductConf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Functor (name and parameters, "name:arg1:arg2...") for the next command that supports it. Set by <code>--functor</code> .  <br /></td></tr>
+<tr class="separator:a9a062b51fd4561a32aab6d93f4e14fe4 inherit pub_attribs_classrack_1_1ProductConf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a82b7c6b2a8094b8a9ef39904adedffaa inherit pub_attribs_classrack_1_1ProductConf" id="r_a82b7c6b2a8094b8a9ef39904adedffaa"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrack_1_1ProductConf.html#a82b7c6b2a8094b8a9ef39904adedffaa">beam</a></td></tr>
+<tr class="memdesc:a82b7c6b2a8094b8a9ef39904adedffaa inherit pub_attribs_classrack_1_1ProductConf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Radar beam model setup (like "width=1.0", or just "1.0") for the next command that supports it. Set by <code>--beam</code> .  <br /></td></tr>
+<tr class="separator:a82b7c6b2a8094b8a9ef39904adedffaa inherit pub_attribs_classrack_1_1ProductConf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a29b7238397966b974ac5f6978867d32a inherit pub_attribs_classrack_1_1ProductConf" id="r_a29b7238397966b974ac5f6978867d32a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classrack_1_1ODIMPathElem.html">ODIMPathElem</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrack_1_1ProductConf.html#a29b7238397966b974ac5f6978867d32a">appendResults</a></td></tr>
 <tr class="memdesc:a29b7238397966b974ac5f6978867d32a inherit pub_attribs_classrack_1_1ProductConf"><td class="mdescLeft">&#160;</td><td class="mdescRight">If set, appends outputs in an hdf5 structure instead of overwriting.  <br /></td></tr>
 <tr class="separator:a29b7238397966b974ac5f6978867d32a inherit pub_attribs_classrack_1_1ProductConf"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -720,6 +732,33 @@ const std::string&#160;</td><td class="memItemRight" valign="bottom"><b>name</b>
 
 </div>
 </div>
+<a id="a1168d31125550951d1a82fde95c1e65f" name="a1168d31125550951d1a82fde95c1e65f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1168d31125550951d1a82fde95c1e65f">&#9670;&#160;</a></span>getBeam()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classrack_1_1Beam.html">rack::Beam</a> getBeam </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classrack_1_1DataSet.html">const</a> std::string &amp;&#160;</td>
+          <td class="paramname"><em>setup</em> = <code>&quot;&quot;</code></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creates a beam model from a setup string, "width[=deg]" , by default from <code>--beam</code> (ctx.beam). </p>
+<p>Throws std::runtime_error if the setup is invalid. If the setup is empty, returns the default beam (<a class="el" href="classrack_1_1Beam.html">rack::Beam()</a>). Commands should check <code>!ctx</code>.beam.empty() first, to see if &ndash;beam was issued explicitly.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">setup</td><td>- beam setup; if empty, ctx.beam is used. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a0d000e7ea366108a0270119521d32745" name="a0d000e7ea366108a0270119521d32745"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0d000e7ea366108a0270119521d32745">&#9670;&#160;</a></span>getComposite()</h2>
 
@@ -738,6 +777,44 @@ const std::string&#160;</td><td class="memItemRight" valign="bottom"><b>name</b>
 <p>Get composite, preferring either shared or private (if defined).</p>
 <p>Both ways, a defined composite is preferred.</p>
 <dl class="section return"><dt>Returns</dt><dd>Object containing compositing arrays. </dd></dl>
+
+</div>
+</div>
+<a id="a93f156bdfddc34138efeaa66b56146c2" name="a93f156bdfddc34138efeaa66b56146c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93f156bdfddc34138efeaa66b56146c2">&#9670;&#160;</a></span>getFunctor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structdrain_1_1UnaryFunctor.html">drain::UnaryFunctor</a> &amp; getFunctor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classdrain_1_1LocalCloner.html">drain::LocalCloner</a>&lt; <a class="el" href="structdrain_1_1UnaryFunctor.html">drain::UnaryFunctor</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>localBank</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classrack_1_1DataSet.html">const</a> std::string &amp;&#160;</td>
+          <td class="paramname"><em>setup</em> = <code>&quot;&quot;</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creates a functor from a setup string, "name" or "name,arg1,arg2,..." , by default from <code>--functor</code> (ctx.functor). </p>
+<p>The functor is cloned to <code>localBank</code> which owns it and must outlive the returned reference. Throws std::runtime_error if the name is unknown or the arguments are invalid. Commands should check <code>!ctx</code>.functor.empty() first, to see if &ndash;functor was issued explicitly.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">localBank</td><td>- owner of the cloned functor </td></tr>
+    <tr><td class="paramname">setup</td><td>- functor setup; if empty, ctx.functor is used. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

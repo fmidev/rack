@@ -134,6 +134,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a82fed50bd73270f2123977cd305ec8a1" id="r_a82fed50bd73270f2123977cd305ec8a1"><td class="memItemLeft" align="right" valign="top"><a id="a82fed50bd73270f2123977cd305ec8a1" name="a82fed50bd73270f2123977cd305ec8a1"></a>
 <a class="el" href="classdrain_1_1image_1_1CoordinatePolicy.html">CoordinatePolicy</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (const <a class="el" href="classdrain_1_1image_1_1CoordinatePolicy.html">CoordinatePolicy</a> &amp;policy)</td></tr>
 <tr class="separator:a82fed50bd73270f2123977cd305ec8a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49936f35c020685ef2320cdd9061a1ad" id="r_a49936f35c020685ef2320cdd9061a1ad"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classdrain_1_1image_1_1CoordinatePolicy.html">CoordinatePolicy</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1image_1_1CoordinatePolicy.html#a49936f35c020685ef2320cdd9061a1ad">setAll</a> (EdgePolicy::index_t policy)</td></tr>
+<tr class="memdesc:a49936f35c020685ef2320cdd9061a1ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the same policy for all the four edges (x and y, underflow and overflow).  <br /></td></tr>
+<tr class="separator:a49936f35c020685ef2320cdd9061a1ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4bac3b509e3ec5554eeadfbeae74092b" id="r_a4bac3b509e3ec5554eeadfbeae74092b"><td class="memItemLeft" align="right" valign="top"><a id="a4bac3b509e3ec5554eeadfbeae74092b" name="a4bac3b509e3ec5554eeadfbeae74092b"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>isSet</b> ()</td></tr>
 <tr class="separator:a4bac3b509e3ec5554eeadfbeae74092b"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -334,8 +337,32 @@ const iterator&#160;</td><td class="memItemRight" valign="bottom"><b>start</b></
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Policies for coordinate underflows and overflows. </p>
-</div><hr/>The documentation for this class was generated from the following file:<ul>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a49936f35c020685ef2320cdd9061a1ad" name="a49936f35c020685ef2320cdd9061a1ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49936f35c020685ef2320cdd9061a1ad">&#9670;&#160;</a></span>setAll()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdrain_1_1image_1_1CoordinatePolicy.html">CoordinatePolicy</a> &amp; setAll </td>
+          <td>(</td>
+          <td class="paramtype">EdgePolicy::index_t&#160;</td>
+          <td class="paramname"><em>policy</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the same policy for all the four edges (x and y, underflow and overflow). </p>
+<p>REVISED (2026): earlier, a single policy given to <a class="el" href="classdrain_1_1image_1_1ImageConf.html#a38a1d0fd222c26e6a3be17bf597fee76" title="Does not set any CoordinateHandler object.">ImageConf::setCoordinatePolicy()</a> was assigned only to the first element (x underflow), leaving the others unchanged; now <code>LIMIT</code> , <code>WRAP</code> and <code>MIRROR</code> fill all the four elements. A notification (Logger::revised) is issued about the change.</p>
+<p>The exception is EdgePolicy::POLAR, which is meaningful only as the x underflow policy (negative range is mapped over the origin to the opposite azimuth) and has no sense for a rectangular image in other edges. Hence, POLAR is assigned to the first element only, as before, like in <code>setCoordinatePolicy(POLAR, WRAP, LIMIT, WRAP)</code>. </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
 <li>src/drain/image/<a class="el" href="CoordinatePolicy_8h_source.html">CoordinatePolicy.h</a></li>
+<li>src/drain/image/<b>CoordinatePolicy.cpp</b></li>
 </ul>
 </div><!-- contents -->
 <!-- HTML footer for doxygen 1.8.17-->

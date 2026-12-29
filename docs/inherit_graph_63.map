@@ -1,7 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,31,44,56"/>
-<area shape="rect" id="Node000001" href="$classdrain_1_1EnumFlagger.html" title="Flagger accepting values of enum type E." alt="" coords="107,5,254,31"/>
-<area shape="poly" id="edge696_Node000000_Node000001" title=" " alt="" coords="57,36,107,27,108,33,58,41"/>
-<area shape="rect" id="Node000002" href="$classrack_1_1RadarDataFunctor.html" title="Checks nodata and undetect before calling the functor." alt="" coords="92,55,269,80"/>
-<area shape="poly" id="edge697_Node000000_Node000002" title=" " alt="" coords="58,46,99,52,98,57,57,51"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,13,139,38"/>
+<area shape="rect" id="Node000001" href="$classdrain_1_1image_1_1Window.html" title=" " alt="" coords="187,5,411,45"/>
+<area shape="poly" id="edge703_Node000000_Node000001" title=" " alt="" coords="152,23,186,23,186,28,152,28"/>
 </map>

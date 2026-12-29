@@ -91,13 +91,16 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
+<p>Exponentially decreasing intensities.  
+ <a href="classdrain_1_1image_1_1DistanceModelExponential.html#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="DistanceModelExponential_8h_source.html">DistanceModelExponential.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for DistanceModelExponential:</div>
 <div class="dyncontent">
 <div class="center"><img src="classdrain_1_1image_1_1DistanceModelExponential__inherit__graph.png" border="0" usemap="#aDistanceModelExponential_inherit__map" alt="Inheritance graph"/></div>
 <map name="aDistanceModelExponential_inherit__map" id="aDistanceModelExponential_inherit__map">
-<area shape="rect" title=" " alt="" coords="5,152,201,177"/>
+<area shape="rect" title="Exponentially decreasing intensities." alt="" coords="5,152,201,177"/>
 <area shape="rect" href="classdrain_1_1image_1_1DistanceModel.html" title="Base class for linear and exponential distances in rectangular pixel images." alt="" coords="44,79,163,104"/>
 <area shape="poly" title=" " alt="" coords="106,118,106,152,101,152,101,118"/>
 <area shape="rect" href="classdrain_1_1BeanLike.html" title="Something which has a name, a description and possibly some parameters of varying type." alt="" coords="63,5,144,31"/>
@@ -109,7 +112,7 @@ Collaboration diagram for DistanceModelExponential:</div>
 <div class="dyncontent">
 <div class="center"><img src="classdrain_1_1image_1_1DistanceModelExponential__coll__graph.png" border="0" usemap="#aDistanceModelExponential_coll__map" alt="Collaboration graph"/></div>
 <map name="aDistanceModelExponential_coll__map" id="aDistanceModelExponential_coll__map">
-<area shape="rect" title=" " alt="" coords="1317,70,1513,95"/>
+<area shape="rect" title="Exponentially decreasing intensities." alt="" coords="1317,70,1513,95"/>
 <area shape="rect" href="classdrain_1_1image_1_1DistanceModel.html" title="Base class for linear and exponential distances in rectangular pixel images." alt="" coords="1149,70,1268,95"/>
 <area shape="poly" title=" " alt="" coords="1282,80,1317,80,1317,85,1282,85"/>
 <area shape="rect" href="classdrain_1_1BeanLike.html" title="Something which has a name, a description and possibly some parameters of varying type." alt="" coords="873,7,954,33"/>
@@ -347,7 +350,10 @@ const std::string&#160;</td><td class="memItemRight" valign="bottom"><b>descript
 <tr class="separator:a14a3c777481986f2ca3267992d4f233c inherit pro_attribs_classdrain_1_1BeanLike"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>In this model, the diagonal decay is computed as \( d_d = \log - \sqrt { \log^2 d_x + \log^2 d_x } \) because \( d_d = \log - \sqrt { \log^2 d_x + \log^2 d_x } \) </p>
+<div class="textblock"><p>Exponentially decreasing intensities. </p>
+<p>The radius \( r \) is given so that it matches the radius of the linear model: the linear model reaches zero at \( r \) and has the value 0.5 at \( r/2 \) (the "half-width"). Correspondingly, the exponential model has the value 0.5 at the distance \( r/2 \), that is, the decay per pixel is \( a = 2^{-2/r} \) and the value at distance \( d \) is \( a^d = 2^{-2d/r} \) . (Hence, the half-life is \( r/2 \) , not \( r \) . Unlike in the linear model, the value never reaches zero.)</p>
+<p>In diagonal directions, the decay is computed from the logarithms of the horizontal and vertical decays: \( c(d_x,d_y) = \exp\left( -\sqrt{ (d_x \ln a_h)^2 + (d_y \ln a_v)^2 } \right) \) which equals \( a^{\sqrt{d_x^2 + d_y^2}} \) if \( a_h = a_v = a \) , that is, the decay depends on the Euclidean distance.</p>
+<p>Special radii: negative = infinite (no decay, \( a = 1 \) ), zero = peak (no spreading, \( a = 0 \) ). </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a4ea5221377f4cdc59b2953ae4e987373" name="a4ea5221377f4cdc59b2953ae4e987373"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4ea5221377f4cdc59b2953ae4e987373">&#9670;&#160;</a></span>decrease()</h2>

@@ -1,7 +1,9 @@
 <map id="PrefixChecker" name="PrefixChecker">
-<area shape="rect" id="Node000001" title="A debugging facility. Obsolete?" alt="" coords="87,5,198,31"/>
+<area shape="rect" id="Node000001" title="A debugging facility. Obsolete?" alt="" coords="163,5,274,31"/>
 <area shape="rect" id="Node000002" href="$classrack_1_1CmdInputPrefix.html" title="Path prefix string for subsequent input files." alt="" coords="5,79,128,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,42,81,80,77,76,119,38"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,39,93,81,90,76,181,34"/>
 <area shape="rect" id="Node000003" href="$classrack_1_1CmdOutputPrefix.html" title=" " alt="" coords="152,79,285,104"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="167,38,208,76,204,80,163,42"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="221,44,221,79,216,79,216,44"/>
+<area shape="rect" id="Node000004" href="$classrack_1_1CmdPathPrefix.html" title="Path prefix string for subsequent input files." alt="" coords="309,79,427,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="256,34,345,76,342,81,254,39"/>
 </map>

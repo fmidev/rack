@@ -484,6 +484,7 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdrain_1_1PythonSerializer.html">PythonSerializer</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1Range.html">Range</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A pair of values: the first (start, min) and the second (stop, max) one.  <a href="classdrain_1_1Range.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdrain_1_1Rectangle.html">Rectangle</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rectange defined through lower left and upper right coordinates.  <a href="structdrain_1_1Rectangle.html#details">More...</a><br /></td></tr>
@@ -587,6 +588,8 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdrain_1_1TestLogStyle.html">TestLogStyle</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets coloured (VT100) log output as the default in programs that include this header.  <a href="structdrain_1_1TestLogStyle.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structdrain_1_1TestSection.html">TestSection</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1TextDecorator.html">TextDecorator</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Utility for ...  <a href="classdrain_1_1TextDecorator.html#details">More...</a><br /></td></tr>
@@ -1095,10 +1098,10 @@ std::ostream &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operato
 template&lt;class T , class L &gt; </td></tr>
 <tr class="memitem:a0f679073fb00991a52ad76ec6fa3282e"><td class="memTemplItemLeft" align="right" valign="top">std::ostream &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><b>operator&lt;&lt;</b> (std::ostream &amp;ostr, const <a class="el" href="classdrain_1_1Sprintlet.html">Sprintlet</a>&lt; T, L &gt; &amp;sp)</td></tr>
 <tr class="separator:a0f679073fb00991a52ad76ec6fa3282e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3b6dd7d5dacd841d88702fc476b3bce9" id="r_a3b6dd7d5dacd841d88702fc476b3bce9"><td class="memTemplParams" colspan="2"><a id="a3b6dd7d5dacd841d88702fc476b3bce9" name="a3b6dd7d5dacd841d88702fc476b3bce9"></a>
-template&lt;class T &gt; </td></tr>
-<tr class="memitem:a3b6dd7d5dacd841d88702fc476b3bce9"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classdrain_1_1Sprintlet.html">Sprintlet</a>&lt; T &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><b>sprinter</b> (const T &amp;x, const char *arrayCaps, const char *mapCaps=&quot;{,}&quot;, const char *pairCaps=&quot;(:)&quot;, const char *stringCaps=&quot;\&quot;&quot;)</td></tr>
-<tr class="separator:a3b6dd7d5dacd841d88702fc476b3bce9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6860673150d6ace366848d0be375f910" id="r_a6860673150d6ace366848d0be375f910"><td class="memTemplParams" colspan="2">template&lt;class T &gt; </td></tr>
+<tr class="memitem:a6860673150d6ace366848d0be375f910"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classdrain_1_1Sprintlet.html">Sprintlet</a>&lt; T &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacedrain.html#a6860673150d6ace366848d0be375f910">sprinter</a> (const T &amp;x, const char *arrayChars, const char *mapChars=&quot;{,}&quot;, const char *pairChars=&quot;(:)&quot;, const char *stringChars=&quot;\&quot;&quot;, const char *keyChars=nullptr)</td></tr>
+<tr class="memdesc:a6860673150d6ace366848d0be375f910"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a <a class="el" href="classdrain_1_1Sprintlet.html">Sprintlet</a> with a layout given as character strings.  <br /></td></tr>
+<tr class="separator:a6860673150d6ace366848d0be375f910"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7e8a9b0d650511fdd0976b32f5cd9b8b" id="r_a7e8a9b0d650511fdd0976b32f5cd9b8b"><td class="memTemplParams" colspan="2"><a id="a7e8a9b0d650511fdd0976b32f5cd9b8b" name="a7e8a9b0d650511fdd0976b32f5cd9b8b"></a>
 template&lt;class T &gt; </td></tr>
 <tr class="memitem:a7e8a9b0d650511fdd0976b32f5cd9b8b"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classdrain_1_1Sprintlet.html">Sprintlet</a>&lt; T &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><b>sprinter</b> (const T &amp;x, const <a class="el" href="structdrain_1_1SprinterLayout.html">SprinterLayout</a> &amp;layout=<a class="el" href="classdrain_1_1Sprinter.html#af8f0689b7a24be4bcde36addd2e0d48a">Sprinter::jsonLayout</a>)</td></tr>
@@ -1967,7 +1970,7 @@ FlexibleVariable assignments</h1>
         <td type="uint64">0</td>
         <td type="float">0</td>
         <td type="double">0</td>
-        <td type="char-array">"0" ©</td>
+        <td type="char-array">"false" ©</td>
       </tr>
       <tr class="code">
         <td>bool</td>
@@ -1980,7 +1983,7 @@ FlexibleVariable assignments</h1>
         <td type="uint64">1</td>
         <td type="float">1</td>
         <td type="double">1</td>
-        <td type="char-array">"1" ©</td>
+        <td type="char-array">"true" ©</td>
       </tr>
       <tr class="code">
         <td>int</td>
@@ -2333,33 +2336,7 @@ FlexibleVariable assignments</h1>
       <tr class="code">
         <td>void *</td>
         <td>nullptr</td>
-        <td type="bool">
-          <span class="warn">false</span>
-        </td>
-        <td type="uint8">
-          <span class="warn"> </span>
-        </td>
-        <td type="char">
-          <span class="warn">n</span>
-        </td>
-        <td type="int16">
-          <span class="warn">0</span>
-        </td>
-        <td type="int32">
-          <span class="warn">0</span>
-        </td>
-        <td type="uint64">
-          <span class="warn">0</span>
-        </td>
-        <td type="float">
-          <span class="warn">0</span>
-        </td>
-        <td type="double">
-          <span class="warn">0</span>
-        </td>
-        <td type="char-array">
-          <span class="warn">"nullptr" ©</span>
-        </td>
+        <td type="void">null</td>
       </tr>
       <tr>
         <th class="right" colspan="2">Variables...</th>
@@ -2885,7 +2862,7 @@ Reference assignments</h1>
         <td type="uint64">0 ®</td>
         <td type="float">0 ®</td>
         <td type="double">0 ®</td>
-        <td type="std::string">"0" ®</td>
+        <td type="std::string">"false" ®</td>
       </tr>
       <tr class="code">
         <td>bool</td>
@@ -2898,7 +2875,7 @@ Reference assignments</h1>
         <td type="uint64">1 ®</td>
         <td type="float">1 ®</td>
         <td type="double">1 ®</td>
-        <td type="std::string">"1" ®</td>
+        <td type="std::string">"true" ®</td>
       </tr>
       <tr class="code">
         <td>int</td>
@@ -3267,33 +3244,7 @@ Reference assignments</h1>
       <tr class="code">
         <td>void *</td>
         <td>nullptr</td>
-        <td type="bool">
-          <span class="warn">false ®</span>
-        </td>
-        <td type="uint8">
-          <span class="warn">  ®</span>
-        </td>
-        <td type="char">
-          <span class="warn">n ®</span>
-        </td>
-        <td type="int16">
-          <span class="warn">0 ®</span>
-        </td>
-        <td type="int32">
-          <span class="warn">0 ®</span>
-        </td>
-        <td type="uint64">
-          <span class="warn">0 ®</span>
-        </td>
-        <td type="float">
-          <span class="warn">0 ®</span>
-        </td>
-        <td type="double">
-          <span class="warn">0 ®</span>
-        </td>
-        <td type="std::string">
-          <span class="warn">"nullptr" ®</span>
-        </td>
+        <td type="void">null</td>
       </tr>
       <tr>
         <th class="right" colspan="2">Variables...</th>
@@ -4008,7 +3959,7 @@ Variable assignments</h1>
         <td type="uint64">0</td>
         <td type="float">0</td>
         <td type="double">0</td>
-        <td type="char-array">"0" ©</td>
+        <td type="char-array">"false" ©</td>
       </tr>
       <tr class="code">
         <td>bool</td>
@@ -4021,7 +3972,7 @@ Variable assignments</h1>
         <td type="uint64">1</td>
         <td type="float">1</td>
         <td type="double">1</td>
-        <td type="char-array">"1" ©</td>
+        <td type="char-array">"true" ©</td>
       </tr>
       <tr class="code">
         <td>int</td>
@@ -4374,33 +4325,7 @@ Variable assignments</h1>
       <tr class="code">
         <td>void *</td>
         <td>nullptr</td>
-        <td type="bool">
-          <span class="warn">false</span>
-        </td>
-        <td type="uint8">
-          <span class="warn"> </span>
-        </td>
-        <td type="char">
-          <span class="warn">n</span>
-        </td>
-        <td type="int16">
-          <span class="warn">0</span>
-        </td>
-        <td type="int32">
-          <span class="warn">0</span>
-        </td>
-        <td type="uint64">
-          <span class="warn">0</span>
-        </td>
-        <td type="float">
-          <span class="warn">0</span>
-        </td>
-        <td type="double">
-          <span class="warn">0</span>
-        </td>
-        <td type="char-array">
-          <span class="warn">"nullptr" ©</span>
-        </td>
+        <td type="void">null</td>
       </tr>
       <tr>
         <th class="right" colspan="2">Variables...</th>
@@ -5007,6 +4932,81 @@ template&lt;class T &gt; </div>
 <p>The Self-Organising Map by Teuvo Kohonen.</p>
 <p>The template</p>
 <p>The coordinates of the map apply matrix convention ie. <code>map</code>[i][j] refers to element j on row i. The map is implemented a std::vector&lt;vector&lt;T&gt; &gt; . Generates a vector with values 0...255 sampled from uniform distribution. Utility to write contents of a vector SOM to a graylevel or RGB image. </p>
+
+</div>
+</div>
+<a id="a6860673150d6ace366848d0be375f910" name="a6860673150d6ace366848d0be375f910"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6860673150d6ace366848d0be375f910">&#9670;&#160;</a></span>sprinter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdrain_1_1Sprintlet.html">Sprintlet</a>&lt; T &gt; sprinter </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>arrayChars</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>mapChars</em> = <code>&quot;{,}&quot;</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pairChars</em> = <code>&quot;(:)&quot;</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>stringChars</em> = <code>&quot;\&quot;&quot;</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>keyChars</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Creates a <a class="el" href="classdrain_1_1Sprintlet.html">Sprintlet</a> with a layout given as character strings. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">arrayChars</td><td>- prefix, separator and suffix of arrays, for example "[,]" </td></tr>
+    <tr><td class="paramname">mapChars</td><td>- prefix, separator and suffix of maps, for example "{,}" </td></tr>
+    <tr><td class="paramname">pairChars</td><td>- prefix, separator and suffix of (key,value) pairs, for example "(:)" </td></tr>
+    <tr><td class="paramname">stringChars</td><td>- prefix and suffix of string values (not keys), for example "\"\"" </td></tr>
+    <tr><td class="paramname">keyChars</td><td>- prefix and suffix of keys (of pairs and maps); by default no quotes, see SprinterLayout::keyChars</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Notice that <code>stringChars</code> is not applied to keys. Keys are handled separately, because JavaScript objects have keys without quotes, while <a class="el" href="classdrain_1_1JSON.html" title="Utility for extracting JSON-compatible strings, numbers or arrays of numbers in text data.">JSON</a> requires them (see <a class="el" href="classdrain_1_1Sprinter.html#a96b50cc7cf3794f2bc07b07b79b857e6" title="JavaScript layout. Like JSON layout, but keys without hyphens.">Sprinter::jsLayout</a> and <a class="el" href="classdrain_1_1Sprinter.html#af8f0689b7a24be4bcde36addd2e0d48a" title="Resembles JSON structure: {&quot;a&quot;:1,&quot;b&quot;:22,&quot;c&quot;:3}.">Sprinter::jsonLayout</a>). </p>
 
 </div>
 </div>

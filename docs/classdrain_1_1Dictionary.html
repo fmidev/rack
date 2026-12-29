@@ -141,8 +141,8 @@ typedef std::list&lt; value_t &gt;&#160;</td><td class="memItemRight" valign="bo
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a819d0c9209f5f50844ee1b25689d3abc" id="r_a819d0c9209f5f50844ee1b25689d3abc"><td class="memItemLeft" align="right" valign="top"><a id="a819d0c9209f5f50844ee1b25689d3abc" name="a819d0c9209f5f50844ee1b25689d3abc"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>Dictionary</b> (const <a class="el" href="classdrain_1_1Dictionary.html">Dictionary</a> &amp;d)</td></tr>
+<tr class="memitem:a819d0c9209f5f50844ee1b25689d3abc" id="r_a819d0c9209f5f50844ee1b25689d3abc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1Dictionary.html#a819d0c9209f5f50844ee1b25689d3abc">Dictionary</a> (const <a class="el" href="classdrain_1_1Dictionary.html">Dictionary</a> &amp;d)</td></tr>
+<tr class="memdesc:a819d0c9209f5f50844ee1b25689d3abc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy constructor copies only the separator, NOT the entries.  <br /></td></tr>
 <tr class="separator:a819d0c9209f5f50844ee1b25689d3abc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a62fa86c46659932b13f14e05c2325cdc" id="r_a62fa86c46659932b13f14e05c2325cdc"><td class="memItemLeft" align="right" valign="top"><a id="a62fa86c46659932b13f14e05c2325cdc" name="a62fa86c46659932b13f14e05c2325cdc"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>Dictionary</b> (std::initializer_list&lt; entry_t &gt; d)</td></tr>
@@ -160,9 +160,10 @@ entry_t &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>set</b> (con
 <tr class="memitem:a87a02a15c609d0bb958c79066e0b7da4" id="r_a87a02a15c609d0bb958c79066e0b7da4"><td class="memItemLeft" align="right" valign="top"><a id="a87a02a15c609d0bb958c79066e0b7da4" name="a87a02a15c609d0bb958c79066e0b7da4"></a>
 const V &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator[]</b> (const K &amp;key) const</td></tr>
 <tr class="separator:a87a02a15c609d0bb958c79066e0b7da4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac4c2995f001e4dd109b69089508e93cd" id="r_ac4c2995f001e4dd109b69089508e93cd"><td class="memItemLeft" align="right" valign="top"><a id="ac4c2995f001e4dd109b69089508e93cd" name="ac4c2995f001e4dd109b69089508e93cd"></a>
-const V &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator()</b> (const V &amp;value) const</td></tr>
-<tr class="separator:ac4c2995f001e4dd109b69089508e93cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad88f1ff3b57c4c5018c904baaf8e7593" id="r_ad88f1ff3b57c4c5018c904baaf8e7593"><td class="memItemLeft" align="right" valign="top"><a id="ad88f1ff3b57c4c5018c904baaf8e7593" name="ad88f1ff3b57c4c5018c904baaf8e7593"></a>
+const K &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator()</b> (const V &amp;value) const</td></tr>
+<tr class="memdesc:ad88f1ff3b57c4c5018c904baaf8e7593"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the (first) key associated with the value. <br /></td></tr>
+<tr class="separator:ad88f1ff3b57c4c5018c904baaf8e7593"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a900791331e05befba15a8fc3df4964d7" id="r_a900791331e05befba15a8fc3df4964d7"><td class="memItemLeft" align="right" valign="top"><a id="a900791331e05befba15a8fc3df4964d7" name="a900791331e05befba15a8fc3df4964d7"></a>
 container_t::const_iterator&#160;</td><td class="memItemRight" valign="bottom"><b>findByKey</b> (const K &amp;key) const</td></tr>
 <tr class="separator:a900791331e05befba15a8fc3df4964d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -192,9 +193,9 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>getKeys</b> (keylist_
 <tr class="memitem:aa5192a5167d901b4cb530976fde5132b" id="r_aa5192a5167d901b4cb530976fde5132b"><td class="memItemLeft" align="right" valign="top"><a id="aa5192a5167d901b4cb530976fde5132b" name="aa5192a5167d901b4cb530976fde5132b"></a>
 const valuelist_t &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>getValues</b> () const</td></tr>
 <tr class="separator:aa5192a5167d901b4cb530976fde5132b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a841fbe7c18580cb32177cbc1337ef7f6" id="r_a841fbe7c18580cb32177cbc1337ef7f6"><td class="memItemLeft" align="right" valign="top"><a id="a841fbe7c18580cb32177cbc1337ef7f6" name="a841fbe7c18580cb32177cbc1337ef7f6"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>getValues</b> (keylist_t &amp;l) const</td></tr>
-<tr class="separator:a841fbe7c18580cb32177cbc1337ef7f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b3d18d63ca6b61260814d0f20bfa532" id="r_a2b3d18d63ca6b61260814d0f20bfa532"><td class="memItemLeft" align="right" valign="top"><a id="a2b3d18d63ca6b61260814d0f20bfa532" name="a2b3d18d63ca6b61260814d0f20bfa532"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>getValues</b> (valuelist_t &amp;l) const</td></tr>
+<tr class="separator:a2b3d18d63ca6b61260814d0f20bfa532"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -217,7 +218,39 @@ class drain::Dictionary&lt; K, V &gt;</div><p>Two-way mapping between strings an
 <p>TODO: hide first and second so that an entry cannot be assigned to either of them Simple list based container for small dictionaries. Uses brute-force linear search.</p>
 <p>In a way, works like std::map as each entry is a std::pair. However, no less-than relation is needed as the entries are not in order but appended sequentially.</p>
 <p>For handling input and output, dictionary has a separator char which is a comma ',' by default. </p>
-</div><h2 class="groupheader">Member Function Documentation</h2>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a819d0c9209f5f50844ee1b25689d3abc" name="a819d0c9209f5f50844ee1b25689d3abc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a819d0c9209f5f50844ee1b25689d3abc">&#9670;&#160;</a></span>Dictionary()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class K , class V &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdrain_1_1Dictionary.html">Dictionary</a> </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classdrain_1_1Dictionary.html">Dictionary</a>&lt; K, V &gt; &amp;&#160;</td>
+          <td class="paramname"><em>d</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy constructor copies only the separator, NOT the entries. </p>
+<p>NOTE (known, not changed): unlike the assignment operator (that of std::list, which copies the entries) and unlike the usual semantics of copy constructors. Pinned in unit-tests/src/Dictionary-example.cpp. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
 <a id="a3212b1fd935320f1b60f82b40ff4800a" name="a3212b1fd935320f1b60f82b40ff4800a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3212b1fd935320f1b60f82b40ff4800a">&#9670;&#160;</a></span>getKey()</h2>
 

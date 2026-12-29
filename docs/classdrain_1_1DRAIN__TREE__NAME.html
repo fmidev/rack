@@ -353,13 +353,11 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a7f62b1a68eb97169aedcda208258ba84" id="r_a7f62b1a68eb97169aedcda208258ba84"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1DRAIN__TREE__NAME.html#a7f62b1a68eb97169aedcda208258ba84">isExclusive</a> ()</td></tr>
 <tr class="memdesc:a7f62b1a68eb97169aedcda208258ba84"><td class="mdescLeft">&#160;</td><td class="mdescRight">True, if this tree type can either children or node data, but not both.  <br /></td></tr>
 <tr class="separator:a7f62b1a68eb97169aedcda208258ba84"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3fff3d8384f317af0c4ccdb15b4ba2b8" id="r_a3fff3d8384f317af0c4ccdb15b4ba2b8"><td class="memItemLeft" align="right" valign="top"><a id="a3fff3d8384f317af0c4ccdb15b4ba2b8" name="a3fff3d8384f317af0c4ccdb15b4ba2b8"></a>
-static bool&#160;</td><td class="memItemRight" valign="bottom"><b>isMultiple</b> ()</td></tr>
-<tr class="memdesc:a3fff3d8384f317af0c4ccdb15b4ba2b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">True, if this tree type can contain children with a same key (path element). <br /></td></tr>
+<tr class="memitem:a3fff3d8384f317af0c4ccdb15b4ba2b8" id="r_a3fff3d8384f317af0c4ccdb15b4ba2b8"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1DRAIN__TREE__NAME.html#a3fff3d8384f317af0c4ccdb15b4ba2b8">isMultiple</a> ()</td></tr>
+<tr class="memdesc:a3fff3d8384f317af0c4ccdb15b4ba2b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">True, if this tree type can contain children with a same key (path element).  <br /></td></tr>
 <tr class="separator:a3fff3d8384f317af0c4ccdb15b4ba2b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aef760f75eac06ce2710a8f0aa1e8c9e6" id="r_aef760f75eac06ce2710a8f0aa1e8c9e6"><td class="memItemLeft" align="right" valign="top"><a id="aef760f75eac06ce2710a8f0aa1e8c9e6" name="aef760f75eac06ce2710a8f0aa1e8c9e6"></a>
-static bool&#160;</td><td class="memItemRight" valign="bottom"><b>isOrdered</b> ()</td></tr>
-<tr class="memdesc:aef760f75eac06ce2710a8f0aa1e8c9e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">True, if the keys of the children of a node are stored in an ordered structure (that is, std::map).s. <br /></td></tr>
+<tr class="memitem:aef760f75eac06ce2710a8f0aa1e8c9e6" id="r_aef760f75eac06ce2710a8f0aa1e8c9e6"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdrain_1_1DRAIN__TREE__NAME.html#aef760f75eac06ce2710a8f0aa1e8c9e6">isOrdered</a> ()</td></tr>
+<tr class="memdesc:aef760f75eac06ce2710a8f0aa1e8c9e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">True, if the keys of the children of a node are stored in an ordered structure (that is, std::map or std::multimap).  <br /></td></tr>
 <tr class="separator:aef760f75eac06ce2710a8f0aa1e8c9e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0438fe175c7278797d6f1d7a0b0c48c7" id="r_a0438fe175c7278797d6f1d7a0b0c48c7"><td class="memItemLeft" align="right" valign="top"><a id="a0438fe175c7278797d6f1d7a0b0c48c7" name="a0438fe175c7278797d6f1d7a0b0c48c7"></a>
 static void&#160;</td><td class="memItemRight" valign="bottom"><b>generateKey</b> (const <a class="el" href="classdrain_1_1DRAIN__TREE__NAME.html">tree_t</a> &amp;tree, typename P::elem_t &amp;key)</td></tr>
@@ -576,11 +574,9 @@ template&lt;class T , bool EXCLUSIVE = false, class P  = drain::Path&lt;std::str
 </ul>
 <p>If UNORDERED and not MULTIPLE, reuse existing nodes. If UNORDERED and not MULTIPLE, reuse existing nodes. Behaviour of this function varies as follows:</p>
 <ul>
-<li>OrderedTree: create a child, if nonexistent.</li>
-<li>UnorderedTree, MULTIPLE: always add a child.</li>
-<li>UnorderedTree, not MULTIPLE: create a child, if nonexistent</li>
+<li>OrderedTree, UnorderedTree: create a child, if nonexistent.</li>
+<li>OrderedMultiTree, UnorderedMultiTree: always add a child. </li>
 </ul>
-<p>This implementation, OrderedTree has always unique keys for children. </p>
 
 </div>
 </div>
@@ -1054,6 +1050,66 @@ template&lt;class T , bool EXCLUSIVE = false, class P  = drain::Path&lt;std::str
 <p>True, if this tree type can either children or node data, but not both. </p>
 <p>A <a class="el" href="classdrain_1_1JSON.html" title="Utility for extracting JSON-compatible strings, numbers or arrays of numbers in text data.">JSON</a> structure is implemented as an EXCLUSIVE tree: a node contains either a subtree or a value (FlexibleMap).</p>
 <dl class="section see"><dt>See also</dt><dd>TreeExamples </dd></dl>
+
+</div>
+</div>
+<a id="a3fff3d8384f317af0c4ccdb15b4ba2b8" name="a3fff3d8384f317af0c4ccdb15b4ba2b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3fff3d8384f317af0c4ccdb15b4ba2b8">&#9670;&#160;</a></span>isMultiple()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T , bool EXCLUSIVE = false, class P  = drain::Path&lt;std::string,'/'&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool isMultiple </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True, if this tree type can contain children with a same key (path element). </p>
+<p>Compile-time information, mirroring the macro DRAIN_TREE_MULTI (defined while this variant is being compiled). The implementations of this class use the macros directly (#ifdef), because the container interfaces differ. </p>
+
+</div>
+</div>
+<a id="aef760f75eac06ce2710a8f0aa1e8c9e6" name="aef760f75eac06ce2710a8f0aa1e8c9e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef760f75eac06ce2710a8f0aa1e8c9e6">&#9670;&#160;</a></span>isOrdered()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class T , bool EXCLUSIVE = false, class P  = drain::Path&lt;std::string,'/'&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool isOrdered </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True, if the keys of the children of a node are stored in an ordered structure (that is, std::map or std::multimap). </p>
+<p>Compile-time information, mirroring the macro DRAIN_TREE_ORDERED . </p>
 
 </div>
 </div>

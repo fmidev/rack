@@ -1,0 +1,39 @@
+import rack.prog
+import logging
+import rack.composite
+import rack.doxymoron
+logger = logging.getLogger(__name__)
+ 
+# Initialize command line generator.
+composer = rack.cmdline.Composer(rack.composite)
+
+# Adjust geographical properties
+composer.set(PROJ=3067)
+composer.set(BBOX=[-208000,6390000,1072000,7926000])
+composer.set(SIZE=[640,768])
+
+# Set compositing method
+composer.set(METHOD='WAVG,1,8')
+
+#composer.set(INFILE='data/202609261800_radar.polar.fi???.h5')
+composer.set(INFILE='data/202609261800_radar.polar.fik??.h5') 
+composer.set(PPROD='pCappi,500')
+composer.set(OUTFILE='out/composite-fi-direct.h5')
+
+# Define optional SVG image...
+composer.set(FORMATS='svg')
+composer.set(svgRelativePaths=True)
+composer.set(svgStyle='.IMAGE_BORDER=stroke:gray;width:1px')
+# ... including a background map
+composer.set(map='out/map-composite-fi.png')
+
+
+# Extract command sequence
+prog = composer.get_prog()
+
+# Show generated command line: 
+fmt = rack.cmdline.RackFormatter(params_format="'{params}'") 
+print(prog.to_string(fmt))
+
+# ... or execute directly:
+# rack.process.run(prog, logger=logger)

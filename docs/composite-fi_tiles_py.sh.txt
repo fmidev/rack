@@ -1,0 +1,17 @@
+python3 -m rack.composite  \
+  --BBOX -208000.0,6390000.0,1072000.0,7926000.0 \
+  --PROJ 3067 \
+  --SIZE 640,768 \
+  --GEOCONF FINLAND \
+  --SCHEME TILE \
+  202609261800_radar.polar.fikan.h5 \
+  202609261800_radar.polar.fikau.h5 \
+  202609261800_radar.polar.fikes.h5 \
+  202609261800_radar.polar.fikor.h5 \
+  202609261800_radar.polar.fikuo.h5 \
+  --INDIR data/ \
+  --OUTDIR '' \
+  --OUTFILE 'tile-${NOD}.h5' \
+  --PPROD pCappi,500 \
+  --QUANTITY DBZH \
+  --log_level INFO --print ' \\n  ' # or --exec

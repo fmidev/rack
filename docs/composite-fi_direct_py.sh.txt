@@ -1,0 +1,21 @@
+python3 -m rack.composite  \
+  --BBOX -208000.0,6390000.0,1072000.0,7926000.0 \
+  --PROJ 3067 \
+  --SIZE 640,768 \
+  --METHOD WAVG,1,8 \
+  202609261800_radar.polar.fikan.h5 \
+  202609261800_radar.polar.fikau.h5 \
+  202609261800_radar.polar.fikes.h5 \
+  202609261800_radar.polar.fikor.h5 \
+  202609261800_radar.polar.fikuo.h5 \
+  --INDIR data/ \
+  --OUTDIR out/ \
+  --OUTFILE composite-fi-direct.h5 \
+  --PPROD pCappi,500 \
+  --QUANTITY DBZH \
+  --FORMATS svg \
+  --svgOutputs DATA,WEIGHT \
+  --svgRelativePaths \
+  --svgStyle '.IMAGE_BORDER=stroke:gray;width:1px' \
+  --map out/map-composite-fi.png \
+  --log_level INFO --print ' \\n  ' # or --exec

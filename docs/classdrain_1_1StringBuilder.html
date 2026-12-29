@@ -133,9 +133,9 @@ template&lt;typename ... TT&gt; </td></tr>
 template&lt;typename ... TT&gt; </td></tr>
 <tr class="memitem:ab14a4d77c496592d002fdd3aea8daae1"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classdrain_1_1StringBuilder.html">StringBuilder</a> &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><b>create</b> (const TT &amp;... args)</td></tr>
 <tr class="separator:ab14a4d77c496592d002fdd3aea8daae1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a30a939603f5a1a27f894a5ab93790298" id="r_a30a939603f5a1a27f894a5ab93790298"><td class="memTemplParams" colspan="2"><a id="a30a939603f5a1a27f894a5ab93790298" name="a30a939603f5a1a27f894a5ab93790298"></a>
-template&lt;typename ... TT&gt; </td></tr>
-<tr class="memitem:a30a939603f5a1a27f894a5ab93790298"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classdrain_1_1StringBuilder.html">StringBuilder</a> &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><b>add</b> (const TT &amp;... args)</td></tr>
+<tr class="memitem:a30a939603f5a1a27f894a5ab93790298" id="r_a30a939603f5a1a27f894a5ab93790298"><td class="memTemplParams" colspan="2">template&lt;typename ... TT&gt; </td></tr>
+<tr class="memitem:a30a939603f5a1a27f894a5ab93790298"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classdrain_1_1StringBuilder.html">StringBuilder</a> &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdrain_1_1StringBuilder.html#a30a939603f5a1a27f894a5ab93790298">add</a> (const TT &amp;... args)</td></tr>
+<tr class="memdesc:a30a939603f5a1a27f894a5ab93790298"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends the arguments, separated by SEP. Also the first argument is separated from the existing content.  <br /></td></tr>
 <tr class="separator:a30a939603f5a1a27f894a5ab93790298"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa8f348b5955054d2a9e2260095a9d087" id="r_aa8f348b5955054d2a9e2260095a9d087"><td class="memItemLeft" align="right" valign="top"><a id="aa8f348b5955054d2a9e2260095a9d087" name="aa8f348b5955054d2a9e2260095a9d087"></a>
 const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>str</b> () const</td></tr>
@@ -148,6 +148,40 @@ Protected Attributes</h2></td></tr>
 <a class="el" href="classdrain_1_1StreamBuilder.html">drain::StreamBuilder</a>&lt; SEP &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>streamBuilder</b></td></tr>
 <tr class="separator:ae6da3646a80e630bb95ff536793da0b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a30a939603f5a1a27f894a5ab93790298" name="a30a939603f5a1a27f894a5ab93790298"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30a939603f5a1a27f894a5ab93790298">&#9670;&#160;</a></span>add()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;char SEP = 0&gt; </div>
+<div class="memtemplate">
+template&lt;typename ... TT&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdrain_1_1StringBuilder.html">StringBuilder</a> &amp; add </td>
+          <td>(</td>
+          <td class="paramtype">const TT &amp;...&#160;</td>
+          <td class="paramname"><em>args</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Appends the arguments, separated by SEP. Also the first argument is separated from the existing content. </p>
+<p>FIXED: Earlier, the separator was not inserted between the existing content and the first appended argument, because the internal stream is restarted at each call: create("p","q"), add("r") gave "p|qr", now "p|q|r". (Separator is still omitted if the existing content is empty or there is nothing to add.) </p>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following file:<ul>
 <li>src/drain/<a class="el" href="StringBuilder_8h_source.html">StringBuilder.h</a></li>
 </ul>
