@@ -2,7 +2,9 @@
 # Use with include
 
 
-PROJECT_NAME := `basename $$PWD`
+# Name of the source directory. (A make function, not shell backticks: the name is used
+# in prerequisites too, where make does not run a shell.)
+PROJECT_NAME := $(notdir $(CURDIR))
 #PROJECT_NAME = RACK
 DOXYFILE = Doxyfile
 BACKUP_FILE := `date +'${DOXYFILE}%Y%m%d-%H%M'`
@@ -20,7 +22,8 @@ $(DOXYROOT)/$(PROJECT_NAME):
 
 
 # Idea: generate here a minimal Doxyfile, then update it.
-$(DOXYFILE): $(DOXYROOT)/$(PROJECT_NAME) 
+# Doxyfile is generated: edit Doxyfile.ini, never Doxyfile.
+$(DOXYFILE): Doxyfile.ini Makefile-doxygen | $(DOXYROOT)/$(PROJECT_NAME)
 	date +'# Created by $$USER on %Y %m %d %H:%M '	  > $(DOXYFILE)
 	echo PROJECT_NAME = '"'$(PROJECT_NAME)'"'	      >> $(DOXYFILE)
 	echo PROJECT_LOGO = $(PROJECT_LOGO)		      >> $(DOXYFILE)
@@ -59,7 +62,18 @@ doc: $(DOXYFILE)
 		cp -ru tests/out/html-pages/. $(DOXYROOT)/$(PROJECT_NAME)/html/html-pages/; \
 	fi
 	@[ -d tests/out ] && find tests/out -maxdepth 1 -name '*.txt' -type l -exec cp -u {} $(DOXYROOT)/$(PROJECT_NAME)/html/ \; || true
-	@echo "consider: git-doc-refresh.sh doc/*/html/ docs/"
+	@echo "To update the published pages in docs/: make doc-publish"
+
+
+# Build from an empty directory (so that files of earlier builds do not linger) and
+# synchronize docs/ with the result. Stages the changes; committing is left to you.
+# Options of scripts/rack-publish-docs.py can be passed: make doc-publish PUBLISH_OPTS=--dry-run
+PUBLISH_OPTS =
+
+doc-publish:
+	rm -rf $(DOXYROOT)/$(PROJECT_NAME)/html
+	$(MAKE) doc
+	python3 scripts/rack-publish-docs.py $(PUBLISH_OPTS) $(DOXYROOT)/$(PROJECT_NAME)/html docs
 
 
 doc-pdf: doc

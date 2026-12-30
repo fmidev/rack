@@ -229,5 +229,6 @@ refactors that remove the blockers above are worthwhile either way and fit the r
 
 - The version is `RACK_VERSION` in [src/main/rack.h](src/main/rack.h). Don't bump it unless asked.
 - Don't commit generated artifacts (`src/Build/`, `src/rack`, `src/install-rack.cnf`,
-  `compile_commands.json`). Regenerate `docs/` only when asked.
+  `compile_commands.json`). Regenerate `docs/` only when asked, with
+  `make doc-publish` (see [README.md](README.md)). Edit `Doxyfile.ini`, not the generated `Doxyfile`.
 - Commit only when the user asks.
