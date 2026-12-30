@@ -33,7 +33,7 @@ if \c azSlots=1 , for example:
 \~
 
 \code{.sh}
-# data/202609261800_radar.polar.fikor.h5 \
+# data/202609261800_radar.polar.fikor.h5
 rack volume-overhanging.h5 \
     --select quantity=DBZH,prf=SINGLE \
     --pVerticalProfile range=15000:210000,height=0:11000,levels=110,azm=130:170 \
